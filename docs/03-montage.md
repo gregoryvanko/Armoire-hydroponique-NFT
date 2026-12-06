@@ -1,0 +1,80 @@
+# 3. Montage
+
+Ordre conseillé : caisson → étagères → circuit d'eau (test à l'eau claire) → éclairage et ventilation → électronique → mise en service ([§ 5](05-culture-mise-en-service.md)).
+
+Plans de référence : [vue de face](../plans/01-vue-de-face.svg), [coupe latérale](../plans/02-coupe-laterale.svg), [vues de dessus](../plans/03-vues-de-dessus.svg), [débit](../plans/04-plan-de-debit.svg), [détails](../plans/07-details.svg).
+
+## 3.1 Débit et préparation du bois
+
+1. Faire débiter les panneaux selon le [plan 04](../plans/04-plan-de-debit.svg) (la plupart des magasins coupent à la demande, plus précis qu'une scie circulaire à main).
+2. Sur les **étagères S1, S2, S3**, découper les encoches arrière ([plan 03](../plans/03-vues-de-dessus.svg)) :
+   - coin arrière gauche 25 × 25 mm : colonne d'alimentation PE Ø20 ;
+   - coin arrière droit 42 × 42 mm : descente de retour Ø40 ;
+   - centre arrière 40 × 15 mm : passage des câbles.
+3. Percer le **dessus** : 2 trous Ø115 pour les ventilateurs (centres à 250 et 570 mm du côté gauche intérieur, à 180 mm de l'avant).
+4. Découper la **porte basse** : 2 ouvertures 140 × 140 pour les grilles d'aération.
+5. Peindre l'intérieur (côtés, dos, dessous du dessus, étagères) en blanc mat lessivable, 2 couches. Vernir les chants des étagères et le fond.
+
+## 3.2 Caisson
+
+1. Assembler le **fond** et le **dessus** entre les deux **côtés** (vis 4 × 50 + colle, 4 vis par jonction, avant-trous).
+2. Visser le **dos** (850 × 2120) sur l'arrière : il assure l'équerrage. Vérifier les diagonales avant serrage complet.
+3. Poser les **patins réglables** sous le fond.
+4. Coller le **bac de rétention** (ou la feuille PVC à bords relevés) au fond de la zone technique.
+5. Mettre l'armoire en place et la **fixer au mur** par l'équerre anti-basculement (en haut, dans le dos). Indispensable : 2,15 m de haut pour 0,4 m de profondeur, avec de l'eau en partie haute.
+
+## 3.3 Tasseaux et étagères
+
+Hauteurs du **dessus des tasseaux** (depuis le sol) :
+
+| Étagère | Tasseau gauche | Tasseau droit |
+|---|---|---|
+| S1 | 495 | 479 |
+| S2 | 940 | 924 |
+| S3 | 1405 | 1389 |
+
+1. Tracer les hauteurs au laser ou au niveau à bulle sur les côtés intérieurs.
+2. Visser les tasseaux 22 × 44 × 325 mm, arrière contre le dos (3 vis 4 × 40 + colle chacun).
+3. Poser les étagères (818 × 325) : elles s'appuient librement sur les tasseaux, contre le dos, en laissant **40 mm libres à l'avant**. Une vis par côté évite qu'elles glissent.
+4. Contrôler la pente : 16 mm sur la longueur, soit ≈ 2 %. Une bille posée à gauche doit rouler vers la droite.
+
+## 3.4 Gouttières NFT
+
+1. Couper 6 tubes Ø80 et 2 tubes Ø110 à **700 mm**. Ébavurer.
+2. Tracer l'axe supérieur de chaque tube, puis les centres des trous ([plan 03](../plans/03-vues-de-dessus.svg)), cotes prises depuis l'extrémité côté entrée :
+   - salades (tubes avant et arrière) : 87,5 / 262,5 / 437,5 / 612,5 ;
+   - salades en quinconce (tube du milieu) : 175 / 350 / 525 ;
+   - basilic : 70 / 210 / 350 / 490 / 630 ;
+   - tomates (Ø76) : 117 / 350 / 583 ;
+   - pois : 58 / 175 / 292 / 408 / 525 / 642.
+3. Percer à la scie cloche (Ø51 ou Ø76), tube bloqué dans un gabarit en V.
+4. **Bouchons d'entrée** (gauche) : percer pour le raccord cannelé 16 mm (en partie haute du bouchon), avec joint.
+5. **Bouchons de sortie** (droite) : percer **Ø25 au ras du fond** du tube et monter le passe-paroi. Plus le trou est bas, plus le film d'eau est fin.
+6. Peindre l'extérieur des tubes en blanc (s'ils sont gris) : moins de chaleur, moins d'algues.
+7. Poser les tubes à plat sur les étagères, axes aux cotes du [plan 02](../plans/02-coupe-laterale.svg) (95 / 202 / 310 mm en zone A, 110 / 285 mm en zone B, depuis l'avant des côtés). Les maintenir par 2 petites cales vissées par tube.
+
+## 3.5 Alimentation et retour
+
+1. **Collecteurs** : un tube Ø40 par niveau, couché sur l'étagère le long du côté droit (de 70 à 325 mm depuis l'avant), percé Ø32 en face de chaque sortie. Les manchons Ø32 des sorties y entrent (silicone sanitaire). Caler l'avant du collecteur de 5 à 10 mm pour qu'il s'écoule vers l'arrière.
+2. **Descente** Ø40 dans le coin arrière droit, à travers les encoches, avec un té à chaque niveau. En bas, sous S1, un **coude 45°** ramène l'eau dans la cuve par un trou du couvercle.
+3. **Colonne PE Ø20** dans le coin arrière gauche : pompe → té avec vanne de **by-pass** (retour direct dans la cuve) → passage sous S1 jusqu'au coin gauche → colonne. À chaque niveau, té vers une **nourrice PE Ø16** le long du côté gauche, avec **une vanne par tube** puis un coude vers le bouchon d'entrée.
+4. **Test à l'eau claire** (sans électronique, pompe branchée directement) pendant 24 h : aucune goutte au fond, film d'eau régulier dans chaque tube, aucun débordement aux entrées. Régler les vannes (≈ 1 L/min en A, 1,5–2 L/min en B, mesuré au verre doseur à la sortie pendant 15 s).
+
+## 3.6 Éclairage et ventilation
+
+1. Visser les **barres LED A1** sous l'étagère S2 et les **LED A2** sous S3, réparties sur toute la surface.
+2. Suspendre la **LED B** sous le dessus avec les suspentes à cliquet (position de départ : bas des LED à ≈ 2010 mm du sol).
+3. Monter les **drivers LED** dans la zone technique (sur le dos, à gauche), câbles par l'encoche centrale arrière.
+4. Visser les **2 ventilateurs** sous le dessus, en extraction (soufflant vers le haut), avec les grilles sur le dessus.
+5. Poser les **grilles d'aération** dans la porte basse.
+
+## 3.7 Électronique
+
+Voir [§ 4](04-electronique-et-firmware.md) pour le câblage détaillé.
+
+1. Fixer le **boîtier IP65** sur le côté gauche de la zone technique (à ≈ 150 mm du fond, au-dessus du niveau d'un éventuel débordement).
+2. Fixer le **sonar** sous l'étagère S1, au-dessus de la cuve, face au plan d'eau (≥ 250 mm au-dessus du niveau max).
+3. Plonger la **DS18B20** et la **sonde EC** dans la cuve (loin de la pompe), poser le **capteur de retour** sous la sortie de la descente.
+4. Poser la **sonde de fuite** au point bas du bac de rétention.
+5. Fixer la **sonde SHT31** sur le côté gauche à ≈ 1650 mm du sol (zone B, à l'abri de l'éclairage direct).
+6. Poser les **portes** et le joint EPDM.

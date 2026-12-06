@@ -1,0 +1,3 @@
+[submodule "firmware/HydroponX"]
+	path = firmware/HydroponX
+	url = https://github.com/gregoryvanko/HydroponX

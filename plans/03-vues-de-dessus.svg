@@ -1,0 +1,216 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="230.0mm" height="342.0mm" viewBox="0 0 1150 1710">
+<rect width="100%" height="100%" fill="#fff"/>
+<defs><marker id="fl" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#c62828"/></marker><pattern id="hach" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="12" stroke="#8a5a2b" stroke-width="1.2"/></pattern></defs>
+<text x="20.0" y="35.0" font-size="22" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif" font-weight="bold">Niveau A1 · tubes Ø80 · longueur 700</text>
+<rect x="170.0" y="80.0" width="820.0" height="365.0" stroke="#999" fill="#fafafa" stroke-width="1" />
+<rect x="171.0" y="120.0" width="818.0" height="325.0" stroke="#8a5a2b" fill="#f3e3c8" stroke-width="1.5" />
+<rect x="170.0" y="420.0" width="25.0" height="25.0" stroke="#8a5a2b" fill="#fff" stroke-width="1" />
+<rect x="948.0" y="403.0" width="42.0" height="42.0" stroke="#8a5a2b" fill="#fff" stroke-width="1" />
+<rect x="560.0" y="430.0" width="40.0" height="15.0" stroke="#8a5a2b" fill="#fff" stroke-width="1" />
+<rect x="215.0" y="135.0" width="700.0" height="80.0" stroke="#455a64" fill="#e3e8eb" stroke-width="1.8" />
+<rect x="195.0" y="132.0" width="20.0" height="86.0" stroke="#455a64" fill="#b0bec5" stroke-width="1" />
+<rect x="915.0" y="132.0" width="20.0" height="86.0" stroke="#455a64" fill="#b0bec5" stroke-width="1" />
+<circle cx="302.5" cy="175.0" r="25.5" stroke="#333" fill="#fff" stroke-width="1.2" />
+<circle cx="477.5" cy="175.0" r="25.5" stroke="#333" fill="#fff" stroke-width="1.2" />
+<circle cx="652.5" cy="175.0" r="25.5" stroke="#333" fill="#fff" stroke-width="1.2" />
+<circle cx="827.5" cy="175.0" r="25.5" stroke="#333" fill="#fff" stroke-width="1.2" />
+<text x="565.0" y="213.0" font-size="1" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif"></text>
+<text x="945.0" y="167.0" font-size="1" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif"></text>
+<text x="158.0" y="181.0" font-size="15" text-anchor="end" fill="#2e7d32" style="font-family:Helvetica,Arial,sans-serif" font-weight="bold">Salades (4)</text>
+<line x1="935.0" y1="175.0" x2="950.0" y2="175.0" stroke="#455a64" stroke-width="5" />
+<line x1="182.0" y1="175.0" x2="195.0" y2="175.0" stroke="#1d6fb8" stroke-width="3" />
+<circle cx="185.0" cy="175.0" r="5.0" stroke="#1d6fb8" fill="#fff" stroke-width="1.5" />
+<rect x="215.0" y="242.0" width="700.0" height="80.0" stroke="#455a64" fill="#e3e8eb" stroke-width="1.8" />
+<rect x="195.0" y="239.0" width="20.0" height="86.0" stroke="#455a64" fill="#b0bec5" stroke-width="1" />
+<rect x="915.0" y="239.0" width="20.0" height="86.0" stroke="#455a64" fill="#b0bec5" stroke-width="1" />
+<circle cx="390.0" cy="282.0" r="25.5" stroke="#333" fill="#fff" stroke-width="1.2" />
+<circle cx="565.0" cy="282.0" r="25.5" stroke="#333" fill="#fff" stroke-width="1.2" />
+<circle cx="740.0" cy="282.0" r="25.5" stroke="#333" fill="#fff" stroke-width="1.2" />
+<text x="565.0" y="320.0" font-size="1" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif"></text>
+<text x="945.0" y="274.0" font-size="1" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif"></text>
+<text x="158.0" y="288.0" font-size="15" text-anchor="end" fill="#2e7d32" style="font-family:Helvetica,Arial,sans-serif" font-weight="bold">Salades (3)</text>
+<line x1="935.0" y1="282.0" x2="950.0" y2="282.0" stroke="#455a64" stroke-width="5" />
+<line x1="182.0" y1="282.0" x2="195.0" y2="282.0" stroke="#1d6fb8" stroke-width="3" />
+<circle cx="185.0" cy="282.0" r="5.0" stroke="#1d6fb8" fill="#fff" stroke-width="1.5" />
+<rect x="215.0" y="350.0" width="700.0" height="80.0" stroke="#455a64" fill="#e3e8eb" stroke-width="1.8" />
+<rect x="195.0" y="347.0" width="20.0" height="86.0" stroke="#455a64" fill="#b0bec5" stroke-width="1" />
+<rect x="915.0" y="347.0" width="20.0" height="86.0" stroke="#455a64" fill="#b0bec5" stroke-width="1" />
+<circle cx="302.5" cy="390.0" r="25.5" stroke="#333" fill="#fff" stroke-width="1.2" />
+<circle cx="477.5" cy="390.0" r="25.5" stroke="#333" fill="#fff" stroke-width="1.2" />
+<circle cx="652.5" cy="390.0" r="25.5" stroke="#333" fill="#fff" stroke-width="1.2" />
+<circle cx="827.5" cy="390.0" r="25.5" stroke="#333" fill="#fff" stroke-width="1.2" />
+<text x="565.0" y="428.0" font-size="1" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif"></text>
+<text x="945.0" y="382.0" font-size="1" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif"></text>
+<text x="158.0" y="396.0" font-size="15" text-anchor="end" fill="#2e7d32" style="font-family:Helvetica,Arial,sans-serif" font-weight="bold">Salades (4)</text>
+<line x1="935.0" y1="390.0" x2="950.0" y2="390.0" stroke="#455a64" stroke-width="5" />
+<line x1="182.0" y1="390.0" x2="195.0" y2="390.0" stroke="#1d6fb8" stroke-width="3" />
+<circle cx="185.0" cy="390.0" r="5.0" stroke="#1d6fb8" fill="#fff" stroke-width="1.5" />
+<line x1="215.0" y1="74.0" x2="302.5" y2="74.0" stroke="#c62828" stroke-width="1" marker-start="url(#fl)" marker-end="url(#fl)"/>
+<text x="258.8" y="69.0" font-size="14" text-anchor="middle" fill="#c62828" style="font-family:Helvetica,Arial,sans-serif">87.5</text>
+<line x1="302.5" y1="74.0" x2="477.5" y2="74.0" stroke="#c62828" stroke-width="1" marker-start="url(#fl)" marker-end="url(#fl)"/>
+<text x="390.0" y="69.0" font-size="14" text-anchor="middle" fill="#c62828" style="font-family:Helvetica,Arial,sans-serif">175</text>
+<line x1="477.5" y1="74.0" x2="652.5" y2="74.0" stroke="#c62828" stroke-width="1" marker-start="url(#fl)" marker-end="url(#fl)"/>
+<text x="565.0" y="69.0" font-size="14" text-anchor="middle" fill="#c62828" style="font-family:Helvetica,Arial,sans-serif">175</text>
+<line x1="652.5" y1="74.0" x2="827.5" y2="74.0" stroke="#c62828" stroke-width="1" marker-start="url(#fl)" marker-end="url(#fl)"/>
+<text x="740.0" y="69.0" font-size="14" text-anchor="middle" fill="#c62828" style="font-family:Helvetica,Arial,sans-serif">175</text>
+<line x1="215.0" y1="467.0" x2="390.0" y2="467.0" stroke="#c62828" stroke-width="1" marker-start="url(#fl)" marker-end="url(#fl)"/>
+<text x="302.5" y="485.0" font-size="14" text-anchor="middle" fill="#c62828" style="font-family:Helvetica,Arial,sans-serif">175</text>
+<line x1="390.0" y1="467.0" x2="565.0" y2="467.0" stroke="#c62828" stroke-width="1" marker-start="url(#fl)" marker-end="url(#fl)"/>
+<text x="477.5" y="485.0" font-size="14" text-anchor="middle" fill="#c62828" style="font-family:Helvetica,Arial,sans-serif">175</text>
+<line x1="565.0" y1="467.0" x2="740.0" y2="467.0" stroke="#c62828" stroke-width="1" marker-start="url(#fl)" marker-end="url(#fl)"/>
+<text x="652.5" y="485.0" font-size="14" text-anchor="middle" fill="#c62828" style="font-family:Helvetica,Arial,sans-serif">175</text>
+<line x1="182.0" y1="160.0" x2="182.0" y2="432.0" stroke="#1d6fb8" stroke-width="5" />
+<circle cx="182.0" cy="432.0" r="10.0" stroke="#1d6fb8" fill="#cfe5f7" stroke-width="2" />
+<rect x="950.0" y="150.0" width="40.0" height="255.0" stroke="#455a64" fill="#e3e8eb" stroke-width="1.8" />
+<circle cx="970.0" cy="425.0" r="20.0" stroke="#455a64" fill="#90a4ae" stroke-width="2" />
+<text x="1002.0" y="170.0" font-size="14" text-anchor="start" fill="#455a64" style="font-family:Helvetica,Arial,sans-serif">Collecteur Ø40</text>
+<text x="1002.0" y="430.0" font-size="14" text-anchor="start" fill="#455a64" style="font-family:Helvetica,Arial,sans-serif">Descente Ø40</text>
+<text x="1002.0" y="230.0" font-size="14" text-anchor="start" fill="#455a64" style="font-family:Helvetica,Arial,sans-serif">Sortie Ø25 → Ø32</text>
+<text x="212.0" y="443.0" font-size="14" text-anchor="start" fill="#1d6fb8" style="font-family:Helvetica,Arial,sans-serif">Nourrice PE Ø16 + vannes</text>
+<text x="580.0" y="443.0" font-size="12" text-anchor="middle" fill="#8a5a2b" style="font-family:Helvetica,Arial,sans-serif">passage câbles</text>
+<text x="580.0" y="114.0" font-size="14" text-anchor="middle" fill="#00897b" style="font-family:Helvetica,Arial,sans-serif">AVANT (jeu 40 mm pour l'air)</text>
+<line x1="170.0" y1="467.0" x2="215.0" y2="467.0" stroke="#c62828" stroke-width="1" marker-start="url(#fl)" marker-end="url(#fl)"/>
+<text x="192.5" y="485.0" font-size="14" text-anchor="middle" fill="#c62828" style="font-family:Helvetica,Arial,sans-serif">45</text>
+<line x1="1210.0" y1="80.0" x2="1210.0" y2="175.0" stroke="#c62828" stroke-width="1" marker-start="url(#fl)" marker-end="url(#fl)"/>
+<text x="1224.0" y="127.5" font-size="14" text-anchor="middle" fill="#c62828" style="font-family:Helvetica,Arial,sans-serif" transform="rotate(-90 1224.0 127.5)">95</text>
+<line x1="1210.0" y1="175.0" x2="1210.0" y2="282.0" stroke="#c62828" stroke-width="1" marker-start="url(#fl)" marker-end="url(#fl)"/>
+<text x="1224.0" y="228.5" font-size="14" text-anchor="middle" fill="#c62828" style="font-family:Helvetica,Arial,sans-serif" transform="rotate(-90 1224.0 228.5)">107</text>
+<line x1="1210.0" y1="282.0" x2="1210.0" y2="390.0" stroke="#c62828" stroke-width="1" marker-start="url(#fl)" marker-end="url(#fl)"/>
+<text x="1224.0" y="336.0" font-size="14" text-anchor="middle" fill="#c62828" style="font-family:Helvetica,Arial,sans-serif" transform="rotate(-90 1224.0 336.0)">108</text>
+<text x="20.0" y="505.0" font-size="22" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif" font-weight="bold">Niveau A2 · tubes Ø80 · longueur 700</text>
+<rect x="170.0" y="550.0" width="820.0" height="365.0" stroke="#999" fill="#fafafa" stroke-width="1" />
+<rect x="171.0" y="590.0" width="818.0" height="325.0" stroke="#8a5a2b" fill="#f3e3c8" stroke-width="1.5" />
+<rect x="170.0" y="890.0" width="25.0" height="25.0" stroke="#8a5a2b" fill="#fff" stroke-width="1" />
+<rect x="948.0" y="873.0" width="42.0" height="42.0" stroke="#8a5a2b" fill="#fff" stroke-width="1" />
+<rect x="560.0" y="900.0" width="40.0" height="15.0" stroke="#8a5a2b" fill="#fff" stroke-width="1" />
+<rect x="215.0" y="605.0" width="700.0" height="80.0" stroke="#455a64" fill="#e3e8eb" stroke-width="1.8" />
+<rect x="195.0" y="602.0" width="20.0" height="86.0" stroke="#455a64" fill="#b0bec5" stroke-width="1" />
+<rect x="915.0" y="602.0" width="20.0" height="86.0" stroke="#455a64" fill="#b0bec5" stroke-width="1" />
+<circle cx="302.5" cy="645.0" r="25.5" stroke="#333" fill="#fff" stroke-width="1.2" />
+<circle cx="477.5" cy="645.0" r="25.5" stroke="#333" fill="#fff" stroke-width="1.2" />
+<circle cx="652.5" cy="645.0" r="25.5" stroke="#333" fill="#fff" stroke-width="1.2" />
+<circle cx="827.5" cy="645.0" r="25.5" stroke="#333" fill="#fff" stroke-width="1.2" />
+<text x="565.0" y="683.0" font-size="1" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif"></text>
+<text x="945.0" y="637.0" font-size="1" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif"></text>
+<text x="158.0" y="651.0" font-size="15" text-anchor="end" fill="#2e7d32" style="font-family:Helvetica,Arial,sans-serif" font-weight="bold">Salades (4)</text>
+<line x1="935.0" y1="645.0" x2="950.0" y2="645.0" stroke="#455a64" stroke-width="5" />
+<line x1="182.0" y1="645.0" x2="195.0" y2="645.0" stroke="#1d6fb8" stroke-width="3" />
+<circle cx="185.0" cy="645.0" r="5.0" stroke="#1d6fb8" fill="#fff" stroke-width="1.5" />
+<rect x="215.0" y="712.0" width="700.0" height="80.0" stroke="#455a64" fill="#e3e8eb" stroke-width="1.8" />
+<rect x="195.0" y="709.0" width="20.0" height="86.0" stroke="#455a64" fill="#b0bec5" stroke-width="1" />
+<rect x="915.0" y="709.0" width="20.0" height="86.0" stroke="#455a64" fill="#b0bec5" stroke-width="1" />
+<circle cx="390.0" cy="752.0" r="25.5" stroke="#333" fill="#fff" stroke-width="1.2" />
+<circle cx="565.0" cy="752.0" r="25.5" stroke="#333" fill="#fff" stroke-width="1.2" />
+<circle cx="740.0" cy="752.0" r="25.5" stroke="#333" fill="#fff" stroke-width="1.2" />
+<text x="565.0" y="790.0" font-size="1" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif"></text>
+<text x="945.0" y="744.0" font-size="1" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif"></text>
+<text x="158.0" y="758.0" font-size="15" text-anchor="end" fill="#2e7d32" style="font-family:Helvetica,Arial,sans-serif" font-weight="bold">Salades (3)</text>
+<line x1="935.0" y1="752.0" x2="950.0" y2="752.0" stroke="#455a64" stroke-width="5" />
+<line x1="182.0" y1="752.0" x2="195.0" y2="752.0" stroke="#1d6fb8" stroke-width="3" />
+<circle cx="185.0" cy="752.0" r="5.0" stroke="#1d6fb8" fill="#fff" stroke-width="1.5" />
+<rect x="215.0" y="820.0" width="700.0" height="80.0" stroke="#455a64" fill="#e3e8eb" stroke-width="1.8" />
+<rect x="195.0" y="817.0" width="20.0" height="86.0" stroke="#455a64" fill="#b0bec5" stroke-width="1" />
+<rect x="915.0" y="817.0" width="20.0" height="86.0" stroke="#455a64" fill="#b0bec5" stroke-width="1" />
+<circle cx="285.0" cy="860.0" r="25.5" stroke="#333" fill="#fff" stroke-width="1.2" />
+<circle cx="425.0" cy="860.0" r="25.5" stroke="#333" fill="#fff" stroke-width="1.2" />
+<circle cx="565.0" cy="860.0" r="25.5" stroke="#333" fill="#fff" stroke-width="1.2" />
+<circle cx="705.0" cy="860.0" r="25.5" stroke="#333" fill="#fff" stroke-width="1.2" />
+<circle cx="845.0" cy="860.0" r="25.5" stroke="#333" fill="#fff" stroke-width="1.2" />
+<text x="565.0" y="898.0" font-size="1" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif"></text>
+<text x="945.0" y="852.0" font-size="1" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif"></text>
+<text x="158.0" y="866.0" font-size="15" text-anchor="end" fill="#2e7d32" style="font-family:Helvetica,Arial,sans-serif" font-weight="bold">Basilic (5)</text>
+<line x1="935.0" y1="860.0" x2="950.0" y2="860.0" stroke="#455a64" stroke-width="5" />
+<line x1="182.0" y1="860.0" x2="195.0" y2="860.0" stroke="#1d6fb8" stroke-width="3" />
+<circle cx="185.0" cy="860.0" r="5.0" stroke="#1d6fb8" fill="#fff" stroke-width="1.5" />
+<line x1="215.0" y1="544.0" x2="302.5" y2="544.0" stroke="#c62828" stroke-width="1" marker-start="url(#fl)" marker-end="url(#fl)"/>
+<text x="258.8" y="539.0" font-size="14" text-anchor="middle" fill="#c62828" style="font-family:Helvetica,Arial,sans-serif">87.5</text>
+<line x1="302.5" y1="544.0" x2="477.5" y2="544.0" stroke="#c62828" stroke-width="1" marker-start="url(#fl)" marker-end="url(#fl)"/>
+<text x="390.0" y="539.0" font-size="14" text-anchor="middle" fill="#c62828" style="font-family:Helvetica,Arial,sans-serif">175</text>
+<line x1="477.5" y1="544.0" x2="652.5" y2="544.0" stroke="#c62828" stroke-width="1" marker-start="url(#fl)" marker-end="url(#fl)"/>
+<text x="565.0" y="539.0" font-size="14" text-anchor="middle" fill="#c62828" style="font-family:Helvetica,Arial,sans-serif">175</text>
+<line x1="652.5" y1="544.0" x2="827.5" y2="544.0" stroke="#c62828" stroke-width="1" marker-start="url(#fl)" marker-end="url(#fl)"/>
+<text x="740.0" y="539.0" font-size="14" text-anchor="middle" fill="#c62828" style="font-family:Helvetica,Arial,sans-serif">175</text>
+<line x1="215.0" y1="937.0" x2="390.0" y2="937.0" stroke="#c62828" stroke-width="1" marker-start="url(#fl)" marker-end="url(#fl)"/>
+<text x="302.5" y="955.0" font-size="14" text-anchor="middle" fill="#c62828" style="font-family:Helvetica,Arial,sans-serif">175</text>
+<line x1="390.0" y1="937.0" x2="565.0" y2="937.0" stroke="#c62828" stroke-width="1" marker-start="url(#fl)" marker-end="url(#fl)"/>
+<text x="477.5" y="955.0" font-size="14" text-anchor="middle" fill="#c62828" style="font-family:Helvetica,Arial,sans-serif">175</text>
+<line x1="565.0" y1="937.0" x2="740.0" y2="937.0" stroke="#c62828" stroke-width="1" marker-start="url(#fl)" marker-end="url(#fl)"/>
+<text x="652.5" y="955.0" font-size="14" text-anchor="middle" fill="#c62828" style="font-family:Helvetica,Arial,sans-serif">175</text>
+<line x1="182.0" y1="630.0" x2="182.0" y2="902.0" stroke="#1d6fb8" stroke-width="5" />
+<circle cx="182.0" cy="902.0" r="10.0" stroke="#1d6fb8" fill="#cfe5f7" stroke-width="2" />
+<rect x="950.0" y="620.0" width="40.0" height="255.0" stroke="#455a64" fill="#e3e8eb" stroke-width="1.8" />
+<circle cx="970.0" cy="895.0" r="20.0" stroke="#455a64" fill="#90a4ae" stroke-width="2" />
+<text x="1002.0" y="640.0" font-size="14" text-anchor="start" fill="#455a64" style="font-family:Helvetica,Arial,sans-serif">Collecteur Ø40</text>
+<text x="1002.0" y="900.0" font-size="14" text-anchor="start" fill="#455a64" style="font-family:Helvetica,Arial,sans-serif">Descente Ø40</text>
+<text x="1002.0" y="700.0" font-size="14" text-anchor="start" fill="#455a64" style="font-family:Helvetica,Arial,sans-serif">Sortie Ø25 → Ø32</text>
+<text x="212.0" y="913.0" font-size="14" text-anchor="start" fill="#1d6fb8" style="font-family:Helvetica,Arial,sans-serif">Nourrice PE Ø16 + vannes</text>
+<text x="580.0" y="913.0" font-size="12" text-anchor="middle" fill="#8a5a2b" style="font-family:Helvetica,Arial,sans-serif">passage câbles</text>
+<text x="580.0" y="584.0" font-size="14" text-anchor="middle" fill="#00897b" style="font-family:Helvetica,Arial,sans-serif">AVANT (jeu 40 mm pour l'air)</text>
+<text x="20.0" y="975.0" font-size="22" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif" font-weight="bold">Niveau B · tubes Ø110 · longueur 700</text>
+<rect x="170.0" y="1020.0" width="820.0" height="365.0" stroke="#999" fill="#fafafa" stroke-width="1" />
+<rect x="171.0" y="1060.0" width="818.0" height="325.0" stroke="#8a5a2b" fill="#f3e3c8" stroke-width="1.5" />
+<rect x="170.0" y="1360.0" width="25.0" height="25.0" stroke="#8a5a2b" fill="#fff" stroke-width="1" />
+<rect x="948.0" y="1343.0" width="42.0" height="42.0" stroke="#8a5a2b" fill="#fff" stroke-width="1" />
+<rect x="560.0" y="1370.0" width="40.0" height="15.0" stroke="#8a5a2b" fill="#fff" stroke-width="1" />
+<rect x="215.0" y="1075.0" width="700.0" height="110.0" stroke="#455a64" fill="#e3e8eb" stroke-width="1.8" />
+<rect x="195.0" y="1072.0" width="20.0" height="116.0" stroke="#455a64" fill="#b0bec5" stroke-width="1" />
+<rect x="915.0" y="1072.0" width="20.0" height="116.0" stroke="#455a64" fill="#b0bec5" stroke-width="1" />
+<circle cx="332.0" cy="1130.0" r="38.0" stroke="#333" fill="#fff" stroke-width="1.2" />
+<circle cx="565.0" cy="1130.0" r="38.0" stroke="#333" fill="#fff" stroke-width="1.2" />
+<circle cx="798.0" cy="1130.0" r="38.0" stroke="#333" fill="#fff" stroke-width="1.2" />
+<text x="565.0" y="1183.0" font-size="1" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif"></text>
+<text x="945.0" y="1122.0" font-size="1" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif"></text>
+<text x="158.0" y="1136.0" font-size="15" text-anchor="end" fill="#2e7d32" style="font-family:Helvetica,Arial,sans-serif" font-weight="bold">Tomates naines (3)</text>
+<line x1="935.0" y1="1130.0" x2="950.0" y2="1130.0" stroke="#455a64" stroke-width="5" />
+<line x1="182.0" y1="1130.0" x2="195.0" y2="1130.0" stroke="#1d6fb8" stroke-width="3" />
+<circle cx="185.0" cy="1130.0" r="5.0" stroke="#1d6fb8" fill="#fff" stroke-width="1.5" />
+<rect x="215.0" y="1250.0" width="700.0" height="110.0" stroke="#455a64" fill="#e3e8eb" stroke-width="1.8" />
+<rect x="195.0" y="1247.0" width="20.0" height="116.0" stroke="#455a64" fill="#b0bec5" stroke-width="1" />
+<rect x="915.0" y="1247.0" width="20.0" height="116.0" stroke="#455a64" fill="#b0bec5" stroke-width="1" />
+<circle cx="273.3" cy="1305.0" r="25.5" stroke="#333" fill="#fff" stroke-width="1.2" />
+<circle cx="390.0" cy="1305.0" r="25.5" stroke="#333" fill="#fff" stroke-width="1.2" />
+<circle cx="506.7" cy="1305.0" r="25.5" stroke="#333" fill="#fff" stroke-width="1.2" />
+<circle cx="623.3" cy="1305.0" r="25.5" stroke="#333" fill="#fff" stroke-width="1.2" />
+<circle cx="740.0" cy="1305.0" r="25.5" stroke="#333" fill="#fff" stroke-width="1.2" />
+<circle cx="856.7" cy="1305.0" r="25.5" stroke="#333" fill="#fff" stroke-width="1.2" />
+<text x="565.0" y="1358.0" font-size="1" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif"></text>
+<text x="945.0" y="1297.0" font-size="1" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif"></text>
+<text x="158.0" y="1311.0" font-size="15" text-anchor="end" fill="#2e7d32" style="font-family:Helvetica,Arial,sans-serif" font-weight="bold">Pois nains (6)</text>
+<line x1="935.0" y1="1305.0" x2="950.0" y2="1305.0" stroke="#455a64" stroke-width="5" />
+<line x1="182.0" y1="1305.0" x2="195.0" y2="1305.0" stroke="#1d6fb8" stroke-width="3" />
+<circle cx="185.0" cy="1305.0" r="5.0" stroke="#1d6fb8" fill="#fff" stroke-width="1.5" />
+<line x1="215.0" y1="1014.0" x2="332.0" y2="1014.0" stroke="#c62828" stroke-width="1" marker-start="url(#fl)" marker-end="url(#fl)"/>
+<text x="273.5" y="1009.0" font-size="14" text-anchor="middle" fill="#c62828" style="font-family:Helvetica,Arial,sans-serif">117</text>
+<line x1="332.0" y1="1014.0" x2="565.0" y2="1014.0" stroke="#c62828" stroke-width="1" marker-start="url(#fl)" marker-end="url(#fl)"/>
+<text x="448.5" y="1009.0" font-size="14" text-anchor="middle" fill="#c62828" style="font-family:Helvetica,Arial,sans-serif">233</text>
+<line x1="565.0" y1="1014.0" x2="798.0" y2="1014.0" stroke="#c62828" stroke-width="1" marker-start="url(#fl)" marker-end="url(#fl)"/>
+<text x="681.5" y="1009.0" font-size="14" text-anchor="middle" fill="#c62828" style="font-family:Helvetica,Arial,sans-serif">233</text>
+<line x1="215.0" y1="1407.0" x2="273.3" y2="1407.0" stroke="#c62828" stroke-width="1" marker-start="url(#fl)" marker-end="url(#fl)"/>
+<text x="244.2" y="1425.0" font-size="14" text-anchor="middle" fill="#c62828" style="font-family:Helvetica,Arial,sans-serif">58.3</text>
+<line x1="273.3" y1="1407.0" x2="390.0" y2="1407.0" stroke="#c62828" stroke-width="1" marker-start="url(#fl)" marker-end="url(#fl)"/>
+<text x="331.6" y="1425.0" font-size="14" text-anchor="middle" fill="#c62828" style="font-family:Helvetica,Arial,sans-serif">116.7</text>
+<line x1="390.0" y1="1407.0" x2="506.7" y2="1407.0" stroke="#c62828" stroke-width="1" marker-start="url(#fl)" marker-end="url(#fl)"/>
+<text x="448.4" y="1425.0" font-size="14" text-anchor="middle" fill="#c62828" style="font-family:Helvetica,Arial,sans-serif">116.7</text>
+<line x1="506.7" y1="1407.0" x2="623.3" y2="1407.0" stroke="#c62828" stroke-width="1" marker-start="url(#fl)" marker-end="url(#fl)"/>
+<text x="565.0" y="1425.0" font-size="14" text-anchor="middle" fill="#c62828" style="font-family:Helvetica,Arial,sans-serif">116.6</text>
+<line x1="623.3" y1="1407.0" x2="740.0" y2="1407.0" stroke="#c62828" stroke-width="1" marker-start="url(#fl)" marker-end="url(#fl)"/>
+<text x="681.6" y="1425.0" font-size="14" text-anchor="middle" fill="#c62828" style="font-family:Helvetica,Arial,sans-serif">116.7</text>
+<line x1="740.0" y1="1407.0" x2="856.7" y2="1407.0" stroke="#c62828" stroke-width="1" marker-start="url(#fl)" marker-end="url(#fl)"/>
+<text x="798.4" y="1425.0" font-size="14" text-anchor="middle" fill="#c62828" style="font-family:Helvetica,Arial,sans-serif">116.7</text>
+<line x1="182.0" y1="1115.0" x2="182.0" y2="1372.0" stroke="#1d6fb8" stroke-width="5" />
+<circle cx="182.0" cy="1372.0" r="10.0" stroke="#1d6fb8" fill="#cfe5f7" stroke-width="2" />
+<rect x="950.0" y="1090.0" width="40.0" height="255.0" stroke="#455a64" fill="#e3e8eb" stroke-width="1.8" />
+<circle cx="970.0" cy="1365.0" r="20.0" stroke="#455a64" fill="#90a4ae" stroke-width="2" />
+<text x="1002.0" y="1110.0" font-size="14" text-anchor="start" fill="#455a64" style="font-family:Helvetica,Arial,sans-serif">Collecteur Ø40</text>
+<text x="1002.0" y="1370.0" font-size="14" text-anchor="start" fill="#455a64" style="font-family:Helvetica,Arial,sans-serif">Descente Ø40</text>
+<text x="1002.0" y="1170.0" font-size="14" text-anchor="start" fill="#455a64" style="font-family:Helvetica,Arial,sans-serif">Sortie Ø25 → Ø32</text>
+<text x="212.0" y="1383.0" font-size="14" text-anchor="start" fill="#1d6fb8" style="font-family:Helvetica,Arial,sans-serif">Nourrice PE Ø16 + vannes</text>
+<text x="580.0" y="1383.0" font-size="12" text-anchor="middle" fill="#8a5a2b" style="font-family:Helvetica,Arial,sans-serif">passage câbles</text>
+<text x="580.0" y="1054.0" font-size="14" text-anchor="middle" fill="#00897b" style="font-family:Helvetica,Arial,sans-serif">AVANT (jeu 40 mm pour l'air)</text>
+<rect x="20.0" y="1538.0" width="1110.0" height="152.0" stroke="#000" fill="#fff" stroke-width="1.2" />
+<text x="35.0" y="1572.0" font-size="26.0" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif" font-weight="bold">Armoire hydroponique NFT · Vues de dessus des niveaux</text>
+<text x="35.0" y="1602.0" font-size="19.0" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif">Vue de dessus : l'avant (portes) est en haut de chaque vue. Trous de pots Ø51 (pots 2") et Ø76 (pots 3").</text>
+<text x="1115.0" y="1572.0" font-size="19.0" text-anchor="end" fill="#000" style="font-family:Helvetica,Arial,sans-serif">Échelle 1:5 · cotes en mm</text>
+<text x="35.0" y="1630.0" font-size="18.0" text-anchor="start" fill="#333" style="font-family:Helvetica,Arial,sans-serif">Tubes : 700 mm entre bouchons, posés à plat sur l'étagère inclinée. Trous cotés depuis l'extrémité côté entrée.</text>
+<text x="35.0" y="1656.0" font-size="18.0" text-anchor="start" fill="#333" style="font-family:Helvetica,Arial,sans-serif">Salades en quinconce entre tubes voisins. Pois : 2 à 3 graines par pot.</text>
+</svg>

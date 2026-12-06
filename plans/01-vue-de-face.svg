@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="164.0mm" height="267.0mm" viewBox="0 0 1640 2670">
+<rect width="100%" height="100%" fill="#fff"/>
+<defs><marker id="fl" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#c62828"/></marker><pattern id="hach" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="12" stroke="#8a5a2b" stroke-width="1.2"/></pattern></defs>
+<rect x="440.0" y="120.0" width="15.0" height="2120.0" stroke="#8a5a2b" fill="url(#hach)" stroke-width="1.5" />
+<rect x="1275.0" y="120.0" width="15.0" height="2120.0" stroke="#8a5a2b" fill="url(#hach)" stroke-width="1.5" />
+<rect x="455.0" y="120.0" width="820.0" height="15.0" stroke="#8a5a2b" fill="url(#hach)" stroke-width="1.5" />
+<rect x="455.0" y="2225.0" width="820.0" height="15.0" stroke="#8a5a2b" fill="url(#hach)" stroke-width="1.5" />
+<rect x="455.0" y="135.0" width="820.0" height="2090.0" stroke="#ccc" fill="#fafafa" stroke-width="0.8" />
+<rect x="480.0" y="2240.0" width="40.0" height="30.0" stroke="#555" fill="#bbb" stroke-width="1.5" />
+<rect x="1210.0" y="2240.0" width="40.0" height="30.0" stroke="#555" fill="#bbb" stroke-width="1.5" />
+<rect x="455.0" y="2213.0" width="820.0" height="12.0" stroke="#455a64" fill="#e3e8eb" stroke-width="1" />
+<rect x="605.0" y="2211.0" width="40.0" height="3.0" stroke="#b3261e" fill="#b3261e" stroke-width="1.5" />
+<text x="651.0" y="2211.0" font-size="15" text-anchor="start" fill="#b3261e" style="font-family:Helvetica,Arial,sans-serif">Détecteur de fuite</text>
+<rect x="720.0" y="1925.0" width="550.0" height="300.0" stroke="#455a64" fill="#eef1f3" stroke-width="2" />
+<rect x="725.0" y="2060.0" width="540.0" height="160.0" stroke="none" fill="#cfe5f7" stroke-width="0" />
+<line x1="725.0" y1="2060.0" x2="1265.0" y2="2060.0" stroke="#1d6fb8" stroke-width="1.2" stroke-dasharray="8 5"/>
+<line x1="725.0" y1="2170.0" x2="1265.0" y2="2170.0" stroke="#1d6fb8" stroke-width="1.2" stroke-dasharray="3 5"/>
+<text x="1258.0" y="2054.0" font-size="15" text-anchor="end" fill="#1d6fb8" style="font-family:Helvetica,Arial,sans-serif">niveau max (160)</text>
+<text x="1258.0" y="2164.0" font-size="15" text-anchor="end" fill="#1d6fb8" style="font-family:Helvetica,Arial,sans-serif">niveau min (50)</text>
+<text x="995.0" y="1951.0" font-size="20" text-anchor="middle" fill="#455a64" style="font-family:Helvetica,Arial,sans-serif" font-weight="bold">Cuve opaque ≈ 30 L</text>
+<rect x="745.0" y="2130.0" width="80.0" height="90.0" stroke="#455a64" fill="#90a4ae" stroke-width="1.5" />
+<text x="785.0" y="2175.0" font-size="15" text-anchor="middle" fill="#fff" style="font-family:Helvetica,Arial,sans-serif">Pompe</text>
+<rect x="1015.0" y="1777.0" width="50.0" height="28.0" stroke="#b3261e" fill="#fff" stroke-width="1.5" />
+<text x="1070.0" y="1797.0" font-size="15" text-anchor="start" fill="#b3261e" style="font-family:Helvetica,Arial,sans-serif">Sonar JSN-SR04T</text>
+<line x1="1040.0" y1="1805.0" x2="1040.0" y2="2060.0" stroke="#c62828" stroke-width="1" marker-start="url(#fl)" marker-end="url(#fl)"/>
+<text x="1054.0" y="1932.5" font-size="14" text-anchor="middle" fill="#c62828" style="font-family:Helvetica,Arial,sans-serif" transform="rotate(-90 1054.0 1932.5)">≥ 250 (zone morte)</text>
+<rect x="455.0" y="1920.0" width="100.0" height="200.0" stroke="#b3261e" fill="#fdecea" stroke-width="2" />
+<text x="505.0" y="2012.0" font-size="16" text-anchor="middle" fill="#b3261e" style="font-family:Helvetica,Arial,sans-serif" font-weight="bold">Boîtier</text>
+<text x="505.0" y="2034.0" font-size="16" text-anchor="middle" fill="#b3261e" style="font-family:Helvetica,Arial,sans-serif" font-weight="bold">IP65</text>
+<rect x="570.0" y="2010.0" width="130.0" height="90.0" stroke="#b3261e" fill="#fff" stroke-width="1.2" />
+<text x="635.0" y="2061.0" font-size="14" text-anchor="middle" fill="#b3261e" style="font-family:Helvetica,Arial,sans-serif">Drivers LED</text>
+<rect x="570.0" y="2120.0" width="130.0" height="70.0" stroke="#b3261e" fill="#fff" stroke-width="1.2" />
+<text x="635.0" y="2161.0" font-size="14" text-anchor="middle" fill="#b3261e" style="font-family:Helvetica,Arial,sans-serif">Alim. 5 V / 12 V</text>
+<polygon points="456.0,1760.0 1274.0,1776.0 1274.0,1791.0 456.0,1775.0" stroke="#8a5a2b" fill="#f3e3c8" stroke-width="1.5" />
+<rect x="455.0" y="1775.0" width="22.0" height="44.0" stroke="#8a5a2b" fill="#f3e3c8" stroke-width="1" />
+<rect x="1253.0" y="1791.0" width="22.0" height="44.0" stroke="#8a5a2b" fill="#f3e3c8" stroke-width="1" />
+<polygon points="456.0,1315.0 1274.0,1331.0 1274.0,1346.0 456.0,1330.0" stroke="#8a5a2b" fill="#f3e3c8" stroke-width="1.5" />
+<rect x="455.0" y="1330.0" width="22.0" height="44.0" stroke="#8a5a2b" fill="#f3e3c8" stroke-width="1" />
+<rect x="1253.0" y="1346.0" width="22.0" height="44.0" stroke="#8a5a2b" fill="#f3e3c8" stroke-width="1" />
+<polygon points="456.0,850.0 1274.0,866.0 1274.0,881.0 456.0,865.0" stroke="#8a5a2b" fill="#f3e3c8" stroke-width="1.5" />
+<rect x="455.0" y="865.0" width="22.0" height="44.0" stroke="#8a5a2b" fill="#f3e3c8" stroke-width="1" />
+<rect x="1253.0" y="881.0" width="22.0" height="44.0" stroke="#8a5a2b" fill="#f3e3c8" stroke-width="1" />
+<polygon points="500.0,1760.9 1200.0,1774.6 1200.0,1694.6 500.0,1680.9" stroke="#455a64" fill="#e3e8eb" stroke-width="2" />
+<rect x="480.0" y="1677.9" width="20.0" height="86.0" stroke="#455a64" fill="#b0bec5" stroke-width="1.2" />
+<rect x="1200.0" y="1691.6" width="20.0" height="86.0" stroke="#455a64" fill="#b0bec5" stroke-width="1.2" />
+<line x1="500.0" y1="1756.9" x2="1200.0" y2="1770.6" stroke="#1d6fb8" stroke-width="3" />
+<rect x="562.5" y="1674.6" width="50.0" height="56.0" stroke="#555" fill="#fff" stroke-width="1" stroke-dasharray="4 3"/>
+<ellipse cx="587.5" cy="1589.6" rx="55" ry="85.0" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.2" opacity="0.8"/>
+<rect x="737.5" y="1678.0" width="50.0" height="56.0" stroke="#555" fill="#fff" stroke-width="1" stroke-dasharray="4 3"/>
+<ellipse cx="762.5" cy="1593.0" rx="55" ry="85.0" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.2" opacity="0.8"/>
+<rect x="912.5" y="1681.4" width="50.0" height="56.0" stroke="#555" fill="#fff" stroke-width="1" stroke-dasharray="4 3"/>
+<ellipse cx="937.5" cy="1596.4" rx="55" ry="85.0" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.2" opacity="0.8"/>
+<rect x="1087.5" y="1684.9" width="50.0" height="56.0" stroke="#555" fill="#fff" stroke-width="1" stroke-dasharray="4 3"/>
+<ellipse cx="1112.5" cy="1599.9" rx="55" ry="85.0" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.2" opacity="0.8"/>
+<text x="865.0" y="1486.0" font-size="20" text-anchor="middle" fill="#2e7d32" style="font-family:Helvetica,Arial,sans-serif" font-weight="bold">Niveau A1 · Salades</text>
+<circle cx="1255.0" cy="1755.6" r="20.0" stroke="#455a64" fill="#e3e8eb" stroke-width="1.5" />
+<line x1="1220.0" y1="1762.6" x2="1235.0" y2="1762.6" stroke="#455a64" stroke-width="6" />
+<polygon points="500.0,1315.9 1200.0,1329.6 1200.0,1249.6 500.0,1235.9" stroke="#455a64" fill="#e3e8eb" stroke-width="2" />
+<rect x="480.0" y="1232.9" width="20.0" height="86.0" stroke="#455a64" fill="#b0bec5" stroke-width="1.2" />
+<rect x="1200.0" y="1246.6" width="20.0" height="86.0" stroke="#455a64" fill="#b0bec5" stroke-width="1.2" />
+<line x1="500.0" y1="1311.9" x2="1200.0" y2="1325.6" stroke="#1d6fb8" stroke-width="3" />
+<rect x="562.5" y="1229.6" width="50.0" height="56.0" stroke="#555" fill="#fff" stroke-width="1" stroke-dasharray="4 3"/>
+<ellipse cx="587.5" cy="1144.6" rx="55" ry="85.0" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.2" opacity="0.8"/>
+<rect x="737.5" y="1233.0" width="50.0" height="56.0" stroke="#555" fill="#fff" stroke-width="1" stroke-dasharray="4 3"/>
+<ellipse cx="762.5" cy="1148.0" rx="55" ry="85.0" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.2" opacity="0.8"/>
+<rect x="912.5" y="1236.4" width="50.0" height="56.0" stroke="#555" fill="#fff" stroke-width="1" stroke-dasharray="4 3"/>
+<ellipse cx="937.5" cy="1151.4" rx="55" ry="85.0" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.2" opacity="0.8"/>
+<rect x="1087.5" y="1239.9" width="50.0" height="56.0" stroke="#555" fill="#fff" stroke-width="1" stroke-dasharray="4 3"/>
+<ellipse cx="1112.5" cy="1154.9" rx="55" ry="85.0" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.2" opacity="0.8"/>
+<text x="865.0" y="1041.0" font-size="20" text-anchor="middle" fill="#2e7d32" style="font-family:Helvetica,Arial,sans-serif" font-weight="bold">Niveau A2 · Basilic, Salades</text>
+<circle cx="1255.0" cy="1310.6" r="20.0" stroke="#455a64" fill="#e3e8eb" stroke-width="1.5" />
+<line x1="1220.0" y1="1317.6" x2="1235.0" y2="1317.6" stroke="#455a64" stroke-width="6" />
+<polygon points="500.0,850.9 1200.0,864.6 1200.0,754.6 500.0,740.9" stroke="#455a64" fill="#e3e8eb" stroke-width="2" />
+<rect x="480.0" y="737.9" width="20.0" height="116.0" stroke="#455a64" fill="#b0bec5" stroke-width="1.2" />
+<rect x="1200.0" y="751.6" width="20.0" height="116.0" stroke="#455a64" fill="#b0bec5" stroke-width="1.2" />
+<line x1="500.0" y1="846.9" x2="1200.0" y2="860.6" stroke="#1d6fb8" stroke-width="3" />
+<rect x="579.5" y="735.2" width="75.0" height="74.0" stroke="#555" fill="#fff" stroke-width="1" stroke-dasharray="4 3"/>
+<ellipse cx="617.0" cy="605.2" rx="70" ry="130.0" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.2" opacity="0.8"/>
+<rect x="812.5" y="739.7" width="75.0" height="74.0" stroke="#555" fill="#fff" stroke-width="1" stroke-dasharray="4 3"/>
+<ellipse cx="850.0" cy="609.7" rx="70" ry="130.0" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.2" opacity="0.8"/>
+<rect x="1045.5" y="744.3" width="75.0" height="74.0" stroke="#555" fill="#fff" stroke-width="1" stroke-dasharray="4 3"/>
+<ellipse cx="1083.0" cy="614.3" rx="70" ry="130.0" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.2" opacity="0.8"/>
+<text x="865.0" y="436.0" font-size="20" text-anchor="middle" fill="#2e7d32" style="font-family:Helvetica,Arial,sans-serif" font-weight="bold">Niveau B · Pois nains, Tomates naines</text>
+<circle cx="1255.0" cy="845.6" r="20.0" stroke="#455a64" fill="#e3e8eb" stroke-width="1.5" />
+<line x1="1220.0" y1="852.6" x2="1235.0" y2="852.6" stroke="#455a64" stroke-width="6" />
+<rect x="515.0" y="1330.0" width="700.0" height="30.0" stroke="#9a6b00" fill="#ffe680" stroke-width="1.5" />
+<text x="865.0" y="1375.0" font-size="16" text-anchor="middle" fill="#5d4300" style="font-family:Helvetica,Arial,sans-serif" font-weight="bold">LED A1 ≈ 40 W</text>
+<rect x="515.0" y="865.0" width="700.0" height="30.0" stroke="#9a6b00" fill="#ffe680" stroke-width="1.5" />
+<text x="865.0" y="910.0" font-size="16" text-anchor="middle" fill="#5d4300" style="font-family:Helvetica,Arial,sans-serif" font-weight="bold">LED A2 ≈ 40 W</text>
+<rect x="515.0" y="225.0" width="700.0" height="35.0" stroke="#9a6b00" fill="#ffe680" stroke-width="1.5" />
+<text x="865.0" y="277.5" font-size="16" text-anchor="middle" fill="#5d4300" style="font-family:Helvetica,Arial,sans-serif" font-weight="bold">LED B ≈ 65–80 W</text>
+<line x1="605.0" y1="135.0" x2="605.0" y2="225.0" stroke="#555" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="1125.0" y1="135.0" x2="1125.0" y2="225.0" stroke="#555" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="1135.0" y="195.0" font-size="14" text-anchor="start" fill="#555" style="font-family:Helvetica,Arial,sans-serif">suspentes réglables</text>
+<rect x="645.0" y="135.0" width="120.0" height="25.0" stroke="#333" fill="#cfd8dc" stroke-width="1.5" />
+<line x1="705.0" y1="137.0" x2="705.0" y2="80.0" stroke="#333" stroke-width="2" marker-end="url(#fl)"/>
+<rect x="965.0" y="135.0" width="120.0" height="25.0" stroke="#333" fill="#cfd8dc" stroke-width="1.5" />
+<line x1="1025.0" y1="137.0" x2="1025.0" y2="80.0" stroke="#333" stroke-width="2" marker-end="url(#fl)"/>
+<text x="865.0" y="180.0" font-size="15" text-anchor="middle" fill="#333" style="font-family:Helvetica,Arial,sans-serif">2 ventilateurs 120 mm (extraction)</text>
+<line x1="467.0" y1="1945.0" x2="467.0" y2="790.0" stroke="#1d6fb8" stroke-width="5" />
+<line x1="467.0" y1="1945.0" x2="775.0" y2="1945.0" stroke="#1d6fb8" stroke-width="5" />
+<line x1="775.0" y1="1945.0" x2="775.0" y2="2130.0" stroke="#1d6fb8" stroke-width="5" />
+<text x="481.0" y="810.0" font-size="15" text-anchor="start" fill="#1d6fb8" style="font-family:Helvetica,Arial,sans-serif">Colonne PE Ø20</text>
+<line x1="1255.0" y1="830.0" x2="1255.0" y2="1815.0" stroke="#455a64" stroke-width="9" opacity="0.6"/>
+<line x1="1255.0" y1="1815.0" x2="1215.0" y2="1935.0" stroke="#455a64" stroke-width="9" opacity="0.6"/>
+<text x="1241.0" y="1115.0" font-size="15" text-anchor="end" fill="#455a64" style="font-family:Helvetica,Arial,sans-serif">Retour PVC Ø40</text>
+<rect x="458.0" y="610.0" width="14.0" height="40.0" stroke="#b3261e" fill="#fff" stroke-width="1.5" />
+<text x="477.0" y="630.0" font-size="15" text-anchor="start" fill="#b3261e" style="font-family:Helvetica,Arial,sans-serif">SHT31 (air)</text>
+<line x1="440.0" y1="2270.0" x2="440.0" y2="2346.0" stroke="#c62828" stroke-width="0.8" />
+<line x1="1290.0" y1="2270.0" x2="1290.0" y2="2346.0" stroke="#c62828" stroke-width="0.8" />
+<line x1="440.0" y1="2340.0" x2="1290.0" y2="2340.0" stroke="#c62828" stroke-width="1" marker-start="url(#fl)" marker-end="url(#fl)"/>
+<text x="865.0" y="2364.0" font-size="20" text-anchor="middle" fill="#c62828" style="font-family:Helvetica,Arial,sans-serif">850 (extérieur)</text>
+<line x1="455.0" y1="2225.0" x2="455.0" y2="2406.0" stroke="#c62828" stroke-width="0.8" />
+<line x1="1275.0" y1="2225.0" x2="1275.0" y2="2406.0" stroke="#c62828" stroke-width="0.8" />
+<line x1="455.0" y1="2400.0" x2="1275.0" y2="2400.0" stroke="#c62828" stroke-width="1" marker-start="url(#fl)" marker-end="url(#fl)"/>
+<text x="865.0" y="2424.0" font-size="20" text-anchor="middle" fill="#c62828" style="font-family:Helvetica,Arial,sans-serif">820 (intérieur)</text>
+<line x1="440.0" y1="2270.0" x2="204.0" y2="2270.0" stroke="#c62828" stroke-width="0.8" />
+<line x1="440.0" y1="120.0" x2="204.0" y2="120.0" stroke="#c62828" stroke-width="0.8" />
+<line x1="210.0" y1="2270.0" x2="210.0" y2="120.0" stroke="#c62828" stroke-width="1" marker-start="url(#fl)" marker-end="url(#fl)"/>
+<text x="204.0" y="1195.0" font-size="20" text-anchor="middle" fill="#c62828" style="font-family:Helvetica,Arial,sans-serif" transform="rotate(-90 204.0 1195.0)">2150 (extérieur)</text>
+<line x1="290.0" y1="2240.0" x2="440.0" y2="2240.0" stroke="#c62828" stroke-width="0.6" stroke-dasharray="4 4"/>
+<text x="285.0" y="2246.0" font-size="17" text-anchor="end" fill="#c62828" style="font-family:Helvetica,Arial,sans-serif">Patins : 30</text>
+<line x1="290.0" y1="2225.0" x2="440.0" y2="2225.0" stroke="#c62828" stroke-width="0.6" stroke-dasharray="4 4"/>
+<text x="285.0" y="2231.0" font-size="17" text-anchor="end" fill="#c62828" style="font-family:Helvetica,Arial,sans-serif">Fond : 45</text>
+<line x1="290.0" y1="1760.0" x2="440.0" y2="1760.0" stroke="#c62828" stroke-width="0.6" stroke-dasharray="4 4"/>
+<text x="285.0" y="1766.0" font-size="17" text-anchor="end" fill="#c62828" style="font-family:Helvetica,Arial,sans-serif">S1 dessus (gauche) : 510</text>
+<line x1="290.0" y1="1360.0" x2="440.0" y2="1360.0" stroke="#c62828" stroke-width="0.6" stroke-dasharray="4 4"/>
+<text x="285.0" y="1366.0" font-size="17" text-anchor="end" fill="#c62828" style="font-family:Helvetica,Arial,sans-serif">LED A1 : 910</text>
+<line x1="290.0" y1="1315.0" x2="440.0" y2="1315.0" stroke="#c62828" stroke-width="0.6" stroke-dasharray="4 4"/>
+<text x="285.0" y="1321.0" font-size="17" text-anchor="end" fill="#c62828" style="font-family:Helvetica,Arial,sans-serif">S2 dessus (gauche) : 955</text>
+<line x1="290.0" y1="895.0" x2="440.0" y2="895.0" stroke="#c62828" stroke-width="0.6" stroke-dasharray="4 4"/>
+<text x="285.0" y="901.0" font-size="17" text-anchor="end" fill="#c62828" style="font-family:Helvetica,Arial,sans-serif">LED A2 : 1375</text>
+<line x1="290.0" y1="850.0" x2="440.0" y2="850.0" stroke="#c62828" stroke-width="0.6" stroke-dasharray="4 4"/>
+<text x="285.0" y="856.0" font-size="17" text-anchor="end" fill="#c62828" style="font-family:Helvetica,Arial,sans-serif">S3 dessus (gauche) : 1420</text>
+<line x1="290.0" y1="260.0" x2="440.0" y2="260.0" stroke="#c62828" stroke-width="0.6" stroke-dasharray="4 4"/>
+<text x="285.0" y="266.0" font-size="17" text-anchor="end" fill="#c62828" style="font-family:Helvetica,Arial,sans-serif">LED B (réglable) : 2010</text>
+<line x1="290.0" y1="135.0" x2="440.0" y2="135.0" stroke="#c62828" stroke-width="0.6" stroke-dasharray="4 4"/>
+<text x="285.0" y="141.0" font-size="17" text-anchor="end" fill="#c62828" style="font-family:Helvetica,Arial,sans-serif">Plafond intérieur : 2135</text>
+<text x="725.0" y="1845.0" font-size="14" text-anchor="middle" fill="#c62828" style="font-family:Helvetica,Arial,sans-serif">Pente 16 mm sur 818 mm ≈ 2 % (entrée à gauche, sortie à droite)</text>
+<line x1="1290.0" y1="2225.0" x2="1356.0" y2="2225.0" stroke="#c62828" stroke-width="0.8" />
+<line x1="1290.0" y1="1775.0" x2="1356.0" y2="1775.0" stroke="#c62828" stroke-width="0.8" />
+<line x1="1350.0" y1="2225.0" x2="1350.0" y2="1775.0" stroke="#c62828" stroke-width="1" marker-start="url(#fl)" marker-end="url(#fl)"/>
+<text x="1367.0" y="2000.0" font-size="17" text-anchor="middle" fill="#c62828" style="font-family:Helvetica,Arial,sans-serif" transform="rotate(-90 1367.0 2000.0)">450</text>
+<text x="1385.0" y="2006.0" font-size="19" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif" font-weight="bold">Zone technique</text>
+<line x1="1290.0" y1="1760.0" x2="1356.0" y2="1760.0" stroke="#c62828" stroke-width="0.8" />
+<line x1="1290.0" y1="1330.0" x2="1356.0" y2="1330.0" stroke="#c62828" stroke-width="0.8" />
+<line x1="1350.0" y1="1760.0" x2="1350.0" y2="1330.0" stroke="#c62828" stroke-width="1" marker-start="url(#fl)" marker-end="url(#fl)"/>
+<text x="1367.0" y="1545.0" font-size="17" text-anchor="middle" fill="#c62828" style="font-family:Helvetica,Arial,sans-serif" transform="rotate(-90 1367.0 1545.0)">430</text>
+<text x="1385.0" y="1551.0" font-size="19" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif" font-weight="bold">Zone A : niveau A1</text>
+<line x1="1290.0" y1="1315.0" x2="1356.0" y2="1315.0" stroke="#c62828" stroke-width="0.8" />
+<line x1="1290.0" y1="865.0" x2="1356.0" y2="865.0" stroke="#c62828" stroke-width="0.8" />
+<line x1="1350.0" y1="1315.0" x2="1350.0" y2="865.0" stroke="#c62828" stroke-width="1" marker-start="url(#fl)" marker-end="url(#fl)"/>
+<text x="1367.0" y="1090.0" font-size="17" text-anchor="middle" fill="#c62828" style="font-family:Helvetica,Arial,sans-serif" transform="rotate(-90 1367.0 1090.0)">450</text>
+<text x="1385.0" y="1096.0" font-size="19" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif" font-weight="bold">Zone A : niveau A2</text>
+<line x1="1290.0" y1="850.0" x2="1356.0" y2="850.0" stroke="#c62828" stroke-width="0.8" />
+<line x1="1290.0" y1="135.0" x2="1356.0" y2="135.0" stroke="#c62828" stroke-width="0.8" />
+<line x1="1350.0" y1="850.0" x2="1350.0" y2="135.0" stroke="#c62828" stroke-width="1" marker-start="url(#fl)" marker-end="url(#fl)"/>
+<text x="1367.0" y="492.5" font-size="17" text-anchor="middle" fill="#c62828" style="font-family:Helvetica,Arial,sans-serif" transform="rotate(-90 1367.0 492.5)">715</text>
+<text x="1385.0" y="498.5" font-size="19" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif" font-weight="bold">Zone B</text>
+<rect x="20.0" y="2498.0" width="1600.0" height="152.0" stroke="#000" fill="#fff" stroke-width="1.2" />
+<text x="35.0" y="2532.0" font-size="26.0" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif" font-weight="bold">Armoire hydroponique NFT · Vue de face, portes retirées</text>
+<text x="35.0" y="2562.0" font-size="19.0" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif">Façade sans portes. Hauteurs mesurées depuis le sol, côté gauche (côté entrée d'eau).</text>
+<text x="1605.0" y="2532.0" font-size="19.0" text-anchor="end" fill="#000" style="font-family:Helvetica,Arial,sans-serif">Échelle 1:10 · cotes en mm</text>
+<text x="35.0" y="2590.0" font-size="18.0" text-anchor="start" fill="#333" style="font-family:Helvetica,Arial,sans-serif">Hachures : contreplaqué 15 mm. Bleu : eau. Jaune : éclairage. Rouge : électronique.</text>
+<text x="35.0" y="2616.0" font-size="18.0" text-anchor="start" fill="#333" style="font-family:Helvetica,Arial,sans-serif">Plantes dessinées à maturité indicative (salades ≈ 17 cm, tomates/pois nains ≈ 26 cm).</text>
+</svg>

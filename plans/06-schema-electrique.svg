@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="340.0mm" height="280.0mm" viewBox="0 0 1700 1400">
+<rect width="100%" height="100%" fill="#fff"/>
+<defs><marker id="fl" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#c62828"/></marker><pattern id="hach" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="12" stroke="#8a5a2b" stroke-width="1.2"/></pattern></defs>
+<rect x="60.0" y="60.0" width="300.0" height="140.0" stroke="#000" fill="#eee" stroke-width="2" rx="8"/>
+<text x="210.0" y="90.0" font-size="21" text-anchor="middle" fill="#000" style="font-family:Helvetica,Arial,sans-serif" font-weight="bold">Secteur 230 V</text>
+<text x="74.0" y="120.0" font-size="16" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif">Prise protégée différentiel 30 mA</text>
+<text x="74.0" y="144.0" font-size="16" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif">Fusible 5 A en tête</text>
+<text x="74.0" y="168.0" font-size="16" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif">Bornier de répartition</text>
+<rect x="60.0" y="300.0" width="300.0" height="120.0" stroke="#b3261e" fill="#fff" stroke-width="2" rx="8"/>
+<text x="210.0" y="330.0" font-size="21" text-anchor="middle" fill="#000" style="font-family:Helvetica,Arial,sans-serif" font-weight="bold">Alim. 5 V 3 A</text>
+<text x="74.0" y="360.0" font-size="16" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif">→ 2 ESP32 (VIN 5 V)</text>
+<text x="74.0" y="384.0" font-size="16" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif">→ capteurs 5 V, relais JD-VCC</text>
+<rect x="60.0" y="470.0" width="300.0" height="100.0" stroke="#b3261e" fill="#fff" stroke-width="2" rx="8"/>
+<text x="210.0" y="500.0" font-size="21" text-anchor="middle" fill="#000" style="font-family:Helvetica,Arial,sans-serif" font-weight="bold">Alim. 12 V 2 A</text>
+<text x="74.0" y="530.0" font-size="16" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif">→ ventilateurs (via relais 4)</text>
+<rect x="470.0" y="300.0" width="360.0" height="380.0" stroke="#b3261e" fill="#fdecea" stroke-width="2" rx="8"/>
+<text x="650.0" y="330.0" font-size="21" text-anchor="middle" fill="#000" style="font-family:Helvetica,Arial,sans-serif" font-weight="bold">Module Capteur (ESP32)</text>
+<text x="484.0" y="360.0" font-size="16" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif">GPIO 4   DS18B20 eau (+4,7 kΩ)</text>
+<text x="484.0" y="384.0" font-size="16" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif">GPIO 34  Sonde EC (TDS)</text>
+<text x="484.0" y="408.0" font-size="16" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif">GPIO 5/18 Sonar Trig/Echo (div. 5→3,3 V)</text>
+<text x="484.0" y="432.0" font-size="16" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif">GPIO 35  Présence eau (retour)</text>
+<text x="484.0" y="456.0" font-size="16" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif">GPIO 21/22 SHT31 SDA/SCL (air)</text>
+<text x="484.0" y="480.0" font-size="16" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif">GPIO 39  Détecteur de fuite (DO)</text>
+<text x="484.0" y="504.0" font-size="16" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif">GPIO 16/17 CAN RX/TX</text>
+<text x="484.0" y="528.0" font-size="16" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif">         → SN65HVD230</text>
+<text x="484.0" y="552.0" font-size="16" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif">Programme : PlatformIO-Capteur-Armoire</text>
+<rect x="470.0" y="760.0" width="360.0" height="300.0" stroke="#b3261e" fill="#fdecea" stroke-width="2" rx="8"/>
+<text x="650.0" y="790.0" font-size="21" text-anchor="middle" fill="#000" style="font-family:Helvetica,Arial,sans-serif" font-weight="bold">Module Gateway (ESP32)</text>
+<text x="484.0" y="820.0" font-size="16" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif">GPIO 16/17 CAN RX/TX → SN65HVD230</text>
+<text x="484.0" y="844.0" font-size="16" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif">GPIO 32  Relais 1 : pompe</text>
+<text x="484.0" y="868.0" font-size="16" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif">GPIO 33  Relais 2 : LED zone A</text>
+<text x="484.0" y="892.0" font-size="16" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif">GPIO 25  Relais 3 : LED zone B</text>
+<text x="484.0" y="916.0" font-size="16" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif">GPIO 26  Relais 4 : ventilation</text>
+<text x="484.0" y="940.0" font-size="16" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif">Wi-Fi → MQTT (armoire1/…)</text>
+<text x="484.0" y="964.0" font-size="16" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif">Programme : PlatformIO-Gateway-Armoire</text>
+<line x1="650.0" y1="680.0" x2="650.0" y2="760.0" stroke="#6a1b9a" stroke-width="5" />
+<text x="665.0" y="725.0" font-size="16" text-anchor="start" fill="#6a1b9a" style="font-family:Helvetica,Arial,sans-serif">Bus CAN 500 kbit/s (paire torsadée, 120 Ω aux 2 extrémités)</text>
+<rect x="960.0" y="760.0" width="330.0" height="300.0" stroke="#000" fill="#fff" stroke-width="2" rx="8"/>
+<text x="1125.0" y="790.0" font-size="21" text-anchor="middle" fill="#000" style="font-family:Helvetica,Arial,sans-serif" font-weight="bold">Module 4 relais 5 V</text>
+<text x="974.0" y="820.0" font-size="16" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif">Optocoupleurs, actifs à l'état bas</text>
+<text x="974.0" y="844.0" font-size="16" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif">VCC 3,3 V (ESP32), JD-VCC 5 V</text>
+<text x="974.0" y="868.0" font-size="16" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif">Contacts 10 A / 250 V</text>
+<text x="974.0" y="892.0" font-size="16" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif"></text>
+<text x="974.0" y="916.0" font-size="16" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif">R1 → pompe 230 V</text>
+<text x="974.0" y="940.0" font-size="16" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif">R2 → drivers LED A1 + A2</text>
+<text x="974.0" y="964.0" font-size="16" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif">R3 → driver LED B</text>
+<text x="974.0" y="988.0" font-size="16" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif">R4 → +12 V ventilateurs</text>
+<line x1="830.0" y1="900.0" x2="960.0" y2="900.0" stroke="#b3261e" stroke-width="3" marker-end="url(#fl)"/>
+<rect x="1380.0" y="120.0" width="280.0" height="90.0" stroke="#000" fill="#fff" stroke-width="2" rx="8"/>
+<text x="1520.0" y="150.0" font-size="21" text-anchor="middle" fill="#000" style="font-family:Helvetica,Arial,sans-serif" font-weight="bold">Pompe 230 V ≈ 30 W</text>
+<polyline points="1290.0,840.0 1310.0,840.0 1310.0,165.0 1380.0,165.0" stroke="#000" fill="none" stroke-width="2.5" />
+<text x="1296.0" y="834.0" font-size="13" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif">R1</text>
+<rect x="1380.0" y="260.0" width="280.0" height="90.0" stroke="#000" fill="#fffde7" stroke-width="2" rx="8"/>
+<text x="1520.0" y="290.0" font-size="21" text-anchor="middle" fill="#000" style="font-family:Helvetica,Arial,sans-serif" font-weight="bold">Driver LED A (2 × 40 W)</text>
+<polyline points="1290.0,890.0 1328.0,890.0 1328.0,305.0 1380.0,305.0" stroke="#000" fill="none" stroke-width="2.5" />
+<text x="1296.0" y="884.0" font-size="13" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif">R2</text>
+<rect x="1380.0" y="400.0" width="280.0" height="90.0" stroke="#000" fill="#fffde7" stroke-width="2" rx="8"/>
+<text x="1520.0" y="430.0" font-size="21" text-anchor="middle" fill="#000" style="font-family:Helvetica,Arial,sans-serif" font-weight="bold">Driver LED B (65–80 W)</text>
+<polyline points="1290.0,940.0 1346.0,940.0 1346.0,445.0 1380.0,445.0" stroke="#000" fill="none" stroke-width="2.5" />
+<text x="1296.0" y="934.0" font-size="13" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif">R3</text>
+<rect x="1380.0" y="540.0" width="280.0" height="90.0" stroke="#000" fill="#fff" stroke-width="2" rx="8"/>
+<text x="1520.0" y="570.0" font-size="21" text-anchor="middle" fill="#000" style="font-family:Helvetica,Arial,sans-serif" font-weight="bold">Ventilateurs 2 × 12 V</text>
+<polyline points="1290.0,990.0 1364.0,990.0 1364.0,585.0 1380.0,585.0" stroke="#000" fill="none" stroke-width="2.5" />
+<text x="1296.0" y="984.0" font-size="13" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif">R4</text>
+<polyline points="360.0,130.0 1340.0,130.0" stroke="#000" fill="none" stroke-width="2.5" stroke-dasharray="10 6"/>
+<text x="900.0" y="120.0" font-size="16" text-anchor="middle" fill="#000" style="font-family:Helvetica,Arial,sans-serif">Phase 230 V vers les contacts des relais 1 à 3 (neutre et terre directs vers les appareils)</text>
+<line x1="360.0" y1="360.0" x2="470.0" y2="360.0" stroke="#b3261e" stroke-width="3" />
+<polyline points="360.0,360.0 420.0,360.0 420.0,820.0 470.0,820.0" stroke="#b3261e" fill="none" stroke-width="3" />
+<polyline points="360.0,520.0 440.0,520.0 440.0,1110.0 1180.0,1110.0 1180.0,1060.0" stroke="#b3261e" fill="none" stroke-width="3" />
+<text x="800.0" y="1135.0" font-size="16" text-anchor="middle" fill="#b3261e" style="font-family:Helvetica,Arial,sans-serif">+12 V → contact R4</text>
+<line x1="210.0" y1="200.0" x2="210.0" y2="300.0" stroke="#000" stroke-width="2.5" />
+<line x1="210.0" y1="420.0" x2="210.0" y2="470.0" stroke="#000" stroke-width="2.5" />
+<rect x="20.0" y="1228.0" width="1660.0" height="152.0" stroke="#000" fill="#fff" stroke-width="1.2" />
+<text x="35.0" y="1262.0" font-size="26.0" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif" font-weight="bold">Armoire hydroponique NFT · Schéma électrique</text>
+<text x="35.0" y="1292.0" font-size="19.0" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif">Basse tension dans le boîtier IP65. Le 230 V reste dans des borniers fermés, séparé du 5/12 V.</text>
+<text x="1665.0" y="1262.0" font-size="19.0" text-anchor="end" fill="#000" style="font-family:Helvetica,Arial,sans-serif">Sans échelle</text>
+<text x="35.0" y="1320.0" font-size="18.0" text-anchor="start" fill="#333" style="font-family:Helvetica,Arial,sans-serif">Câblage 230 V à faire réaliser ou contrôler par une personne qualifiée. GND communs entre ESP32, capteurs et relais.</text>
+<text x="35.0" y="1346.0" font-size="18.0" text-anchor="start" fill="#333" style="font-family:Helvetica,Arial,sans-serif">Mêmes broches que HydroponX pour le CAN, les capteurs d'eau et les relais 1–2.</text>
+</svg>
