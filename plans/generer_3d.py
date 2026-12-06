@@ -151,6 +151,12 @@ boite("technique", "Détecteur de fuite", xi(150), xi(190), P.Z_INT_BAS + 12, P.
 boite("technique", "Sonde SHT31 (air)", xi(3), xi(17), 1660, 1700, zi(200), zi(180), ELEC)
 
 # ── Éclairage ─────────────────────────────────────────────────────────────────
+# suspentes à cliquet de la LED B (2 pitons sous le dessus, 4 brins)
+for xs in P.SUSP_X:
+    for zz in (P.JEU_AVANT + 60, P.JEU_AVANT + 255):
+        yb = P.LED_B[1]
+        cylindre("lumiere", "Suspente à cliquet", (xi(xs), (yb + P.Z_INT_HAUT) / 2, zi(zz)), 2, P.Z_INT_HAUT - yb, "y",
+                 "#333333")
 for (y0, y1), nom in ((P.LED_A, "LED A ≈ 40 W"), (P.LED_B, "LED B ≈ 65–80 W")):
     for k in range(3):
         z0 = P.JEU_AVANT + 30 + k * 95

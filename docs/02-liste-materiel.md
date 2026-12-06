@@ -43,7 +43,7 @@ L'armoire est ouverte sur l'avant : pas de portes, de charnières, de poignées 
 |---|---|---|---|---|
 | 22 | Barres LED horticoles niveau A | 1 jeu de ≈ 40 W | « full spectrum », 55–75 cm, ≥ 2,3 µmol/J, driver séparé 230 V | 60–120 € |
 | 23 | LED zone B | ≈ 65–80 W | barres ou carte type « quantum board » (ex. HLG 65 V2, 120 × Samsung LM301H, selon [Growled Europe](https://www.growledeurope.com/horticulture-lighting-group-samsung/138-hlg-65-v2-led-horticultural-lamp-4000k-3701048227042.html)), **dimmable**, ≤ 800 × 300 mm | 80–180 € |
-| 24 | Suspentes à cliquet (yoyo) | 1 paire | réglage de la LED B | 8 € |
+| 24 | Suspentes à cliquet (yoyo) 1/8" + 2 pitons à visser | 1 paire (4 brins) | LED B suspendue sous le dessus, course 1250 → 2100 mm ; charge ≥ 5 kg par paire | 8–12 € |
 | | **Sous-total éclairage** | | | **≈ 150–310 €** |
 
 ## 2.4 Électronique (même famille que HydroponX)

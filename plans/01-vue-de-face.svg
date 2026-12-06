@@ -75,7 +75,11 @@
 <text x="865.0" y="437.5" font-size="16" text-anchor="middle" fill="#5d4300" style="font-family:Helvetica,Arial,sans-serif" font-weight="bold">LED B ≈ 65–80 W</text>
 <line x1="605.0" y1="135.0" x2="605.0" y2="385.0" stroke="#555" stroke-width="1" stroke-dasharray="3 3"/>
 <line x1="1125.0" y1="135.0" x2="1125.0" y2="385.0" stroke="#555" stroke-width="1" stroke-dasharray="3 3"/>
-<text x="1135.0" y="355.0" font-size="14" text-anchor="start" fill="#555" style="font-family:Helvetica,Arial,sans-serif">suspentes réglables</text>
+<text x="1135.0" y="355.0" font-size="14" text-anchor="start" fill="#555" style="font-family:Helvetica,Arial,sans-serif">suspentes à cliquet</text>
+<rect x="515.0" y="985.0" width="700.0" height="35.0" stroke="#9a6b00" fill="none" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="865.0" y="1038.0" font-size="13" text-anchor="middle" fill="#8a6d00" style="font-family:Helvetica,Arial,sans-serif">position basse (jeunes plants) : 1250</text>
+<line x1="1245.0" y1="170.0" x2="1245.0" y2="1020.0" stroke="#c62828" stroke-width="1" marker-start="url(#fl)" marker-end="url(#fl)"/>
+<text x="1239.0" y="595.0" font-size="14" text-anchor="middle" fill="#c62828" style="font-family:Helvetica,Arial,sans-serif" transform="rotate(-90 1239.0 595.0)">course 850</text>
 <line x1="467.0" y1="1945.0" x2="467.0" y2="1255.0" stroke="#1d6fb8" stroke-width="5" />
 <line x1="467.0" y1="1945.0" x2="775.0" y2="1945.0" stroke="#1d6fb8" stroke-width="5" />
 <line x1="775.0" y1="1945.0" x2="775.0" y2="2130.0" stroke="#1d6fb8" stroke-width="5" />

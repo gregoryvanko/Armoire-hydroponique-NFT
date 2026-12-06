@@ -97,7 +97,7 @@ Surface éclairée par niveau : 818 × 325 mm ≈ **0,27 m²**.
 
 Choix pratiques :
 - **Niveau A** : barres LED horticoles « full spectrum » de 55 à 75 cm, montées à plat sous l'étagère du dessus. À 12 cm des plantes, des barres réparties sur toute la surface éclairent plus uniformément qu'un seul panneau.
-- **Niveau B** : barres ou carte LED de 65 à 80 W, **dimmable**, suspendue par des suspentes à cliquet pour la remonter quand les plantes grandissent (1300 → 2100 mm). Avec des plantes de 40–60 cm, les feuilles du bas reçoivent nettement moins de lumière que le haut : effeuiller le bas des tomates, et envisager plus tard une barre LED verticale sur le côté si la production déçoit.
+- **Niveau B** : barres ou carte LED de 65 à 80 W, **dimmable**, **suspendue sous le panneau du dessus** par des suspentes à cliquet : on la descend près des jeunes plants puis on la remonte quand ils grandissent (bas de la LED de 1250 à 2100 mm, soit 85 cm de course). Avec des plantes de 40–60 cm, les feuilles du bas reçoivent nettement moins de lumière que le haut : effeuiller le bas des tomates, et envisager plus tard une barre LED verticale sur le côté si la production déçoit.
 - Drivers LED placés dans la zone technique : moins de chaleur près des plantes.
 - Pièce sombre : la photopériode est entièrement maîtrisée, pas besoin de pièges à lumière.
 

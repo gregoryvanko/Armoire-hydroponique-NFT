@@ -59,7 +59,7 @@ Hauteurs du **dessus des tasseaux** (depuis le sol) :
 ## 3.6 Éclairage
 
 1. Visser les **barres LED A** sous l'étagère S2, réparties sur toute la surface.
-2. Suspendre la **LED B** sous le dessus avec les suspentes à cliquet (position de départ : bas des LED à ≈ 30 cm au-dessus des jeunes plants, puis remonter au fil de la croissance jusqu'à 2100 mm). Tendre des ficelles verticales sous la LED B pour palisser tomates et pois.
+2. Visser **2 pitons** sous le dessus (dans le contreplaqué de 15 mm, vis de 25 mm maxi), à 150 mm de chaque côté et au milieu de la profondeur. Y accrocher les **suspentes à cliquet** et suspendre la **LED B**. Course : bas de la LED de **1250 mm** (≈ 15–20 cm au-dessus des jeunes plants) à **2100 mm** (contre le dessus). Remonter la LED au fil de la croissance pour garder ≈ 20–30 cm entre la LED et le haut des plantes. Tendre des ficelles verticales sous la LED B pour palisser tomates et pois.
 3. Monter les **drivers LED** dans la zone technique (sur le dos, à gauche), câbles par l'encoche centrale arrière.
 4. Façade ouverte : pas de portes ni de ventilateurs. Orienter l'armoire pour que la lumière ne gêne pas (voir [§ 1.5](01-conception.md)).
 

@@ -60,8 +60,9 @@ NIVEAUX = {
 # ── Éclairage, technique ───────────────────────────────────────────────────────
 LED_EP = 30
 LED_A = (Z_S2 - T - LED_EP, Z_S2 - T)        # sous l'étagère S2
-LED_B = (1850, 1885)                         # suspendue, réglable 1300 → 2100
-LED_B_REGLAGE = (1300, 2100)
+LED_B = (1850, 1885)                         # suspendue sous le dessus, bas de la LED réglable 1250 → 2100
+LED_B_REGLAGE = (1250, 2100)
+SUSP_X = (150, IW - 150)                     # pitons sous le dessus (depuis le côté gauche intérieur)
 HP_A, HP_B = 170, 600                        # hauteur des plantes à maturité (dessin)
 CUVE = dict(x0=265, x1=815, y0=15, y1=355, z0=Z_INT_BAS, z1=Z_INT_BAS + 300)
 EAU_MAX, EAU_MIN = 160, 50                   # hauteurs d'eau dans la cuve
@@ -253,7 +254,12 @@ def vue_face():
         s.text(Xi(IW / 2), Z(z0) - 8 + (z1 - z0) / 2 + 8, nom, 16, "middle", "#5d4300", True)
     s.line(Xi(150), Z(Z_INT_HAUT), Xi(150), Z(LED_B[1]), "#555", 1, 'stroke-dasharray="3 3"')
     s.line(Xi(IW - 150), Z(Z_INT_HAUT), Xi(IW - 150), Z(LED_B[1]), "#555", 1, 'stroke-dasharray="3 3"')
-    s.text(Xi(IW - 140), Z(LED_B[1]) - 30, "suspentes réglables", 14, color="#555")
+    s.text(Xi(IW - 140), Z(LED_B[1]) - 30, "suspentes à cliquet", 14, color="#555")
+    # course de réglage de la LED B
+    zmin, zmax = LED_B_REGLAGE
+    s.rect(Xi(60), Z(zmin + LED_EP + 5), IW - 120, LED_EP + 5, C_LED, "none", 1, 'stroke-dasharray="6 4"')
+    s.text(Xi(IW / 2), Z(zmin) + 18, f"position basse (jeunes plants) : {zmin}", 13, "middle", "#8a6d00")
+    s.cote_v(Z(zmax), Z(zmin), Xi(IW - 30), None, f"course {zmax - zmin}", 14)
 
     # Colonne d'alimentation et descente de retour
     s.line(Xi(COLONNE_X), Z(CUVE["z1"] - 20), Xi(COLONNE_X), Z(Z_S2 + 60), C_EAU, 5)
