@@ -1,156 +1,102 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// Barrage filtrant amovible pour les tubes NFT Ø100 de l'armoire hydroponique
+// Barrage amovible introduit par un trou de panier (tubes NFT Ø100)
 // ─────────────────────────────────────────────────────────────────────────────
-// Disque glissé dans le manchon de sortie Ø100, entre le bout du tube et la
-// bague de réduction 40×100 décentrée. Il retient une lame d'eau dans le tube
-// pendant 1 à 2 semaines après le repiquage (racines courtes), puis on le retire.
+// Deux pièces :
+//   1. « barrage » : segment de disque (moins d'un demi-disque) en TPU 95A,
+//      légèrement plus grand que l'intérieur du tube. Souple : on le plie en U
+//      pour le passer par un trou de panier Ø51, il se déplie dans le tube et
+//      son arc s'appuie contre la paroi (c'est ce serrage qui fait l'étanchéité).
+//      Un bossage à trou carré au milieu de la crête reçoit la tige.
+//   2. « tige » : tige carrée en PETG + collerette qui se centre dans le trou
+//      de panier + chapeau qui ferme le trou. Elle tient le barrage droit et
+//      en travers du tube, et sert à le retirer.
 //
-//   - partie basse pleine  : le barrage (hauteur de lame réglable) ;
-//   - partie haute ajourée : grille qui laisse passer l'eau mais retient
-//     racines et débris ;
-//   - encoche de trop-plein en haut, sans grille : si la grille se bouche,
-//     l'eau passe quand même avant de déborder à l'entrée du tube ;
-//   - couronne pleine : serrée entre le bout du tube et le fond du manchon ;
-//   - languette de préhension côté amont, repère « HAUT ».
-//
-// Impression : à plat, face marquée vers le haut, PETG, sans support.
-// Toutes les cotes en mm. Les cotes du manchon et du tube N'ONT PAS ÉTÉ
-// MESURÉES : imprimer d'abord l'anneau de test (piece = "test").
+// Le barrage se pose dans le DERNIER trou de panier, côté sortie.
+// Toutes les cotes en mm. Les cotes du tube N'ONT PAS ÉTÉ MESURÉES.
 // ─────────────────────────────────────────────────────────────────────────────
 
 /* [Pièce à générer] */
-piece = "barrage";          // [barrage, joint, test]
+piece = "barrage";          // [barrage, tige, ensemble]
 
-/* [Tube et manchon (à mesurer !)] */
-d_manchon   = 100.3;        // diamètre intérieur de l'emboîture du manchon
-jeu         = 0.6;          // jeu diamétral (glissant sans forcer)
-paroi_tube  = 3.0;          // épaisseur de paroi du tube Ø100 (2,2 à 3,2 selon série)
+/* [Tube (à mesurer !)] */
+d_ext_tube  = 100;          // diamètre extérieur du tube
+paroi_tube  = 3.0;          // épaisseur de paroi (2,2 à 3,2 selon la série)
+serrage     = 0.6;          // le barrage dépasse l'intérieur du tube de cette valeur (au rayon)
 
 /* [Barrage] */
 hauteur_lame = 45;          // hauteur d'eau retenue au-dessus du fond intérieur du tube
-epaisseur    = 3;           // épaisseur du disque
+epaisseur    = 3;           // épaisseur du segment (TPU 95A)
+bossage      = 14;          // côté du bossage sur la crête
+bossage_h    = 10;          // hauteur du bossage au-dessus de la crête
+carre        = 6.0;         // côté de la tige carrée
+jeu_carre    = 0.0;         // jeu tige/bossage (0 = emmanché serré dans le TPU)
+prof_carre   = 8;           // profondeur du trou carré
 
-/* [Grille filtrante] */
-fente        = 2.5;         // largeur des fentes (retient racines et billes d'argile)
-nervure      = 1.6;         // largeur des barreaux (≥ 4 largeurs de buse 0,4)
-marge_grille = 2.5;         // bande pleine entre la crête et la grille
+/* [Tige et chapeau (PETG)] */
+d_trou       = 51;          // trou de panier
+collerette_h = 3;           // dans l'épaisseur de la paroi
+chapeau_d    = 60;
+chapeau_h    = 2;
 
-/* [Trop-plein] */
-tp_largeur   = 30;          // largeur de l'encoche de trop-plein, en haut
-tp_hauteur   = 10;          // hauteur de l'encoche
+$fn = 180;
 
-/* [Languette] */
-lang_largeur = 22;
-lang_hauteur = 10;          // saillie côté amont (dans le tube)
-lang_ep      = 2.4;
+R_int  = (d_ext_tube - 2 * paroi_tube) / 2;
+R_seg  = R_int + serrage;
+y_crete = -R_int + hauteur_lame;              // repère : centre du tube en (0,0), fond intérieur à -R_int
+// longueur de tige : du fond du trou carré au dessus extérieur du tube
+L_tige = (d_ext_tube / 2) - (y_crete + bossage_h - prof_carre);
 
-/* [Joint TPU optionnel] */
-joint_ep     = 1.2;         // épaisseur du joint plat (TPU 95A)
-
-$fn = 160;
-
-D   = d_manchon - jeu;              // diamètre extérieur du disque
-R   = D / 2;
-Ri  = (d_manchon - 2 * paroi_tube) / 2 - 0.5;   // rayon de la zone utile (≈ intérieur du tube)
-y_fond  = -R + paroi_tube;          // fond intérieur du tube, repère disque centré
-y_crete = y_fond + hauteur_lame;    // crête du barrage
-
-module disque() { cylinder(r = R, h = epaisseur); }
-
-// Zone ouverte au-dessus de la crête (dans le cercle intérieur du tube)
-module zone_ouverte() {
+module segment2d() {
     intersection() {
-        translate([0, 0, -1]) cylinder(r = Ri, h = epaisseur + 2);
-        translate([-R, y_crete, -1]) cube([D, R - y_crete + 1, epaisseur + 2]);
+        circle(r = R_seg);
+        translate([-R_seg - 1, -R_seg - 1]) square([2 * R_seg + 2, (y_crete + R_seg + 1)]);
     }
 }
 
-// Fentes verticales de la grille
-module fentes() {
-    pas = fente + nervure;
-    n = ceil(2 * Ri / pas) + 1;
-    intersection() {
-        offset_zone();
-        for (i = [-n : n])
-            translate([i * pas - fente / 2, -R, -1]) cube([fente, D, epaisseur + 2]);
-    }
-}
-
-// Zone de grille = zone ouverte réduite d'une marge (bande pleine autour)
-module offset_zone() {
-    intersection() {
-        translate([0, 0, -1]) cylinder(r = Ri - marge_grille, h = epaisseur + 2);
-        translate([-R, y_crete + marge_grille, -1]) cube([D, R, epaisseur + 2]);
-    }
-}
-
-// Barre horizontale de renfort au milieu de la grille
-module renfort() {
-    y_mid = (y_crete + marge_grille + Ri - tp_hauteur) / 2;
-    translate([-R, y_mid - nervure / 2, 0]) cube([D, nervure, epaisseur]);
-}
-
-module trop_plein() {
-    translate([-tp_largeur / 2, Ri - tp_hauteur, -1]) cube([tp_largeur, tp_hauteur, epaisseur + 2]);
-}
-
-module languette() {
-    // côté amont = face z = epaisseur ; placée sous le trop-plein
-    y0 = Ri - tp_hauteur - marge_grille - lang_ep;
-    translate([-lang_largeur / 2, y0, epaisseur - 0.01])
-        difference() {
-            cube([lang_largeur, lang_ep, lang_hauteur]);
-            translate([lang_largeur / 2, -1, lang_hauteur * 0.55])
-                rotate([-90, 0, 0]) cylinder(r = 4, h = lang_ep + 2, $fn = 40);
-        }
-}
-
-module marquages() {
-    // gravés 0,6 mm sur la face amont (face du dessus à l'impression)
-    y_txt = y_fond + hauteur_lame / 2 - 4;
-    translate([0, y_txt, epaisseur - 0.6])
-        linear_extrude(1) text(str("HAUT ↑  ", hauteur_lame, " mm"), size = 6, halign = "center",
-                               font = "Liberation Sans:style=Bold");
-}
-
+// Barrage imprimé à plat : X = largeur du tube, Y = hauteur dans le tube, Z = épaisseur
 module barrage() {
     difference() {
-        disque();
-        difference() {
-            zone_ouverte();
-            // on garde la grille : on retire seulement les fentes + le trop-plein
-            translate([0, 0, -2]) cylinder(r = R + 1, h = epaisseur + 4);
+        union() {
+            linear_extrude(epaisseur) segment2d();
+            // bossage centré sur la crête, en saillie vers le haut
+            translate([-bossage / 2, y_crete - 0.01, 0]) cube([bossage, bossage_h, max(epaisseur, bossage)]);
         }
-        fentes();
-        trop_plein();
-        marquages();
-    }
-    // le renfort ne doit pas fermer le trop-plein
-    difference() {
-        intersection() { renfort(); translate([0, 0, 0]) cylinder(r = Ri, h = epaisseur); }
-        trop_plein();
-    }
-    languette();
-}
-
-// Joint plat : anneau à placer entre le disque et le bout du tube
-module joint() {
-    difference() {
-        cylinder(r = R, h = joint_ep);
-        translate([0, 0, -1]) cylinder(r = Ri, h = joint_ep + 2);
+        // trou carré pour la tige (axe Y = vertical dans le tube)
+        translate([-(carre + jeu_carre) / 2, y_crete + bossage_h - prof_carre, (bossage - carre - jeu_carre) / 2])
+            cube([carre + jeu_carre, prof_carre + 1, carre + jeu_carre]);
+        // repère gravé
+        translate([0, -R_int + hauteur_lame * 0.4, epaisseur - 0.6])
+            linear_extrude(1) text(str(hauteur_lame), size = 7, halign = "center",
+                                   font = "Liberation Sans:style=Bold");
     }
 }
 
-// Anneau de test : vérifier le glissement dans le manchon avant d'imprimer le barrage
-module test() {
-    difference() {
-        cylinder(r = R, h = 4);
-        translate([0, 0, -1]) cylinder(r = R - 4, h = 6);
+// Tige imprimée debout, chapeau sur le plateau
+module tige() {
+    // chapeau
+    cylinder(d = chapeau_d, h = chapeau_h);
+    // collerette (centre la tige dans le trou)
+    translate([0, 0, chapeau_h]) cylinder(d = d_trou - 1.5, h = collerette_h);
+    // nervures de préhension sur le chapeau (côté extérieur = face plateau : on les met dessous ? non, sur la collerette)
+    // tige carrée
+    translate([-carre / 2, -carre / 2, chapeau_h]) cube([carre, carre, L_tige]);
+    // repère d'orientation : la tige est carrée, un trait sur le chapeau indique l'axe du barrage
+}
+
+module ensemble() {
+    color("DimGray") rotate([90, 0, 0]) translate([0, 0, -epaisseur / 2]) barrage();
+    color("LightGray") translate([0, 0, d_ext_tube / 2 + chapeau_h]) rotate([180, 0, 0]) tige();
+    // tube (transparent) pour visualiser
+    %rotate([90, 0, 0]) difference() {
+        cylinder(r = d_ext_tube / 2, h = 160, center = true);
+        cylinder(r = R_int, h = 162, center = true);
+        translate([0, d_ext_tube / 2, 0]) rotate([90, 0, 0]) cylinder(d = d_trou, h = 20, center = true);
     }
-    translate([0, -R + 6, 0]) linear_extrude(1.2)
-        text(str("Ø", D), size = 5, halign = "center", font = "Liberation Sans:style=Bold");
 }
 
 if (piece == "barrage") barrage();
-else if (piece == "joint") joint();
-else if (piece == "test") test();
+else if (piece == "tige") tige();
+else ensemble();
+
+echo(str("Corde du segment : ", 2 * sqrt(R_seg * R_seg - y_crete * y_crete), " mm"));
+echo(str("Longueur de tige : ", L_tige, " mm"));

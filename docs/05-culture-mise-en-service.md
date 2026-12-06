@@ -32,7 +32,7 @@
 | Tomates naines buissonnantes | cubes, 7–10 j | 4–6 feuilles, racines de 4–5 cm sous le cube, pots 2" | 1re récolte ≈ 10–12 semaines après semis |
 | Pois nains (Merveille de Kelvedon…) | directement en pot, 2–3 graines | — | ≈ 2 à 3 mois après semis selon la variété |
 
-**Barrage filtrant après repiquage** : si les racines sont encore courtes, poser un [barrage filtrant imprimé en 3D](../impression3d/barrage-filtrant/README.md) dans le manchon de sortie du tube pendant 1 à 2 semaines. Il retient 35 à 45 mm d'eau pour que les racines trempent, puis on le retire.
+**Barrage filtrant après repiquage** : si les racines sont encore courtes, poser un [barrage imprimé en 3D](../impression3d/barrage-filtrant/README.md) par le dernier trou de panier du tube (côté sortie) pendant 1 à 2 semaines. Il retient 35 à 45 mm d'eau pour que les racines trempent, puis on le retire par le même trou.
 
 **Échelonner les salades** : repiquer 1 salade par semaine plutôt que 4 d'un coup. On récolte alors environ 1 salade par semaine en régime établi.
 
