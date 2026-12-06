@@ -35,9 +35,11 @@ def boite(groupe, nom, x0, x1, y0, y1, z0, z1, couleur, rot=0.0, opacite=1.0, em
                        s=[abs(x1 - x0), abs(y1 - y0), abs(z1 - z0)], col=couleur, r=rot, o=opacite, e=emissif))
 
 
-def cylindre(groupe, nom, centre, rayon, longueur, axe, couleur, rot=0.0, opacite=1.0):
-    objets.append(dict(t="c", g=groupe, n=nom, c=list(centre), rad=rayon, l=longueur, ax=axe,
-                       col=couleur, r=rot, o=opacite))
+def cylindre(groupe, nom, centre, rayon, longueur, axe, couleur, rot=0.0, opacite=1.0, rayon2=None):
+    o = dict(t="c", g=groupe, n=nom, c=list(centre), rad=rayon, l=longueur, ax=axe, col=couleur, r=rot, o=opacite)
+    if rayon2 is not None:
+        o["rad2"] = rayon2          # cône excentré (fond plat), axe x, gros diamètre à gauche
+    objets.append(o)
 
 
 def ellipsoide(groupe, nom, centre, rayons, couleur):
@@ -83,35 +85,41 @@ for nom, niv in P.NIVEAUX.items():
     for (lab, pos, pot), yc in zip(niv["tubes"], ys):
         cy = y_tube_bas(zg, x_mid) + d / 2
         cylindre("eau", f"Tube {nom} Ø{d} · {lab}", (xi(x_mid), cy, zi(yc)), d / 2, P.TUBE_L, "x", PVC, rot=-ANGLE)
-        for xb in (P.TUBE_X0 - P.BOUCHON / 2, P.TUBE_X0 + P.TUBE_L + P.BOUCHON / 2):
-            cylindre("eau", "Bouchon", (xi(xb), y_tube_bas(zg, xb) + d / 2, zi(yc)), d / 2 + 3, P.BOUCHON, "x",
-                     PVC_GRIS)
-        # sortie vers le collecteur
-        xs0, xs1 = P.TUBE_X0 + P.TUBE_L + P.BOUCHON, P.RETOUR_X - 20
-        cylindre("eau", "Sortie Ø32", (xi((xs0 + xs1) / 2), y_tube_bas(zg, xs0) + 14, zi(yc)), 16, xs1 - xs0, "x",
-                 PVC_GRIS)
+        xb = P.TUBE_X0 - P.BOUCHON / 2
+        cylindre("eau", "Bouchon", (xi(xb), y_tube_bas(zg, xb) + d / 2, zi(yc)), d / 2 + 3, P.BOUCHON, "x", PVC_GRIS)
+        # sortie : manchon Ø100 + bague 40×100 à trou décentré (en bas) → Ø40 → té du collecteur
+        xe = P.TUBE_X0 + P.TUBE_L
+        xm = xe + P.MANCHON_L / 2 - 12
+        cylindre("eau", f"Manchon Ø{d}", (xi(xm), y_tube_bas(zg, xe) + d / 2, zi(yc)), d / 2 + 3, P.MANCHON_L + 25,
+                 "x", PVC_GRIS)
+        xr0 = xe + P.MANCHON_L
+        xr = xr0 + P.REDUC_L / 2
+        xs0, xs1 = xr0 + P.REDUC_L, P.RETOUR_X - 20
+        cylindre("eau", "Sortie PVC Ø40 (bague 40×100 décentrée)", (xi((xs0 + xs1) / 2), y_tube_bas(zg, xe) + P.SORTIE_Z, zi(yc)),
+                 P.D_SORTIE / 2, xs1 - xs0, "x", PVC_GRIS)
+        cylindre("eau", "Té Ø40", (xi(P.RETOUR_X), y_tube_bas(zg, xe) + P.SORTIE_Z, zi(yc)), 23, 70, "z", PVC_GRIS)
         # entrée depuis la nourrice
         cylindre("eau", "Entrée PE 16", (xi((P.COLONNE_X + P.TUBE_X0 - P.BOUCHON) / 2), y_tube_bas(zg, 0) + d - 15,
                                          zi(yc)), 8, P.TUBE_X0 - P.BOUCHON - P.COLONNE_X, "x", "#2c3e50")
-        for p in pos:
+        for i, p in enumerate(pos):
             xc = P.TUBE_X0 + p
             ytop = y_tube_bas(zg, xc) + d
             cylindre("plantes", "Pot", (xi(xc), ytop - 10, zi(yc)), pot / 2, 45, "y", "#333333")
-            if nom == "B" and pot == 75:
-                ellipsoide("plantes", "Tomate micro-naine", (xi(xc), ytop + 140, zi(yc)), (95, 130, 85), "#4e8f3a")
-                for k in range(5):
+            if lab.startswith("Tomates"):
+                ellipsoide("plantes", "Tomate naine", (xi(xc), ytop + 300, zi(yc)), (100, 290, 85), "#4e8f3a")
+                for k in range(8):
                     a = k * 1.3
-                    ellipsoide("plantes", "Tomate", (xi(xc) + 92 * math.cos(a), ytop + 90 + 22 * k,
-                                                    zi(yc) + 80 * math.sin(a)), (14, 14, 14), ROUGE)
+                    ellipsoide("plantes", "Tomate", (xi(xc) + 85 * math.cos(a), ytop + 150 + 45 * k,
+                                                    zi(yc) + 75 * math.sin(a)), (16, 16, 16), ROUGE)
             elif nom == "B":
-                ellipsoide("plantes", "Pois nain", (xi(xc), ytop + 110, zi(yc)), (45, 105, 45), "#7cc46a")
-            elif lab == "Basilic":
+                ellipsoide("plantes", "Pois", (xi(xc), ytop + 280, zi(yc)), (45, 270, 45), "#7cc46a")
+            elif lab == "Basilic" or (lab == "Salades + basilic" and i in (1, 2)):
                 ellipsoide("plantes", "Basilic", (xi(xc), ytop + 95, zi(yc)), (55, 90, 45), "#3f9b3f")
             else:
                 ellipsoide("plantes", "Salade", (xi(xc), ytop + 70, zi(yc)), (68, 70, 52), "#9fd36b")
     # collecteur Ø40 le long du côté droit
     yc0, yc1 = P.COLLECTEUR_Y
-    cylindre("eau", f"Collecteur {nom} Ø40", (xi(P.RETOUR_X), y_tube_bas(zg, P.RETOUR_X) + 20, zi((yc0 + yc1) / 2)),
+    cylindre("eau", f"Collecteur {nom} Ø40", (xi(P.RETOUR_X), y_tube_bas(zg, P.TUBE_X0 + P.TUBE_L) + P.SORTIE_Z, zi((yc0 + yc1) / 2)),
              20, yc1 - yc0, "z", PVC_GRIS)
     # nourrice PE 16
     cylindre("eau", f"Nourrice {nom} PE 16", (xi(P.COLONNE_X), y_tube_bas(zg, 0) + d - 15,
@@ -119,12 +127,12 @@ for nom, niv in P.NIVEAUX.items():
 
 # Colonne d'alimentation et descente de retour
 c = P.CUVE
-y_col0, y_col1 = c["z1"] - 20, P.Z_S3 + 80
+y_col0, y_col1 = c["z1"] - 20, P.Z_S2 + 80
 cylindre("eau", "Colonne PE Ø20", (xi(P.COLONNE_X), (y_col0 + y_col1) / 2, zi(P.COLONNE_Y)), 10, y_col1 - y_col0, "y",
          "#2c3e50")
 cylindre("eau", "Liaison pompe → colonne", (xi((P.COLONNE_X + 320) / 2), y_col0, zi(P.COLONNE_Y)), 10, 320 - P.COLONNE_X,
          "x", "#2c3e50")
-y_ret0, y_ret1 = P.Z_S1 - T - 40, P.Z_S3 + 30
+y_ret0, y_ret1 = P.Z_S1 - T - 40, P.Z_S2 + 30
 cylindre("eau", "Descente retour Ø40", (xi(P.RETOUR_X), (y_ret0 + y_ret1) / 2, zi(P.RETOUR_Y)), 20, y_ret1 - y_ret0, "y",
          PVC_GRIS)
 
@@ -143,7 +151,13 @@ boite("technique", "Détecteur de fuite", xi(150), xi(190), P.Z_INT_BAS + 12, P.
 boite("technique", "Sonde SHT31 (air)", xi(3), xi(17), 1660, 1700, zi(200), zi(180), ELEC)
 
 # ── Éclairage ─────────────────────────────────────────────────────────────────
-for (y0, y1), nom in ((P.LED_A1, "LED A1 ≈ 40 W"), (P.LED_A2, "LED A2 ≈ 40 W"), (P.LED_B, "LED B ≈ 65–80 W")):
+# suspentes à cliquet de la LED B (2 pitons sous le dessus, 4 brins)
+for xs in P.SUSP_X:
+    for zz in (P.JEU_AVANT + 60, P.JEU_AVANT + 255):
+        yb = P.LED_B[1]
+        cylindre("lumiere", "Suspente à cliquet", (xi(xs), (yb + P.Z_INT_HAUT) / 2, zi(zz)), 2, P.Z_INT_HAUT - yb, "y",
+                 "#333333")
+for (y0, y1), nom in ((P.LED_A, "LED A ≈ 40 W"), (P.LED_B, "LED B ≈ 65–80 W")):
     for k in range(3):
         z0 = P.JEU_AVANT + 30 + k * 95
         boite("lumiere", nom, xi(60), xi(P.IW - 60), y0 + 5, y1 - 5, zi(z0 + 60), zi(z0), LED, emissif=True)
@@ -230,6 +244,17 @@ OBJETS.forEach(function (o) {
     emissive: o.e ? new THREE.Color(o.col) : new THREE.Color('#000'), emissiveIntensity: o.e ? 0.8 : 0});
   let geo;
   if (o.t === 'b') geo = new THREE.BoxGeometry(o.s[0], o.s[1], o.s[2]);
+  else if (o.t === 'c' && o.rad2 !== undefined) {
+    // cône excentré : génératrice inférieure horizontale (réduction excentrée posée à plat)
+    geo = new THREE.CylinderGeometry(o.rad, o.rad2, o.l, 32);
+    const p = geo.attributes.position;
+    for (let i = 0; i < p.count; i++) {
+      const t = (o.l / 2 - p.getY(i)) / o.l;            // 0 côté gros diamètre, 1 côté petit
+      const rt = o.rad + (o.rad2 - o.rad) * t;
+      p.setX(i, p.getX(i) + (rt - o.rad));
+    }
+    geo.computeVertexNormals();
+  }
   else if (o.t === 'c') geo = new THREE.CylinderGeometry(o.rad, o.rad, o.l, 32);
   else geo = new THREE.SphereGeometry(1, 24, 16);
   const m = new THREE.Mesh(geo, mat);
@@ -260,8 +285,8 @@ const VUES = {
   'Côté': {t: Math.PI / 2, p: Math.PI / 2, r: 5600, c: [DIM.w / 2, DIM.h / 2, DIM.d / 2], cacher: ['cote_droit']},
   'Dessus': {t: 0, p: 0.0001, r: 4200, c: [DIM.w / 2, 0, DIM.d / 2], cacher: ['plafond', 'lumiere']},
   'Arrière': {t: Math.PI + 0.5, p: 1.3, r: 5200, c: [DIM.w / 2, DIM.h / 2, DIM.d / 2], cacher: []},
-  'Zone B': {t: 0.45, p: 1.2, r: 2300, c: [DIM.w / 2, 1650, DIM.d / 2], cacher: []},
-  'Zone A': {t: -0.45, p: 1.25, r: 2500, c: [DIM.w / 2, 950, DIM.d / 2], cacher: []},
+  'Zone B': {t: 0.45, p: 1.2, r: 2700, c: [DIM.w / 2, 1450, DIM.d / 2], cacher: []},
+  'Zone A': {t: -0.45, p: 1.25, r: 1900, c: [DIM.w / 2, 720, DIM.d / 2], cacher: []},
   'Technique': {t: 0.5, p: 1.15, r: 2100, c: [DIM.w / 2, 280, DIM.d / 2], cacher: []},
   'Écorché': {t: 0.6, p: 1.32, r: 5200, c: [DIM.w / 2, DIM.h / 2, DIM.d / 2], cacher: ['cote_droit']},
 };

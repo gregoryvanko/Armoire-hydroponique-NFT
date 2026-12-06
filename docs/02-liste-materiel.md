@@ -9,7 +9,7 @@ L'armoire est ouverte sur l'avant : pas de portes, de charnières, de poignées 
 | # | Article | Qté | Spécification | Prix indicatif |
 |---|---|---|---|---|
 | 1 | Contreplaqué 15 mm | 2 panneaux | 2440 × 1220 (ou 2500 × 1250), peuplier ou bouleau, collage extérieur de préférence. Débit : [plan 04](../plans/04-plan-de-debit.svg) | 90–150 € |
-| 2 | Tasseau raboté 22 × 44 | 1 × 2,4 m | 6 tasseaux d'appui de 325 mm | 5 € |
+| 2 | Tasseau raboté 22 × 44 | 1 × 1,5 m | 4 tasseaux d'appui de 325 mm | 4 € |
 | 3 | Patins réglables | 4 | hauteur ≈ 30 mm | 8–12 € |
 | 4 | Vis bois 4 × 40 et 4 × 50, colle D3 | — | assemblage caisson et tasseaux | 15 € |
 | 5 | Peinture blanche mate lessivable + vernis | 1 L + 0,5 L | intérieur réfléchissant, chants protégés | 25–35 € |
@@ -21,30 +21,30 @@ L'armoire est ouverte sur l'avant : pas de portes, de charnières, de poignées 
 
 | # | Article | Qté | Spécification | Prix indicatif |
 |---|---|---|---|---|
-| 8 | Tube PVC évacuation Ø80 (ou Ø75) | 2 × 2 m | 4 tubes de 700 mm | 17–25 € |
-| 9 | Bouchons Ø80 (ou Ø75) | 8 | à emboîter | 10–17 € |
-| 10 | Tube PVC Ø100 | 1 × 2 m | 2 tubes de 700 mm | 10–15 € |
-| 11 | Bouchons Ø100 | 4 | | 8–12 € |
-| 12 | Tube PVC Ø40 + 3 tés + 1 coude 45° + 3 bouchons | 2 × 2 m | collecteurs et descente | 20–30 € |
-| 13 | Raccords passe-paroi Ø25 (joint) + manchons Ø32 courts | 6 | sorties des tubes | 15–23 € |
+| 8 | Tube PVC évacuation Ø100 | 2 × 2 m | 4 tubes de 650 mm (3 par barre) | 20–30 € |
+| 9 | Bouchons Ø100 | 4 | à emboîter, côté entrée | 8–12 € |
+| 10 | Manchons Ø100 à coller | 4 | côté sortie, emboîtés sans colle sur le tube | 8–12 € |
+| 11 | Bagues (tampons) de réduction 40×100 à trou **décentré** | 4 | Girpi TR 100/40 ou Martens [Brico réf. 2027120](https://www.brico.be/fr/plomberie/evacuation-des-eaux/tuyaux-raccords-evacuation-des-eaux/raccords-evacuation-eaux-usees/raccords-evacuation-pvc/san-40x100-augment-gr-mc/2027120), collées dans le manchon, trou en bas | ≈ 21 € (≈ 5,30 € pièce) |
+| 12 | Tube PVC Ø40 + 6 tés 87°30 + 1 coude 45° + 2 bouchons | 2 × 2 m | collecteurs (2 tés par niveau) et descente (1 té par niveau) | 25–35 € |
+| 13 | Cales bois ≈ 10 mm + ruban PTFE | lot | cales sous les collecteurs, étanchéité manchon/tube | 0–5 € |
 | 14 | Tuyau PE Ø20 | 3 m | colonne d'alimentation | 5 € |
 | 15 | Tuyau PE Ø16 + tés, coudes, raccords cannelés | 5 m + lot | nourrices | 15–20 € |
-| 16 | Vannes 16 mm | 7 | 6 tubes + by-pass | 12–20 € |
+| 16 | Vannes 16 mm | 5 | 4 tubes + by-pass | 9–15 € |
 | 17 | Cuve opaque alimentaire avec couvercle | 1 | ≤ 560 × 345 × 320 mm, ≈ 30–40 L | 15–25 € |
 | 18 | Pompe immergée | 1 | 1500–2500 L/h, **Hmax ≥ 3 m**, ≤ 40 W, 230 V | 30–50 € |
-| 19 | Pots filets 2" et 3" | 24 + 5 | | 10–15 € |
+| 19 | Pots filets 2" (5 cm) à large collerette | 20 | 18 utilisés + réserve ; Ø ≈ 50 mm sous la collerette, hauteur ≈ 50 mm | 6–10 € |
 | 20 | Cubes de laine de roche ou billes d'argile | lot | germination et maintien | 10–15 € |
-| 21 | Scies cloches Ø51 et Ø76 | 1 + 1 | pour les trous de pots | 15–25 € |
-| | **Sous-total eau** | | | **≈ 195–300 €** |
+| 21 | Scie cloche Ø51 | 1 | pour les trous de pots | 8–12 € |
+| | **Sous-total eau** | | | **≈ 185–270 €** |
 
 ## 2.3 Éclairage
 
 | # | Article | Qté | Spécification | Prix indicatif |
 |---|---|---|---|---|
-| 22 | Barres LED horticoles zone A | 2 jeux de ≈ 40 W | « full spectrum », 55–75 cm, ≥ 2,3 µmol/J, driver séparé 230 V | 120–240 € |
+| 22 | Barres LED horticoles niveau A | 1 jeu de ≈ 40 W | « full spectrum », 55–75 cm, ≥ 2,3 µmol/J, driver séparé 230 V | 60–120 € |
 | 23 | LED zone B | ≈ 65–80 W | barres ou carte type « quantum board » (ex. HLG 65 V2, 120 × Samsung LM301H, selon [Growled Europe](https://www.growledeurope.com/horticulture-lighting-group-samsung/138-hlg-65-v2-led-horticultural-lamp-4000k-3701048227042.html)), **dimmable**, ≤ 800 × 300 mm | 80–180 € |
-| 24 | Suspentes à cliquet (yoyo) | 1 paire | réglage de la LED B | 8 € |
-| | **Sous-total éclairage** | | | **≈ 210–430 €** |
+| 24 | Suspentes à cliquet (yoyo) 1/8" + 2 pitons à visser | 1 paire (4 brins) | LED B suspendue sous le dessus, course 1250 → 2100 mm ; charge ≥ 5 kg par paire | 8–12 € |
+| | **Sous-total éclairage** | | | **≈ 150–310 €** |
 
 ## 2.4 Électronique (même famille que HydroponX)
 
@@ -73,7 +73,7 @@ L'armoire est ouverte sur l'avant : pas de portes, de charnières, de poignées 
 | 39 | pH-Down (acide phosphorique) | 0,5 L | 8–10 € |
 | 40 | Stylo pH + solutions d'étalonnage pH 4 / 7 | 1 | 25–35 € |
 | 41 | Solution d'étalonnage EC 1413 µS/cm | 1 | 8–10 € |
-| 42 | Graines (laitues compactes, basilic, tomates micro-naines, pois nains) | — | 15–20 € |
+| 42 | Graines (laitues compactes, basilic, tomates naines buissonnantes, pois nains 50–60 cm) | — | 15–20 € |
 | 43 | Ficelle de palissage, pinces à tomates | — | 5 € |
 | | **Sous-total culture** | | **≈ 85–120 €** |
 
@@ -82,11 +82,11 @@ L'armoire est ouverte sur l'avant : pas de portes, de charnières, de poignées 
 | Poste | Fourchette |
 |---|---|
 | Menuiserie | 165–240 € |
-| Circuit d'eau | 195–300 € |
-| Éclairage | 210–430 € |
+| Circuit d'eau | 185–270 € |
+| Éclairage | 150–310 € |
 | Électronique | 125–200 € |
 | Culture | 85–120 € |
-| **Total** | **≈ 780–1290 €** |
+| **Total** | **≈ 710–1140 €** |
 
 Le poste le plus variable est l'éclairage : des barres LED d'entrée de gamme divisent la facture par deux, mais leur efficacité réelle est souvent plus basse qu'annoncé, ce qui oblige à les pousser plus fort (plus de chaleur, plus de consommation).
 

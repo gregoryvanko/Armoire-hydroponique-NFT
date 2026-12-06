@@ -50,7 +50,7 @@ Schéma : [plan 06](../plans/06-schema-electrique.svg).
 | Composant | Broche ESP32 | Remarques |
 |---|---|---|
 | Relais 1 : pompe | GPIO 32 | actif à l'état bas (comme HydroponX) |
-| Relais 2 : LED zone A | GPIO 33 | coupe les deux drivers A1 et A2 |
+| Relais 2 : LED niveau A | GPIO 33 | coupe le driver LED A |
 | **Relais 3 : LED zone B** | **GPIO 25** | |
 | Relais 4 : libre | GPIO 26 | réserve (ex. petit ventilateur de brassage, remplissage auto) : non câblé dans le firmware |
 | CAN RX / TX | GPIO 16 / GPIO 17 | SN65HVD230 |

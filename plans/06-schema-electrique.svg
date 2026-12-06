@@ -39,7 +39,7 @@
 <text x="974.0" y="868.0" font-size="16" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif">Contacts 10 A / 250 V</text>
 <text x="974.0" y="892.0" font-size="16" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif"></text>
 <text x="974.0" y="916.0" font-size="16" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif">R1 → pompe 230 V</text>
-<text x="974.0" y="940.0" font-size="16" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif">R2 → drivers LED A1 + A2</text>
+<text x="974.0" y="940.0" font-size="16" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif">R2 → driver LED A</text>
 <text x="974.0" y="964.0" font-size="16" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif">R3 → driver LED B</text>
 <text x="974.0" y="988.0" font-size="16" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif">R4 → libre (réserve)</text>
 <line x1="830.0" y1="900.0" x2="960.0" y2="900.0" stroke="#b3261e" stroke-width="3" marker-end="url(#fl)"/>

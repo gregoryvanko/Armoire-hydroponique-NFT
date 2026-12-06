@@ -6,12 +6,12 @@ Elle est pilotée par deux ESP32 sur le modèle de [HydroponX](https://github.co
 | | |
 |---|---|
 | Encombrement | **850 × 380 × 2150 mm** (L × P × H), façade ouverte, sans portes ni ventilateurs |
-| Niveaux | 2 niveaux salades/basilic (tubes Ø80) + 1 niveau tomates/pois (tubes Ø100) |
-| Capacité | 12 salades, 5 basilics, 3 tomates micro-naines, ≈ 15 pieds de pois nains |
+| Niveaux | 1 niveau salades/basilic + 1 grand niveau tomates/pois, tubes Ø100 |
+| Capacité | 4 salades, 5 basilics, 3 tomates naines buissonnantes, ≈ 15 pieds de pois nains (50–60 cm) |
 | Cuve | ≈ 30 L (≈ 18 L utiles) |
 | Éclairage | ≈ 40 W + 40 W + 65–80 W LED, 16 h/jour |
-| Consommation | ≈ 3,4 kWh/jour (≈ 24 €/mois) |
-| Budget matériel | ≈ 780 à 1290 € |
+| Consommation | ≈ 2,7 kWh/jour (≈ 19 €/mois) |
+| Budget matériel | ≈ 710 à 1140 € |
 
 | Perspective | Côté retiré | Zone B |
 |---|---|---|
@@ -64,12 +64,13 @@ Détails : [docs/04-electronique-et-firmware.md](docs/04-electronique-et-firmwar
 
 Ce projet est une **conception sur papier, non encore construite**. Les points à garder en tête :
 
-- **NFT et plantes à fruits** : le NFT convient très bien aux salades et au basilic, moins aux tomates et aux pois (racines volumineuses, besoins nutritifs différents). La conception reste en NFT partout en misant sur des **variétés micro-naines** et des tubes Ø100. Avec des variétés classiques, l'armoire ne fonctionne pas : elles ne tiennent pas en hauteur.
+- **NFT et plantes à fruits** : le NFT convient très bien aux salades et au basilic, moins aux tomates et aux pois (racines volumineuses, besoins nutritifs différents). La conception reste en NFT partout, avec des tubes Ø100 et des **variétés naines** (30–60 cm). Les tomates à croissance indéterminée ne tiennent pas.
 - **Une seule solution nutritive** pour quatre cultures : compromis à EC 1400–1600 µS/cm, défavorable aux tomates.
-- **Hauteur très comptée** : trois niveaux dans 2,09 m intérieurs laissent 12 à 18 cm entre les plantes et les LED.
+- **Deux niveaux seulement** : l'étage B gagne ≈ 46 cm pour les tomates et les pois, mais il ne reste que 4 salades. Les plantes de 40–60 cm sous une LED unique au-dessus reçoivent peu de lumière en bas.
 - **Petite cuve** (≈ 18 L utiles), imposée par la zone morte du sonar JSN-SR04T repris de HydroponX : appoint tous les 3 à 5 jours.
 - **Calculs basés sur des valeurs moyennes** (besoins en lumière, débit, évapotranspiration, efficacité des LED) tirées de la littérature horticole générale, pas de mesures sur prototype. Prévoir d'ajuster débits, hauteurs de LED et aération de la pièce à la mise en route.
 - **Façade ouverte, sans ventilateurs** : la chaleur des LED et de la pompe (≈ 190 W) et 3 à 6 L d'eau évaporée par jour partent dans la pièce, qui doit être aérée ou déshumidifiée. L'air de l'armoire n'est plus brassé (risque de brûlures de bord de feuille et d'oïdium) et la lumière éclaire la pièce. Température et humidité sont surveillées par alarme, plus régulées.
+- **Sorties par bague de réduction 40×100 à trou décentré** : à monter trou en bas, sinon les tubes se remplissent sur ≈ 5 cm. Hauteur du trou estimée sur photo, pas mesurée.
 - **Prix indicatifs non vérifiés produit par produit.**
 - **Firmware non compilé pour ESP32 ni testé sur carte** : l'automate est couvert par des tests unitaires sur PC, le reste a seulement été vérifié syntaxiquement (voir [§ 4.7](docs/04-electronique-et-firmware.md#47-ce-qui-a-été-vérifié-et-ce-qui-ne-la-pas-été)).
 - **Le 230 V** doit être câblé ou contrôlé par une personne qualifiée.
