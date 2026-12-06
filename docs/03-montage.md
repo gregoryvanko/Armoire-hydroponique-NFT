@@ -40,7 +40,7 @@ Hauteurs du **dessus des tasseaux** (depuis le sol) :
 
 ## 3.4 Gouttières NFT
 
-1. Couper 6 tubes Ø80 et 2 tubes Ø110 à **700 mm**. Ébavurer.
+1. Couper 6 tubes Ø80 et 2 tubes Ø100 à **700 mm**. Ébavurer.
 2. Tracer l'axe supérieur de chaque tube, puis les centres des trous ([plan 03](../plans/03-vues-de-dessus.svg)), cotes prises depuis l'extrémité côté entrée :
    - salades (tubes avant et arrière) : 87,5 / 262,5 / 437,5 / 612,5 ;
    - salades en quinconce (tube du milieu) : 175 / 350 / 525 ;

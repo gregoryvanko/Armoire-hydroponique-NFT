@@ -70,17 +70,17 @@
 <text x="865.0" y="1041.0" font-size="20" text-anchor="middle" fill="#2e7d32" style="font-family:Helvetica,Arial,sans-serif" font-weight="bold">Niveau A2 · Basilic, Salades</text>
 <circle cx="1255.0" cy="1310.6" r="20.0" stroke="#455a64" fill="#e3e8eb" stroke-width="1.5" />
 <line x1="1220.0" y1="1317.6" x2="1235.0" y2="1317.6" stroke="#455a64" stroke-width="6" />
-<polygon points="500.0,850.9 1200.0,864.6 1200.0,754.6 500.0,740.9" stroke="#455a64" fill="#e3e8eb" stroke-width="2" />
-<rect x="480.0" y="737.9" width="20.0" height="116.0" stroke="#455a64" fill="#b0bec5" stroke-width="1.2" />
-<rect x="1200.0" y="751.6" width="20.0" height="116.0" stroke="#455a64" fill="#b0bec5" stroke-width="1.2" />
+<polygon points="500.0,850.9 1200.0,864.6 1200.0,764.6 500.0,750.9" stroke="#455a64" fill="#e3e8eb" stroke-width="2" />
+<rect x="480.0" y="747.9" width="20.0" height="106.0" stroke="#455a64" fill="#b0bec5" stroke-width="1.2" />
+<rect x="1200.0" y="761.6" width="20.0" height="106.0" stroke="#455a64" fill="#b0bec5" stroke-width="1.2" />
 <line x1="500.0" y1="846.9" x2="1200.0" y2="860.6" stroke="#1d6fb8" stroke-width="3" />
-<rect x="579.5" y="735.2" width="75.0" height="74.0" stroke="#555" fill="#fff" stroke-width="1" stroke-dasharray="4 3"/>
-<ellipse cx="617.0" cy="605.2" rx="70" ry="130.0" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.2" opacity="0.8"/>
-<rect x="812.5" y="739.7" width="75.0" height="74.0" stroke="#555" fill="#fff" stroke-width="1" stroke-dasharray="4 3"/>
-<ellipse cx="850.0" cy="609.7" rx="70" ry="130.0" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.2" opacity="0.8"/>
-<rect x="1045.5" y="744.3" width="75.0" height="74.0" stroke="#555" fill="#fff" stroke-width="1" stroke-dasharray="4 3"/>
-<ellipse cx="1083.0" cy="614.3" rx="70" ry="130.0" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.2" opacity="0.8"/>
-<text x="865.0" y="436.0" font-size="20" text-anchor="middle" fill="#2e7d32" style="font-family:Helvetica,Arial,sans-serif" font-weight="bold">Niveau B · Pois nains, Tomates naines</text>
+<rect x="579.5" y="745.2" width="75.0" height="68.0" stroke="#555" fill="#fff" stroke-width="1" stroke-dasharray="4 3"/>
+<ellipse cx="617.0" cy="615.2" rx="70" ry="130.0" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.2" opacity="0.8"/>
+<rect x="812.5" y="749.7" width="75.0" height="68.0" stroke="#555" fill="#fff" stroke-width="1" stroke-dasharray="4 3"/>
+<ellipse cx="850.0" cy="619.7" rx="70" ry="130.0" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.2" opacity="0.8"/>
+<rect x="1045.5" y="754.3" width="75.0" height="68.0" stroke="#555" fill="#fff" stroke-width="1" stroke-dasharray="4 3"/>
+<ellipse cx="1083.0" cy="624.3" rx="70" ry="130.0" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.2" opacity="0.8"/>
+<text x="865.0" y="446.0" font-size="20" text-anchor="middle" fill="#2e7d32" style="font-family:Helvetica,Arial,sans-serif" font-weight="bold">Niveau B · Pois nains, Tomates naines</text>
 <circle cx="1255.0" cy="845.6" r="20.0" stroke="#455a64" fill="#e3e8eb" stroke-width="1.5" />
 <line x1="1220.0" y1="852.6" x2="1235.0" y2="852.6" stroke="#455a64" stroke-width="6" />
 <rect x="515.0" y="1330.0" width="700.0" height="30.0" stroke="#9a6b00" fill="#ffe680" stroke-width="1.5" />

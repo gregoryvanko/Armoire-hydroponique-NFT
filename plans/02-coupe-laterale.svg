@@ -44,14 +44,14 @@
 <text x="440.0" y="1281.0" font-size="15" text-anchor="middle" fill="#455a64" style="font-family:Helvetica,Arial,sans-serif">Ø80</text>
 <text x="547.0" y="1281.0" font-size="15" text-anchor="middle" fill="#455a64" style="font-family:Helvetica,Arial,sans-serif">Ø80</text>
 <text x="655.0" y="1281.0" font-size="15" text-anchor="middle" fill="#455a64" style="font-family:Helvetica,Arial,sans-serif">Ø80</text>
-<circle cx="455.0" cy="795.0" r="55.0" stroke="#455a64" fill="#e3e8eb" stroke-width="2" />
-<rect x="417.5" y="732.0" width="75.0" height="74.0" stroke="#555" fill="#fff" stroke-width="1" stroke-dasharray="4 3"/>
-<ellipse cx="455.0" cy="602.0" rx="75" ry="130.0" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.2" opacity="0.8"/>
-<circle cx="630.0" cy="795.0" r="55.0" stroke="#455a64" fill="#e3e8eb" stroke-width="2" />
-<rect x="605.0" y="732.0" width="50.0" height="74.0" stroke="#555" fill="#fff" stroke-width="1" stroke-dasharray="4 3"/>
-<ellipse cx="630.0" cy="602.0" rx="75" ry="130.0" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.2" opacity="0.8"/>
-<text x="455.0" y="801.0" font-size="15" text-anchor="middle" fill="#455a64" style="font-family:Helvetica,Arial,sans-serif">Ø110</text>
-<text x="630.0" y="801.0" font-size="15" text-anchor="middle" fill="#455a64" style="font-family:Helvetica,Arial,sans-serif">Ø110</text>
+<circle cx="455.0" cy="800.0" r="50.0" stroke="#455a64" fill="#e3e8eb" stroke-width="2" />
+<rect x="417.5" y="742.0" width="75.0" height="68.0" stroke="#555" fill="#fff" stroke-width="1" stroke-dasharray="4 3"/>
+<ellipse cx="455.0" cy="612.0" rx="75" ry="130.0" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.2" opacity="0.8"/>
+<circle cx="630.0" cy="800.0" r="50.0" stroke="#455a64" fill="#e3e8eb" stroke-width="2" />
+<rect x="605.0" y="742.0" width="50.0" height="68.0" stroke="#555" fill="#fff" stroke-width="1" stroke-dasharray="4 3"/>
+<ellipse cx="630.0" cy="612.0" rx="75" ry="130.0" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.2" opacity="0.8"/>
+<text x="455.0" y="806.0" font-size="15" text-anchor="middle" fill="#455a64" style="font-family:Helvetica,Arial,sans-serif">Ø100</text>
+<text x="630.0" y="806.0" font-size="15" text-anchor="middle" fill="#455a64" style="font-family:Helvetica,Arial,sans-serif">Ø100</text>
 <rect x="400.0" y="1330.0" width="295.0" height="30.0" stroke="#9a6b00" fill="#ffe680" stroke-width="1.5" />
 <rect x="400.0" y="865.0" width="295.0" height="30.0" stroke="#9a6b00" fill="#ffe680" stroke-width="1.5" />
 <rect x="400.0" y="225.0" width="295.0" height="35.0" stroke="#9a6b00" fill="#ffe680" stroke-width="1.5" />

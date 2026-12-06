@@ -26,8 +26,8 @@
 |---|---|---|---|---|
 | 13 | Tube PVC évacuation Ø80 (ou Ø75) | 3 × 2 m | 6 tubes de 700 mm | 25–35 € |
 | 14 | Bouchons Ø80 (ou Ø75) | 12 | à emboîter | 15–25 € |
-| 15 | Tube PVC Ø110 | 1 × 2 m | 2 tubes de 700 mm | 10–15 € |
-| 16 | Bouchons Ø110 | 4 | | 8–12 € |
+| 15 | Tube PVC Ø100 | 1 × 2 m | 2 tubes de 700 mm | 10–15 € |
+| 16 | Bouchons Ø100 | 4 | | 8–12 € |
 | 17 | Tube PVC Ø40 + 3 tés + 1 coude 45° + 3 bouchons | 2 × 2 m | collecteurs et descente | 20–30 € |
 | 18 | Raccords passe-paroi Ø25 (joint) + manchons Ø32 courts | 8 | sorties des tubes | 20–30 € |
 | 19 | Tuyau PE Ø20 | 3 m | colonne d'alimentation | 5 € |

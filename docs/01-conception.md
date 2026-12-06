@@ -22,7 +22,7 @@ Ce document explique **pourquoi** l'armoire a ces dimensions. Les cotes exactes 
 | **Zone technique** | 45 → 495 | cuve ≈ 30 L, pompe, sonar, boîtier IP65 (2 ESP32), drivers LED, alimentations |
 | **Niveau A1** | 495 → 940 | étagère S1 (dessus à 510 côté gauche), 3 tubes Ø80, 11 salades, LED A1 sous S2 |
 | **Niveau A2** | 940 → 1405 | étagère S2 (955), 3 tubes Ø80, 7 salades + 5 basilics, LED A2 sous S3 |
-| **Zone B** | 1405 → 2135 | étagère S3 (1420), 2 tubes Ø110, 3 tomates naines + 6 pots de pois nains, LED B suspendue, 2 ventilateurs |
+| **Zone B** | 1405 → 2135 | étagère S3 (1420), 2 tubes Ø100, 3 tomates naines + 6 pots de pois nains, LED B suspendue, 2 ventilateurs |
 
 Pourquoi cet ordre :
 - les **salades en bas** : c'est la partie la plus fraîche de l'armoire, et elles montent en graines au-delà de 24 °C environ ;
@@ -36,7 +36,7 @@ Avec trois niveaux dans 2,09 m intérieurs, chaque niveau n'a que la place pour 
 |---|---|---|---|
 | A1 | 320 mm | ≈ 170–200 mm | ≈ 120 mm |
 | A2 | 340 mm | ≈ 200–220 mm | ≈ 120 mm |
-| B | 480 mm (LED en position nominale) | ≈ 250–300 mm | ≈ 180 mm |
+| B | 490 mm (LED en position nominale) | ≈ 250–300 mm | ≈ 180 mm |
 
 **Conséquence sur les variétés** (à respecter, sinon les plantes touchent les LED) :
 - salades : laitues à couper, feuille de chêne, mini-romaines type « Little Gem » ;
@@ -49,7 +49,7 @@ Si tu préfères des tomates cerises « normales », il faut renoncer à un nive
 ## 1.3 Circuit NFT
 
 ### Gouttières
-- Tubes PVC d'évacuation : **Ø80 en zone A** (Ø75 convient si c'est ce que vend ton magasin), **Ø110 en zone B**, longueur 700 mm entre bouchons.
+- Tubes PVC d'évacuation : **Ø80 en zone A** (Ø75 convient si c'est ce que vend ton magasin), **Ø100 en zone B** (diamètre courant en France ; en Belgique le Ø110 est plus répandu et convient aussi, les plans gardent alors 10 mm de moins en hauteur), longueur 700 mm entre bouchons.
 - **Pente 2 %** : 16 mm de dénivelé sur la longueur de l'étagère (818 mm). Le côté gauche (entrée) est plus haut. La pente est donnée par les tasseaux d'appui (le tasseau droit est 16 mm plus bas), les tubes sont posés à plat sur l'étagère.
 - Trous : Ø51 pour pots 2" (salades, basilic, pois), Ø76 pour pots 3" (tomates). Entre-axes et quinconce : [plan 03](../plans/03-vues-de-dessus.svg).
 
