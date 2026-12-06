@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280.0mm" height="250.0mm" viewBox="0 0 1400 1250">
+<rect width="100%" height="100%" fill="#fff"/>
+<defs><marker id="fl" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#c62828"/></marker><pattern id="hach" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="12" stroke="#8a5a2b" stroke-width="1.2"/></pattern></defs>
+<rect x="420.0" y="900.0" width="560.0" height="160.0" stroke="#455a64" fill="#e3e8eb" stroke-width="2" rx="8"/>
+<text x="950.0" y="960.0" font-size="19" text-anchor="end" fill="#000" style="font-family:Helvetica,Arial,sans-serif">Cuve ≈ 30 L (utile ≈ 18 L)</text>
+<text x="950.0" y="990.0" font-size="17" text-anchor="end" fill="#333" style="font-family:Helvetica,Arial,sans-serif">sonar · DS18B20 · sonde EC</text>
+<rect x="470.0" y="980.0" width="150.0" height="60.0" stroke="#263238" fill="#90a4ae" stroke-width="2" rx="8"/>
+<text x="545.0" y="1017.0" font-size="20" text-anchor="middle" fill="#000" style="font-family:Helvetica,Arial,sans-serif">Pompe</text>
+<line x1="545.0" y1="980.0" x2="545.0" y2="870.0" stroke="#1d6fb8" stroke-width="6" />
+<line x1="545.0" y1="870.0" x2="160.0" y2="870.0" stroke="#1d6fb8" stroke-width="6" />
+<line x1="545.0" y1="870.0" x2="760.0" y2="870.0" stroke="#1d6fb8" stroke-width="4" />
+<circle cx="700.0" cy="870.0" r="14.0" stroke="#1d6fb8" fill="#fff" stroke-width="2" />
+<text x="700.0" y="850.0" font-size="17" text-anchor="middle" fill="#1d6fb8" style="font-family:Helvetica,Arial,sans-serif">Vanne by-pass (aération / réglage)</text>
+<line x1="760.0" y1="870.0" x2="760.0" y2="910.0" stroke="#1d6fb8" stroke-width="4" marker-end="url(#fl)"/>
+<line x1="160.0" y1="870.0" x2="160.0" y2="140.0" stroke="#1d6fb8" stroke-width="8" />
+<text x="140.0" y="520.0" font-size="19" text-anchor="middle" fill="#1d6fb8" style="font-family:Helvetica,Arial,sans-serif" transform="rotate(-90 140.0 520.0)">Colonne PE Ø20</text>
+<line x1="160.0" y1="660.0" x2="230.0" y2="660.0" stroke="#1d6fb8" stroke-width="5" />
+<line x1="230.0" y1="660.0" x2="230.0" y2="770.0" stroke="#1d6fb8" stroke-width="5" />
+<circle cx="280.0" cy="660.0" r="12.0" stroke="#1d6fb8" fill="#fff" stroke-width="2" />
+<line x1="230.0" y1="660.0" x2="268.0" y2="660.0" stroke="#1d6fb8" stroke-width="4" />
+<line x1="292.0" y1="660.0" x2="340.0" y2="660.0" stroke="#1d6fb8" stroke-width="4" marker-end="url(#fl)"/>
+<rect x="345.0" y="642.0" width="520.0" height="36.0" stroke="#455a64" fill="#e3e8eb" stroke-width="2" />
+<text x="605.0" y="667.0" font-size="17" text-anchor="middle" fill="#000" style="font-family:Helvetica,Arial,sans-serif">Tube A1-1 Ø80 · Salades (4)</text>
+<line x1="865.0" y1="660.0" x2="1000.0" y2="660.0" stroke="#455a64" stroke-width="6" />
+<circle cx="280.0" cy="715.0" r="12.0" stroke="#1d6fb8" fill="#fff" stroke-width="2" />
+<line x1="230.0" y1="715.0" x2="268.0" y2="715.0" stroke="#1d6fb8" stroke-width="4" />
+<line x1="292.0" y1="715.0" x2="340.0" y2="715.0" stroke="#1d6fb8" stroke-width="4" marker-end="url(#fl)"/>
+<rect x="345.0" y="697.0" width="520.0" height="36.0" stroke="#455a64" fill="#e3e8eb" stroke-width="2" />
+<text x="605.0" y="722.0" font-size="17" text-anchor="middle" fill="#000" style="font-family:Helvetica,Arial,sans-serif">Tube A1-2 Ø80 · Salades (3)</text>
+<line x1="865.0" y1="715.0" x2="1000.0" y2="715.0" stroke="#455a64" stroke-width="6" />
+<circle cx="280.0" cy="770.0" r="12.0" stroke="#1d6fb8" fill="#fff" stroke-width="2" />
+<line x1="230.0" y1="770.0" x2="268.0" y2="770.0" stroke="#1d6fb8" stroke-width="4" />
+<line x1="292.0" y1="770.0" x2="340.0" y2="770.0" stroke="#1d6fb8" stroke-width="4" marker-end="url(#fl)"/>
+<rect x="345.0" y="752.0" width="520.0" height="36.0" stroke="#455a64" fill="#e3e8eb" stroke-width="2" />
+<text x="605.0" y="777.0" font-size="17" text-anchor="middle" fill="#000" style="font-family:Helvetica,Arial,sans-serif">Tube A1-3 Ø80 · Salades (4)</text>
+<line x1="865.0" y1="770.0" x2="1000.0" y2="770.0" stroke="#455a64" stroke-width="6" />
+<line x1="1000.0" y1="660.0" x2="1000.0" y2="770.0" stroke="#455a64" stroke-width="10" />
+<line x1="1000.0" y1="770.0" x2="1100.0" y2="770.0" stroke="#455a64" stroke-width="8" />
+<text x="1010.0" y="646.0" font-size="15" text-anchor="start" fill="#455a64" style="font-family:Helvetica,Arial,sans-serif">collecteur</text>
+<text x="168.0" y="650.0" font-size="16" text-anchor="start" fill="#1d6fb8" style="font-family:Helvetica,Arial,sans-serif">niveau A1</text>
+<line x1="160.0" y1="420.0" x2="230.0" y2="420.0" stroke="#1d6fb8" stroke-width="5" />
+<line x1="230.0" y1="420.0" x2="230.0" y2="530.0" stroke="#1d6fb8" stroke-width="5" />
+<circle cx="280.0" cy="420.0" r="12.0" stroke="#1d6fb8" fill="#fff" stroke-width="2" />
+<line x1="230.0" y1="420.0" x2="268.0" y2="420.0" stroke="#1d6fb8" stroke-width="4" />
+<line x1="292.0" y1="420.0" x2="340.0" y2="420.0" stroke="#1d6fb8" stroke-width="4" marker-end="url(#fl)"/>
+<rect x="345.0" y="402.0" width="520.0" height="36.0" stroke="#455a64" fill="#e3e8eb" stroke-width="2" />
+<text x="605.0" y="427.0" font-size="17" text-anchor="middle" fill="#000" style="font-family:Helvetica,Arial,sans-serif">Tube A2-1 Ø80 · Salades (4)</text>
+<line x1="865.0" y1="420.0" x2="1000.0" y2="420.0" stroke="#455a64" stroke-width="6" />
+<circle cx="280.0" cy="475.0" r="12.0" stroke="#1d6fb8" fill="#fff" stroke-width="2" />
+<line x1="230.0" y1="475.0" x2="268.0" y2="475.0" stroke="#1d6fb8" stroke-width="4" />
+<line x1="292.0" y1="475.0" x2="340.0" y2="475.0" stroke="#1d6fb8" stroke-width="4" marker-end="url(#fl)"/>
+<rect x="345.0" y="457.0" width="520.0" height="36.0" stroke="#455a64" fill="#e3e8eb" stroke-width="2" />
+<text x="605.0" y="482.0" font-size="17" text-anchor="middle" fill="#000" style="font-family:Helvetica,Arial,sans-serif">Tube A2-2 Ø80 · Salades (3)</text>
+<line x1="865.0" y1="475.0" x2="1000.0" y2="475.0" stroke="#455a64" stroke-width="6" />
+<circle cx="280.0" cy="530.0" r="12.0" stroke="#1d6fb8" fill="#fff" stroke-width="2" />
+<line x1="230.0" y1="530.0" x2="268.0" y2="530.0" stroke="#1d6fb8" stroke-width="4" />
+<line x1="292.0" y1="530.0" x2="340.0" y2="530.0" stroke="#1d6fb8" stroke-width="4" marker-end="url(#fl)"/>
+<rect x="345.0" y="512.0" width="520.0" height="36.0" stroke="#455a64" fill="#e3e8eb" stroke-width="2" />
+<text x="605.0" y="537.0" font-size="17" text-anchor="middle" fill="#000" style="font-family:Helvetica,Arial,sans-serif">Tube A2-3 Ø80 · Basilic (5)</text>
+<line x1="865.0" y1="530.0" x2="1000.0" y2="530.0" stroke="#455a64" stroke-width="6" />
+<line x1="1000.0" y1="420.0" x2="1000.0" y2="530.0" stroke="#455a64" stroke-width="10" />
+<line x1="1000.0" y1="530.0" x2="1100.0" y2="530.0" stroke="#455a64" stroke-width="8" />
+<text x="1010.0" y="406.0" font-size="15" text-anchor="start" fill="#455a64" style="font-family:Helvetica,Arial,sans-serif">collecteur</text>
+<text x="168.0" y="410.0" font-size="16" text-anchor="start" fill="#1d6fb8" style="font-family:Helvetica,Arial,sans-serif">niveau A2</text>
+<line x1="160.0" y1="180.0" x2="230.0" y2="180.0" stroke="#1d6fb8" stroke-width="5" />
+<line x1="230.0" y1="180.0" x2="230.0" y2="235.0" stroke="#1d6fb8" stroke-width="5" />
+<circle cx="280.0" cy="180.0" r="12.0" stroke="#1d6fb8" fill="#fff" stroke-width="2" />
+<line x1="230.0" y1="180.0" x2="268.0" y2="180.0" stroke="#1d6fb8" stroke-width="4" />
+<line x1="292.0" y1="180.0" x2="340.0" y2="180.0" stroke="#1d6fb8" stroke-width="4" marker-end="url(#fl)"/>
+<rect x="345.0" y="162.0" width="520.0" height="36.0" stroke="#455a64" fill="#e3e8eb" stroke-width="2" />
+<text x="605.0" y="187.0" font-size="17" text-anchor="middle" fill="#000" style="font-family:Helvetica,Arial,sans-serif">Tube B-1 Ø110 · Tomates naines (3)</text>
+<line x1="865.0" y1="180.0" x2="1000.0" y2="180.0" stroke="#455a64" stroke-width="6" />
+<circle cx="280.0" cy="235.0" r="12.0" stroke="#1d6fb8" fill="#fff" stroke-width="2" />
+<line x1="230.0" y1="235.0" x2="268.0" y2="235.0" stroke="#1d6fb8" stroke-width="4" />
+<line x1="292.0" y1="235.0" x2="340.0" y2="235.0" stroke="#1d6fb8" stroke-width="4" marker-end="url(#fl)"/>
+<rect x="345.0" y="217.0" width="520.0" height="36.0" stroke="#455a64" fill="#e3e8eb" stroke-width="2" />
+<text x="605.0" y="242.0" font-size="17" text-anchor="middle" fill="#000" style="font-family:Helvetica,Arial,sans-serif">Tube B-2 Ø110 · Pois nains (6)</text>
+<line x1="865.0" y1="235.0" x2="1000.0" y2="235.0" stroke="#455a64" stroke-width="6" />
+<line x1="1000.0" y1="180.0" x2="1000.0" y2="235.0" stroke="#455a64" stroke-width="10" />
+<line x1="1000.0" y1="235.0" x2="1100.0" y2="235.0" stroke="#455a64" stroke-width="8" />
+<text x="1010.0" y="166.0" font-size="15" text-anchor="start" fill="#455a64" style="font-family:Helvetica,Arial,sans-serif">collecteur</text>
+<text x="168.0" y="170.0" font-size="16" text-anchor="start" fill="#1d6fb8" style="font-family:Helvetica,Arial,sans-serif">niveau B</text>
+<line x1="1100.0" y1="140.0" x2="1100.0" y2="830.0" stroke="#455a64" stroke-width="10" />
+<line x1="1100.0" y1="830.0" x2="900.0" y2="920.0" stroke="#455a64" stroke-width="10" marker-end="url(#fl)"/>
+<text x="1125.0" y="480.0" font-size="19" text-anchor="middle" fill="#455a64" style="font-family:Helvetica,Arial,sans-serif" transform="rotate(90 1125.0 480.0)">Descente PVC Ø40 (gravité)</text>
+<rect x="880.0" y="880.0" width="50.0" height="22.0" stroke="#b3261e" fill="#fff" stroke-width="1.5" />
+<text x="905.0" y="870.0" font-size="15" text-anchor="middle" fill="#b3261e" style="font-family:Helvetica,Arial,sans-serif">Capteur retour</text>
+<text x="280.0" y="120.0" font-size="17" text-anchor="start" fill="#1d6fb8" style="font-family:Helvetica,Arial,sans-serif">vannes 16 mm : équilibrer ≈ 1 L/min (A) et 1,5–2 L/min (B)</text>
+<rect x="20.0" y="1078.0" width="1360.0" height="152.0" stroke="#000" fill="#fff" stroke-width="1.2" />
+<text x="35.0" y="1112.0" font-size="26.0" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif" font-weight="bold">Armoire hydroponique NFT · Schéma hydraulique</text>
+<text x="35.0" y="1142.0" font-size="19.0" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif">Débit total visé ≈ 9,5 L/min (≈ 570 L/h) pour une hauteur manométrique ≈ 1,8 m.</text>
+<text x="1365.0" y="1112.0" font-size="19.0" text-anchor="end" fill="#000" style="font-family:Helvetica,Arial,sans-serif">Sans échelle</text>
+<text x="35.0" y="1170.0" font-size="18.0" text-anchor="start" fill="#333" style="font-family:Helvetica,Arial,sans-serif">Pompe : 1500 à 2500 L/h, Hmax ≥ 3 m. L'excédent retourne à la cuve par le by-pass et l'oxygène.</text>
+<text x="35.0" y="1196.0" font-size="18.0" text-anchor="start" fill="#333" style="font-family:Helvetica,Arial,sans-serif">Toute l'eau qui sort des tubes redescend par gravité : aucune vanne sur le retour.</text>
+</svg>
