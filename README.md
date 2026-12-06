@@ -70,7 +70,7 @@ Ce projet est une **conception sur papier, non encore construite**. Les points �
 - **Petite cuve** (≈ 18 L utiles), imposée par la zone morte du sonar JSN-SR04T repris de HydroponX : appoint tous les 3 à 5 jours.
 - **Calculs basés sur des valeurs moyennes** (besoins en lumière, débit, évapotranspiration, efficacité des LED) tirées de la littérature horticole générale, pas de mesures sur prototype. Prévoir d'ajuster débits, hauteurs de LED et aération de la pièce à la mise en route.
 - **Façade ouverte, sans ventilateurs** : la chaleur des LED et de la pompe (≈ 190 W) et 3 à 6 L d'eau évaporée par jour partent dans la pièce, qui doit être aérée ou déshumidifiée. L'air de l'armoire n'est plus brassé (risque de brûlures de bord de feuille et d'oïdium) et la lumière éclaire la pièce. Température et humidité sont surveillées par alarme, plus régulées.
-- **Lame d'eau dans les tubes** : la bague de réduction Martens 40×100 est centrée, chaque tube garde ≈ 17–30 mm d'eau (≈ 5–6 L au total). Plus de sécurité en cas d'arrêt de pompe, mais moins d'oxygène au fond et un risque de pourriture des racines plus élevé qu'en NFT strict.
+- **Sorties par bague de réduction 40×100 à trou décentré** : à monter trou en bas, sinon les tubes se remplissent sur ≈ 5 cm. Hauteur du trou estimée sur photo, pas mesurée.
 - **Prix indicatifs non vérifiés produit par produit.**
 - **Firmware non compilé pour ESP32 ni testé sur carte** : l'automate est couvert par des tests unitaires sur PC, le reste a seulement été vérifié syntaxiquement (voir [§ 4.7](docs/04-electronique-et-firmware.md#47-ce-qui-a-été-vérifié-et-ce-qui-ne-la-pas-été)).
 - **Le 230 V** doit être câblé ou contrôlé par une personne qualifiée.

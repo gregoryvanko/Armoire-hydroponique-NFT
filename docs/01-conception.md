@@ -50,13 +50,11 @@ Si tu préfères des tomates cerises « normales », il faut renoncer à un nive
 
 ### Gouttières
 - Tubes PVC d'évacuation **Ø100 sur les trois niveaux**, longueur 650 mm. Un seul diamètre : mêmes bouchons, manchons et réductions partout. Par rapport à des Ø80 en zone A, chaque niveau A perd 20 mm de hauteur pour les plantes (voir tableau ci-dessus).
-- Entrée par un bouchon Ø100. Sortie par un **manchon Ø100** dans lequel est collée une **bague de réduction Martens 40×100** (Brico, réf. 2027120), puis un court tronçon de PVC Ø40 vers le collecteur. Très compact : ≈ 45 mm au-delà du bout du tube.
-- **Lame d'eau** : cette bague est **centrée**. Le fond du Ø40 se trouve ≈ 30 mm au-dessus du fond du tube, donc chaque tube garde en permanence une lame d'eau d'≈ 30 mm à la sortie et ≈ 17 mm à l'entrée (pente 2 % sur 650 mm), soit ≈ 0,9 L par tube et ≈ 5–6 L pour l'armoire. Ce n'est plus du NFT strict (film de quelques mm) mais un NFT « à lame d'eau » :
-  - avantage : si la pompe s'arrête (panne, alarme de fuite), les racines restent dans l'eau plusieurs heures au lieu de sécher ;
-  - inconvénients : eau moins oxygénée au fond, racines du bas qui baignent en permanence (risque de pourriture plus élevé, surtout au-delà de 22 °C dans la solution) ; les 5–6 L retenus dans les tubes ne reviennent pas à la cuve à l'arrêt de la pompe ; remplir la cuve **pompe en marche** ;
-  - pour revenir à un vrai film : réduction **excentrée** 100×40 posée partie plate en bas (plus longue de ≈ 55 mm, tubes à raccourcir d'autant).
+- Entrée par un bouchon Ø100. Sortie par un **manchon Ø100** dans lequel est collée une **bague (tampon) de réduction 40×100 à trou décentré** (Girpi TR 100/40 ou Martens 40×100 de chez Brico, réf. 2027120), **trou tourné vers le bas**, puis un court tronçon de PVC Ø40 vers le collecteur. Très compact : ≈ 45 mm au-delà du bout du tube.
+- **Lame d'eau** : le bord bas du trou reste ≈ 9–10 mm au-dessus du bord extérieur de la bague (estimé sur photo, pas mesuré), soit ≈ 5–10 mm au-dessus du fond intérieur du tube. Chaque tube garde donc une petite lame d'eau à la sortie, qui s'amincit vers l'entrée et disparaît après ≈ 35 cm (pente 2 %). Ailleurs, c'est un vrai film NFT. Volume retenu : ≈ 0,1 L par tube, négligeable.
+  - Si le trou est tourné vers le haut par erreur, la lame monte à ≈ 50 mm et noie les racines : marquer le bas de la bague avant collage.
 - **Pente 2 %** : 16 mm de dénivelé sur la longueur de l'étagère (818 mm). Le côté gauche (entrée) est plus haut. La pente est donnée par les tasseaux d'appui (le tasseau droit est 16 mm plus bas), les tubes sont posés à plat sur l'étagère.
-- Trous : **Ø51 pour des pots 2" (5 cm) partout**, tomates comprises : un trou de 76 mm (pots 3") sur un tube de 100 mm affaiblit le tube et la collerette du pot n'y porte plus que sur deux points. Le fond d'un pot 2" se trouve ≈ 20 à 30 mm au-dessus de la lame d'eau : repiquer quand les racines dépassent d'au moins 3–4 cm sous le cube. Entre-axes : [plan 03](../plans/03-vues-de-dessus.svg).
+- Trous : **Ø51 pour des pots 2" (5 cm) partout**, tomates comprises : un trou de 76 mm (pots 3") sur un tube de 100 mm affaiblit le tube et la collerette du pot n'y porte plus que sur deux points. Le fond d'un pot 2" se trouve ≈ 4 à 5 cm au-dessus du fond du tube : repiquer quand les racines dépassent d'au moins 4–5 cm sous le cube, ou arroser les cubes à la main les premiers jours. Entre-axes : [plan 03](../plans/03-vues-de-dessus.svg).
 
 | Niveau | Tube avant | Tube arrière |
 |---|---|---|

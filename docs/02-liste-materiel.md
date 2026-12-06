@@ -24,9 +24,9 @@ L'armoire est ouverte sur l'avant : pas de portes, de charnières, de poignées 
 | 8 | Tube PVC évacuation Ø100 | 2 × 2 m | 6 tubes de 650 mm (3 par barre) | 20–30 € |
 | 9 | Bouchons Ø100 | 6 | à emboîter, côté entrée | 12–18 € |
 | 10 | Manchons Ø100 à coller | 6 | côté sortie, emboîtés sans colle sur le tube | 12–18 € |
-| 11 | Bagues de réduction Martens 40×100 (centrées) | 6 | [Brico réf. 2027120](https://www.brico.be/fr/plomberie/evacuation-des-eaux/tuyaux-raccords-evacuation-des-eaux/raccords-evacuation-eaux-usees/raccords-evacuation-pvc/san-40x100-augment-gr-mc/2027120), collées dans le manchon | ≈ 32 € (5,29 € pièce) |
+| 11 | Bagues (tampons) de réduction 40×100 à trou **décentré** | 6 | Girpi TR 100/40 ou Martens [Brico réf. 2027120](https://www.brico.be/fr/plomberie/evacuation-des-eaux/tuyaux-raccords-evacuation-des-eaux/raccords-evacuation-eaux-usees/raccords-evacuation-pvc/san-40x100-augment-gr-mc/2027120), collées dans le manchon, trou en bas | ≈ 32 € (≈ 5,30 € pièce) |
 | 12 | Tube PVC Ø40 + 9 tés 87°30 + 1 coude 45° + 3 bouchons | 2 × 2 m | collecteurs (2 tés par niveau) et descente (1 té par niveau) | 30–45 € |
-| 13 | Cales bois 30 mm + ruban PTFE | lot | cales sous les collecteurs, étanchéité manchon/tube | 0–5 € |
+| 13 | Cales bois ≈ 10 mm + ruban PTFE | lot | cales sous les collecteurs, étanchéité manchon/tube | 0–5 € |
 | 14 | Tuyau PE Ø20 | 3 m | colonne d'alimentation | 5 € |
 | 15 | Tuyau PE Ø16 + tés, coudes, raccords cannelés | 5 m + lot | nourrices | 15–20 € |
 | 16 | Vannes 16 mm | 7 | 6 tubes + by-pass | 12–20 € |

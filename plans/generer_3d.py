@@ -87,7 +87,7 @@ for nom, niv in P.NIVEAUX.items():
         cylindre("eau", f"Tube {nom} Ø{d} · {lab}", (xi(x_mid), cy, zi(yc)), d / 2, P.TUBE_L, "x", PVC, rot=-ANGLE)
         xb = P.TUBE_X0 - P.BOUCHON / 2
         cylindre("eau", "Bouchon", (xi(xb), y_tube_bas(zg, xb) + d / 2, zi(yc)), d / 2 + 3, P.BOUCHON, "x", PVC_GRIS)
-        # sortie : manchon Ø100 + bague Martens 40×100 (centrée) → Ø40 → té du collecteur
+        # sortie : manchon Ø100 + bague 40×100 à trou décentré (en bas) → Ø40 → té du collecteur
         xe = P.TUBE_X0 + P.TUBE_L
         xm = xe + P.MANCHON_L / 2 - 12
         cylindre("eau", f"Manchon Ø{d}", (xi(xm), y_tube_bas(zg, xe) + d / 2, zi(yc)), d / 2 + 3, P.MANCHON_L + 25,
@@ -95,9 +95,9 @@ for nom, niv in P.NIVEAUX.items():
         xr0 = xe + P.MANCHON_L
         xr = xr0 + P.REDUC_L / 2
         xs0, xs1 = xr0 + P.REDUC_L, P.RETOUR_X - 20
-        cylindre("eau", "Sortie PVC Ø40 (bague Martens 40×100)", (xi((xs0 + xs1) / 2), y_tube_bas(zg, xe) + d / 2, zi(yc)),
+        cylindre("eau", "Sortie PVC Ø40 (bague 40×100 décentrée)", (xi((xs0 + xs1) / 2), y_tube_bas(zg, xe) + P.SORTIE_Z, zi(yc)),
                  P.D_SORTIE / 2, xs1 - xs0, "x", PVC_GRIS)
-        cylindre("eau", "Té Ø40", (xi(P.RETOUR_X), y_tube_bas(zg, xe) + d / 2, zi(yc)), 23, 70, "z", PVC_GRIS)
+        cylindre("eau", "Té Ø40", (xi(P.RETOUR_X), y_tube_bas(zg, xe) + P.SORTIE_Z, zi(yc)), 23, 70, "z", PVC_GRIS)
         # entrée depuis la nourrice
         cylindre("eau", "Entrée PE 16", (xi((P.COLONNE_X + P.TUBE_X0 - P.BOUCHON) / 2), y_tube_bas(zg, 0) + d - 15,
                                          zi(yc)), 8, P.TUBE_X0 - P.BOUCHON - P.COLONNE_X, "x", "#2c3e50")
@@ -119,7 +119,7 @@ for nom, niv in P.NIVEAUX.items():
                 ellipsoide("plantes", "Salade", (xi(xc), ytop + 70, zi(yc)), (68, 70, 52), "#9fd36b")
     # collecteur Ø40 le long du côté droit
     yc0, yc1 = P.COLLECTEUR_Y
-    cylindre("eau", f"Collecteur {nom} Ø40", (xi(P.RETOUR_X), y_tube_bas(zg, P.TUBE_X0 + P.TUBE_L) + d / 2, zi((yc0 + yc1) / 2)),
+    cylindre("eau", f"Collecteur {nom} Ø40", (xi(P.RETOUR_X), y_tube_bas(zg, P.TUBE_X0 + P.TUBE_L) + P.SORTIE_Z, zi((yc0 + yc1) / 2)),
              20, yc1 - yc0, "z", PVC_GRIS)
     # nourrice PE 16
     cylindre("eau", f"Nourrice {nom} PE 16", (xi(P.COLONNE_X), y_tube_bas(zg, 0) + d - 15,
