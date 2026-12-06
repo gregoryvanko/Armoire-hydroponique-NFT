@@ -32,7 +32,7 @@
 | Tomates micro-naines | cubes, 7–10 j | 4–6 feuilles, pots 3" | 1re récolte ≈ 10–12 semaines après semis |
 | Pois nains | directement en pot, 2–3 graines | — | ≈ 55 jours après semis (Tom Thumb selon [pepiniere.ca](https://www.pepiniere.ca/en/products/mc-pois-nain-tom-thumb-bio)) |
 
-**Échelonner les salades** : repiquer 3 ou 4 salades par semaine plutôt que 18 d'un coup. On récolte alors 3 à 4 salades par semaine en régime établi.
+**Échelonner les salades** : repiquer 2 ou 3 salades par semaine plutôt que 12 d'un coup. On récolte alors 2 à 3 salades par semaine en régime établi.
 
 Points de culture :
 - **Tomates** : polliniser à la main (secouer les grappes fleuries ou utiliser une brosse à dents électrique) : il n'y a ni vent ni insectes. Tuteurer avec une ficelle attachée sous la LED B, remonter la LED au fur et à mesure.
