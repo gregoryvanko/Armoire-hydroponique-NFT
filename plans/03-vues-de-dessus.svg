@@ -146,34 +146,34 @@
 <text x="212.0" y="913.0" font-size="14" text-anchor="start" fill="#1d6fb8" style="font-family:Helvetica,Arial,sans-serif">Nourrice PE Ø16 + vannes</text>
 <text x="580.0" y="913.0" font-size="12" text-anchor="middle" fill="#8a5a2b" style="font-family:Helvetica,Arial,sans-serif">passage câbles</text>
 <text x="580.0" y="584.0" font-size="14" text-anchor="middle" fill="#00897b" style="font-family:Helvetica,Arial,sans-serif">AVANT (jeu 40 mm pour l'air)</text>
-<text x="20.0" y="975.0" font-size="22" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif" font-weight="bold">Niveau B · tubes Ø110 · longueur 700</text>
+<text x="20.0" y="975.0" font-size="22" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif" font-weight="bold">Niveau B · tubes Ø100 · longueur 700</text>
 <rect x="170.0" y="1020.0" width="820.0" height="365.0" stroke="#999" fill="#fafafa" stroke-width="1" />
 <rect x="171.0" y="1060.0" width="818.0" height="325.0" stroke="#8a5a2b" fill="#f3e3c8" stroke-width="1.5" />
 <rect x="170.0" y="1360.0" width="25.0" height="25.0" stroke="#8a5a2b" fill="#fff" stroke-width="1" />
 <rect x="948.0" y="1343.0" width="42.0" height="42.0" stroke="#8a5a2b" fill="#fff" stroke-width="1" />
 <rect x="560.0" y="1370.0" width="40.0" height="15.0" stroke="#8a5a2b" fill="#fff" stroke-width="1" />
-<rect x="215.0" y="1075.0" width="700.0" height="110.0" stroke="#455a64" fill="#e3e8eb" stroke-width="1.8" />
-<rect x="195.0" y="1072.0" width="20.0" height="116.0" stroke="#455a64" fill="#b0bec5" stroke-width="1" />
-<rect x="915.0" y="1072.0" width="20.0" height="116.0" stroke="#455a64" fill="#b0bec5" stroke-width="1" />
+<rect x="215.0" y="1080.0" width="700.0" height="100.0" stroke="#455a64" fill="#e3e8eb" stroke-width="1.8" />
+<rect x="195.0" y="1077.0" width="20.0" height="106.0" stroke="#455a64" fill="#b0bec5" stroke-width="1" />
+<rect x="915.0" y="1077.0" width="20.0" height="106.0" stroke="#455a64" fill="#b0bec5" stroke-width="1" />
 <circle cx="332.0" cy="1130.0" r="38.0" stroke="#333" fill="#fff" stroke-width="1.2" />
 <circle cx="565.0" cy="1130.0" r="38.0" stroke="#333" fill="#fff" stroke-width="1.2" />
 <circle cx="798.0" cy="1130.0" r="38.0" stroke="#333" fill="#fff" stroke-width="1.2" />
-<text x="565.0" y="1183.0" font-size="1" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif"></text>
+<text x="565.0" y="1178.0" font-size="1" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif"></text>
 <text x="945.0" y="1122.0" font-size="1" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif"></text>
 <text x="158.0" y="1136.0" font-size="15" text-anchor="end" fill="#2e7d32" style="font-family:Helvetica,Arial,sans-serif" font-weight="bold">Tomates naines (3)</text>
 <line x1="935.0" y1="1130.0" x2="950.0" y2="1130.0" stroke="#455a64" stroke-width="5" />
 <line x1="182.0" y1="1130.0" x2="195.0" y2="1130.0" stroke="#1d6fb8" stroke-width="3" />
 <circle cx="185.0" cy="1130.0" r="5.0" stroke="#1d6fb8" fill="#fff" stroke-width="1.5" />
-<rect x="215.0" y="1250.0" width="700.0" height="110.0" stroke="#455a64" fill="#e3e8eb" stroke-width="1.8" />
-<rect x="195.0" y="1247.0" width="20.0" height="116.0" stroke="#455a64" fill="#b0bec5" stroke-width="1" />
-<rect x="915.0" y="1247.0" width="20.0" height="116.0" stroke="#455a64" fill="#b0bec5" stroke-width="1" />
+<rect x="215.0" y="1255.0" width="700.0" height="100.0" stroke="#455a64" fill="#e3e8eb" stroke-width="1.8" />
+<rect x="195.0" y="1252.0" width="20.0" height="106.0" stroke="#455a64" fill="#b0bec5" stroke-width="1" />
+<rect x="915.0" y="1252.0" width="20.0" height="106.0" stroke="#455a64" fill="#b0bec5" stroke-width="1" />
 <circle cx="273.3" cy="1305.0" r="25.5" stroke="#333" fill="#fff" stroke-width="1.2" />
 <circle cx="390.0" cy="1305.0" r="25.5" stroke="#333" fill="#fff" stroke-width="1.2" />
 <circle cx="506.7" cy="1305.0" r="25.5" stroke="#333" fill="#fff" stroke-width="1.2" />
 <circle cx="623.3" cy="1305.0" r="25.5" stroke="#333" fill="#fff" stroke-width="1.2" />
 <circle cx="740.0" cy="1305.0" r="25.5" stroke="#333" fill="#fff" stroke-width="1.2" />
 <circle cx="856.7" cy="1305.0" r="25.5" stroke="#333" fill="#fff" stroke-width="1.2" />
-<text x="565.0" y="1358.0" font-size="1" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif"></text>
+<text x="565.0" y="1353.0" font-size="1" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif"></text>
 <text x="945.0" y="1297.0" font-size="1" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif"></text>
 <text x="158.0" y="1311.0" font-size="15" text-anchor="end" fill="#2e7d32" style="font-family:Helvetica,Arial,sans-serif" font-weight="bold">Pois nains (6)</text>
 <line x1="935.0" y1="1305.0" x2="950.0" y2="1305.0" stroke="#455a64" stroke-width="5" />

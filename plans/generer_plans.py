@@ -35,7 +35,7 @@ Z_S1, Z_S2, Z_S3 = ETAGERES.values()
 TUBE_L = 700
 TUBE_X0 = 45                  # début du tube (intérieur, depuis le côté gauche)
 BOUCHON = 20
-DA, DB = 80, 110              # diamètres zone A / zone B
+DA, DB = 80, 100              # diamètres zone A / zone B
 Y_TUBES_A = [95, 202, 310]    # axes des tubes A (depuis le bord avant des côtés)
 Y_TUBES_B = [110, 285]
 

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Armoire hydroponique NFT · maquette 3D</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#eef1f4;
+font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1d2329}
+#c{display:block;width:100%;height:100%}
+.panel{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.94);border:1px solid #d9dee3;
+border-radius:12px;padding:12px 14px;max-width:270px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+h1{font-size:16px;margin:0 0 2px}
+.sub{color:#6b7680;font-size:12px;margin-bottom:10px}
+.label{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#6b7680;margin:10px 0 6px}
+.views{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+button{font:inherit;font-size:13px;border:1px solid #d0d6dc;background:#fff;border-radius:8px;padding:6px 4px;cursor:pointer}
+button.sel{background:#2563eb;border-color:#2563eb;color:#fff}
+label.tg{display:flex;align-items:center;gap:8px;margin:3px 0;cursor:pointer}
+#info{position:absolute;bottom:12px;left:12px;background:rgba(29,35,41,.85);color:#fff;border-radius:8px;
+padding:6px 10px;font-size:13px;pointer-events:none;display:none}
+.help{position:absolute;bottom:12px;right:12px;color:#6b7680;font-size:12px;text-align:right}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="panel">
+  <h1>Armoire hydroponique NFT</h1>
+  <div class="sub">850 × 395 × 2150 mm · maquette générée depuis les plans</div>
+  <div class="label">Vues</div>
+  <div class="views" id="views"></div>
+  <div class="label">Afficher</div>
+  <div id="toggles"></div>
+</div>
+<div id="info"></div>
+<div class="help">Glisser : tourner · Clic droit ou Maj + glisser : déplacer · Molette : zoom<br>Survoler une pièce pour son nom</div>
+<script src="three.min.js"></script>
+<script>
+const OBJETS = [{"t":"b","g":"caisson","n":"Côté gauche","c":[7.5,1090.0,197.5],"s":[15,2120,365],"col":"#c8a274","r":0.0,"o":1.0,"e":false},{"t":"b","g":"cote_droit","n":"Côté droit","c":[842.5,1090.0,197.5],"s":[15,2120,365],"col":"#c8a274","r":0.0,"o":1.0,"e":false},{"t":"b","g":"caisson","n":"Dos","c":[425.0,1090.0,7.5],"s":[850,2120,15],"col":"#c8a274","r":0.0,"o":1.0,"e":false},{"t":"b","g":"caisson","n":"Fond","c":[425.0,37.5,197.5],"s":[820,15,365],"col":"#c8a274","r":0.0,"o":1.0,"e":false},{"t":"b","g":"plafond","n":"Dessus","c":[425.0,2142.5,197.5],"s":[820,15,365],"col":"#c8a274","r":0.0,"o":1.0,"e":false},{"t":"b","g":"caisson","n":"Patin","c":[60.0,15.0,60.0],"s":[40,30,40],"col":"#555555","r":0.0,"o":1.0,"e":false},{"t":"b","g":"caisson","n":"Patin","c":[60.0,15.0,335.0],"s":[40,30,40],"col":"#555555","r":0.0,"o":1.0,"e":false},{"t":"b","g":"caisson","n":"Patin","c":[790.0,15.0,60.0],"s":[40,30,40],"col":"#555555","r":0.0,"o":1.0,"e":false},{"t":"b","g":"caisson","n":"Patin","c":[790.0,15.0,335.0],"s":[40,30,40],"col":"#555555","r":0.0,"o":1.0,"e":false},{"t":"b","g":"caisson","n":"Peinture intérieure (dos)","c":[425.0,1090.0,15.5],"s":[820,2090,1],"col":"#f4f4f2","r":0.0,"o":1.0,"e":false},{"t":"b","g":"caisson","n":"Bac de rétention","c":[425.0,51.0,198.0],"s":[820,12,364],"col":"#cfd8dc","r":0.0,"o":1.0,"e":false},{"t":"b","g":"portes","n":"Porte basse","c":[425.0,267.5,387.5],"s":[850,475,15],"col":"#e8d2ae","r":0.0,"o":1.0,"e":false},{"t":"b","g":"portes","n":"Grille d'aération","c":[255.0,355.0,395.5],"s":[150,150,3],"col":"#555555","r":0.0,"o":1.0,"e":false},{"t":"b","g":"portes","n":"Grille d'aération","c":[595.0,355.0,395.5],"s":[150,150,3],"col":"#555555","r":0.0,"o":1.0,"e":false},{"t":"b","g":"portes","n":"Porte haute gauche","c":[211.75,1329.0,387.5],"s":[423.5,1642,15],"col":"#e8d2ae","r":0.0,"o":1.0,"e":false},{"t":"b","g":"portes","n":"Porte haute droite","c":[638.25,1329.0,387.5],"s":[423.5,1642,15],"col":"#e8d2ae","r":0.0,"o":1.0,"e":false},{"t":"b","g":"structure","n":"Étagère S1 (zone technique / niveau A1)","c":[425.0,494.5,177.5],"s":[818,15.0,325],"col":"#e8d2ae","r":-0.019557408300093723,"o":1.0,"e":false},{"t":"b","g":"structure","n":"Tasseau 22 × 44","c":[26.0,473.0,177.5],"s":[22,44,325],"col":"#c8a274","r":0.0,"o":1.0,"e":false},{"t":"b","g":"structure","n":"Tasseau 22 × 44","c":[824.0,457.0,177.5],"s":[22,44,325],"col":"#c8a274","r":0.0,"o":1.0,"e":false},{"t":"b","g":"structure","n":"Étagère S2 (niveau A2)","c":[425.0,939.5,177.5],"s":[818,15.0,325],"col":"#e8d2ae","r":-0.019557408300093723,"o":1.0,"e":false},{"t":"b","g":"structure","n":"Tasseau 22 × 44","c":[26.0,918.0,177.5],"s":[22,44,325],"col":"#c8a274","r":0.0,"o":1.0,"e":false},{"t":"b","g":"structure","n":"Tasseau 22 × 44","c":[824.0,902.0,177.5],"s":[22,44,325],"col":"#c8a274","r":0.0,"o":1.0,"e":false},{"t":"b","g":"structure","n":"Étagère S3 (niveau B)","c":[425.0,1404.5,177.5],"s":[818,15.0,325],"col":"#e8d2ae","r":-0.019557408300093723,"o":1.0,"e":false},{"t":"b","g":"structure","n":"Tasseau 22 × 44","c":[26.0,1383.0,177.5],"s":[22,44,325],"col":"#c8a274","r":0.0,"o":1.0,"e":false},{"t":"b","g":"structure","n":"Tasseau 22 × 44","c":[824.0,1367.0,177.5],"s":[22,44,325],"col":"#c8a274","r":0.0,"o":1.0,"e":false},{"t":"c","g":"eau","n":"Tube A1 Ø80 · Salades","c":[410.0,542.2738386308068,285],"rad":40.0,"l":700,"ax":"x","col":"#e9eef1","r":-0.019557408300093723,"o":1.0},{"t":"c","g":"eau","n":"Bouchon","c":[50.0,549.3154034229829,285],"rad":43.0,"l":20,"ax":"x","col":"#90a4ae","r":0.0,"o":1.0},{"t":"c","g":"eau","n":"Bouchon","c":[770.0,535.2322738386308,285],"rad":43.0,"l":20,"ax":"x","col":"#90a4ae","r":0.0,"o":1.0},{"t":"c","g":"eau","n":"Sortie Ø32","c":[787.5,509.0366748166259,285],"rad":16,"l":15,"ax":"x","col":"#90a4ae","r":0.0,"o":1.0},{"t":"c","g":"eau","n":"Entrée PE 16","c":[33.5,575.0,285],"rad":8,"l":13,"ax":"x","col":"#2c3e50","r":0.0,"o":1.0},{"t":"c","g":"plantes","n":"Pot","c":[147.5,577.4083129584352,285],"rad":25.0,"l":45,"ax":"y","col":"#333333","r":0.0,"o":1.0},{"t":"e","g":"plantes","n":"Salade","c":[147.5,657.4083129584352,285],"rad":[68,70,52],"col":"#9fd36b"},{"t":"c","g":"plantes","n":"Pot","c":[322.5,573.9853300733496,285],"rad":25.0,"l":45,"ax":"y","col":"#333333","r":0.0,"o":1.0},{"t":"e","g":"plantes","n":"Salade","c":[322.5,653.9853300733496,285],"rad":[68,70,52],"col":"#9fd36b"},{"t":"c","g":"plantes","n":"Pot","c":[497.5,570.5623471882641,285],"rad":25.0,"l":45,"ax":"y","col":"#333333","r":0.0,"o":1.0},{"t":"e","g":"plantes","n":"Salade","c":[497.5,650.5623471882641,285],"rad":[68,70,52],"col":"#9fd36b"},{"t":"c","g":"plantes","n":"Pot","c":[672.5,567.1393643031785,285],"rad":25.0,"l":45,"ax":"y","col":"#333333","r":0.0,"o":1.0},{"t":"e","g":"plantes","n":"Salade","c":[672.5,647.1393643031785,285],"rad":[68,70,52],"col":"#9fd36b"},{"t":"c","g":"eau","n":"Tube A1 Ø80 · Salades","c":[410.0,542.2738386308068,178],"rad":40.0,"l":700,"ax":"x","col":"#e9eef1","r":-0.019557408300093723,"o":1.0},{"t":"c","g":"eau","n":"Bouchon","c":[50.0,549.3154034229829,178],"rad":43.0,"l":20,"ax":"x","col":"#90a4ae","r":0.0,"o":1.0},{"t":"c","g":"eau","n":"Bouchon","c":[770.0,535.2322738386308,178],"rad":43.0,"l":20,"ax":"x","col":"#90a4ae","r":0.0,"o":1.0},{"t":"c","g":"eau","n":"Sortie Ø32","c":[787.5,509.0366748166259,178],"rad":16,"l":15,"ax":"x","col":"#90a4ae","r":0.0,"o":1.0},{"t":"c","g":"eau","n":"Entrée PE 16","c":[33.5,575.0,178],"rad":8,"l":13,"ax":"x","col":"#2c3e50","r":0.0,"o":1.0},{"t":"c","g":"plantes","n":"Pot","c":[235,575.6968215158925,178],"rad":25.0,"l":45,"ax":"y","col":"#333333","r":0.0,"o":1.0},{"t":"e","g":"plantes","n":"Salade","c":[235,655.6968215158925,178],"rad":[68,70,52],"col":"#9fd36b"},{"t":"c","g":"plantes","n":"Pot","c":[410,572.2738386308068,178],"rad":25.0,"l":45,"ax":"y","col":"#333333","r":0.0,"o":1.0},{"t":"e","g":"plantes","n":"Salade","c":[410,652.2738386308068,178],"rad":[68,70,52],"col":"#9fd36b"},{"t":"c","g":"plantes","n":"Pot","c":[585,568.8508557457212,178],"rad":25.0,"l":45,"ax":"y","col":"#333333","r":0.0,"o":1.0},{"t":"e","g":"plantes","n":"Salade","c":[585,648.8508557457212,178],"rad":[68,70,52],"col":"#9fd36b"},{"t":"c","g":"eau","n":"Tube A1 Ø80 · Salades","c":[410.0,542.2738386308068,70],"rad":40.0,"l":700,"ax":"x","col":"#e9eef1","r":-0.019557408300093723,"o":1.0},{"t":"c","g":"eau","n":"Bouchon","c":[50.0,549.3154034229829,70],"rad":43.0,"l":20,"ax":"x","col":"#90a4ae","r":0.0,"o":1.0},{"t":"c","g":"eau","n":"Bouchon","c":[770.0,535.2322738386308,70],"rad":43.0,"l":20,"ax":"x","col":"#90a4ae","r":0.0,"o":1.0},{"t":"c","g":"eau","n":"Sortie Ø32","c":[787.5,509.0366748166259,70],"rad":16,"l":15,"ax":"x","col":"#90a4ae","r":0.0,"o":1.0},{"t":"c","g":"eau","n":"Entrée PE 16","c":[33.5,575.0,70],"rad":8,"l":13,"ax":"x","col":"#2c3e50","r":0.0,"o":1.0},{"t":"c","g":"plantes","n":"Pot","c":[147.5,577.4083129584352,70],"rad":25.0,"l":45,"ax":"y","col":"#333333","r":0.0,"o":1.0},{"t":"e","g":"plantes","n":"Salade","c":[147.5,657.4083129584352,70],"rad":[68,70,52],"col":"#9fd36b"},{"t":"c","g":"plantes","n":"Pot","c":[322.5,573.9853300733496,70],"rad":25.0,"l":45,"ax":"y","col":"#333333","r":0.0,"o":1.0},{"t":"e","g":"plantes","n":"Salade","c":[322.5,653.9853300733496,70],"rad":[68,70,52],"col":"#9fd36b"},{"t":"c","g":"plantes","n":"Pot","c":[497.5,570.5623471882641,70],"rad":25.0,"l":45,"ax":"y","col":"#333333","r":0.0,"o":1.0},{"t":"e","g":"plantes","n":"Salade","c":[497.5,650.5623471882641,70],"rad":[68,70,52],"col":"#9fd36b"},{"t":"c","g":"plantes","n":"Pot","c":[672.5,567.1393643031785,70],"rad":25.0,"l":45,"ax":"y","col":"#333333","r":0.0,"o":1.0},{"t":"e","g":"plantes","n":"Salade","c":[672.5,647.1393643031785,70],"rad":[68,70,52],"col":"#9fd36b"},{"t":"c","g":"eau","n":"Collecteur A1 Ø40","c":[815,514.3520782396088,182.5],"rad":20,"l":255,"ax":"z","col":"#90a4ae","r":0.0,"o":1.0},{"t":"c","g":"eau","n":"Nourrice A1 PE 16","c":[27,575.0,156.5],"rad":8,"l":257,"ax":"z","col":"#2c3e50","r":0.0,"o":1.0},{"t":"c","g":"eau","n":"Tube A2 Ø80 · Salades","c":[410.0,987.2738386308068,285],"rad":40.0,"l":700,"ax":"x","col":"#e9eef1","r":-0.019557408300093723,"o":1.0},{"t":"c","g":"eau","n":"Bouchon","c":[50.0,994.3154034229829,285],"rad":43.0,"l":20,"ax":"x","col":"#90a4ae","r":0.0,"o":1.0},{"t":"c","g":"eau","n":"Bouchon","c":[770.0,980.2322738386308,285],"rad":43.0,"l":20,"ax":"x","col":"#90a4ae","r":0.0,"o":1.0},{"t":"c","g":"eau","n":"Sortie Ø32","c":[787.5,954.0366748166259,285],"rad":16,"l":15,"ax":"x","col":"#90a4ae","r":0.0,"o":1.0},{"t":"c","g":"eau","n":"Entrée PE 16","c":[33.5,1020.0,285],"rad":8,"l":13,"ax":"x","col":"#2c3e50","r":0.0,"o":1.0},{"t":"c","g":"plantes","n":"Pot","c":[147.5,1022.4083129584351,285],"rad":25.0,"l":45,"ax":"y","col":"#333333","r":0.0,"o":1.0},{"t":"e","g":"plantes","n":"Salade","c":[147.5,1102.408312958435,285],"rad":[68,70,52],"col":"#9fd36b"},{"t":"c","g":"plantes","n":"Pot","c":[322.5,1018.9853300733496,285],"rad":25.0,"l":45,"ax":"y","col":"#333333","r":0.0,"o":1.0},{"t":"e","g":"plantes","n":"Salade","c":[322.5,1098.9853300733496,285],"rad":[68,70,52],"col":"#9fd36b"},{"t":"c","g":"plantes","n":"Pot","c":[497.5,1015.5623471882641,285],"rad":25.0,"l":45,"ax":"y","col":"#333333","r":0.0,"o":1.0},{"t":"e","g":"plantes","n":"Salade","c":[497.5,1095.562347188264,285],"rad":[68,70,52],"col":"#9fd36b"},{"t":"c","g":"plantes","n":"Pot","c":[672.5,1012.1393643031785,285],"rad":25.0,"l":45,"ax":"y","col":"#333333","r":0.0,"o":1.0},{"t":"e","g":"plantes","n":"Salade","c":[672.5,1092.1393643031784,285],"rad":[68,70,52],"col":"#9fd36b"},{"t":"c","g":"eau","n":"Tube A2 Ø80 · Salades","c":[410.0,987.2738386308068,178],"rad":40.0,"l":700,"ax":"x","col":"#e9eef1","r":-0.019557408300093723,"o":1.0},{"t":"c","g":"eau","n":"Bouchon","c":[50.0,994.3154034229829,178],"rad":43.0,"l":20,"ax":"x","col":"#90a4ae","r":0.0,"o":1.0},{"t":"c","g":"eau","n":"Bouchon","c":[770.0,980.2322738386308,178],"rad":43.0,"l":20,"ax":"x","col":"#90a4ae","r":0.0,"o":1.0},{"t":"c","g":"eau","n":"Sortie Ø32","c":[787.5,954.0366748166259,178],"rad":16,"l":15,"ax":"x","col":"#90a4ae","r":0.0,"o":1.0},{"t":"c","g":"eau","n":"Entrée PE 16","c":[33.5,1020.0,178],"rad":8,"l":13,"ax":"x","col":"#2c3e50","r":0.0,"o":1.0},{"t":"c","g":"plantes","n":"Pot","c":[235,1020.6968215158925,178],"rad":25.0,"l":45,"ax":"y","col":"#333333","r":0.0,"o":1.0},{"t":"e","g":"plantes","n":"Salade","c":[235,1100.6968215158925,178],"rad":[68,70,52],"col":"#9fd36b"},{"t":"c","g":"plantes","n":"Pot","c":[410,1017.273838630807,178],"rad":25.0,"l":45,"ax":"y","col":"#333333","r":0.0,"o":1.0},{"t":"e","g":"plantes","n":"Salade","c":[410,1097.273838630807,178],"rad":[68,70,52],"col":"#9fd36b"},{"t":"c","g":"plantes","n":"Pot","c":[585,1013.8508557457212,178],"rad":25.0,"l":45,"ax":"y","col":"#333333","r":0.0,"o":1.0},{"t":"e","g":"plantes","n":"Salade","c":[585,1093.8508557457212,178],"rad":[68,70,52],"col":"#9fd36b"},{"t":"c","g":"eau","n":"Tube A2 Ø80 · Basilic","c":[410.0,987.2738386308068,70],"rad":40.0,"l":700,"ax":"x","col":"#e9eef1","r":-0.019557408300093723,"o":1.0},{"t":"c","g":"eau","n":"Bouchon","c":[50.0,994.3154034229829,70],"rad":43.0,"l":20,"ax":"x","col":"#90a4ae","r":0.0,"o":1.0},{"t":"c","g":"eau","n":"Bouchon","c":[770.0,980.2322738386308,70],"rad":43.0,"l":20,"ax":"x","col":"#90a4ae","r":0.0,"o":1.0},{"t":"c","g":"eau","n":"Sortie Ø32","c":[787.5,954.0366748166259,70],"rad":16,"l":15,"ax":"x","col":"#90a4ae","r":0.0,"o":1.0},{"t":"c","g":"eau","n":"Entrée PE 16","c":[33.5,1020.0,70],"rad":8,"l":13,"ax":"x","col":"#2c3e50","r":0.0,"o":1.0},{"t":"c","g":"plantes","n":"Pot","c":[130,1022.7506112469437,70],"rad":25.0,"l":45,"ax":"y","col":"#333333","r":0.0,"o":1.0},{"t":"e","g":"plantes","n":"Basilic","c":[130,1127.7506112469437,70],"rad":[55,90,45],"col":"#3f9b3f"},{"t":"c","g":"plantes","n":"Pot","c":[270,1020.0122249388753,70],"rad":25.0,"l":45,"ax":"y","col":"#333333","r":0.0,"o":1.0},{"t":"e","g":"plantes","n":"Basilic","c":[270,1125.0122249388753,70],"rad":[55,90,45],"col":"#3f9b3f"},{"t":"c","g":"plantes","n":"Pot","c":[410,1017.273838630807,70],"rad":25.0,"l":45,"ax":"y","col":"#333333","r":0.0,"o":1.0},{"t":"e","g":"plantes","n":"Basilic","c":[410,1122.273838630807,70],"rad":[55,90,45],"col":"#3f9b3f"},{"t":"c","g":"plantes","n":"Pot","c":[550,1014.5354523227384,70],"rad":25.0,"l":45,"ax":"y","col":"#333333","r":0.0,"o":1.0},{"t":"e","g":"plantes","n":"Basilic","c":[550,1119.5354523227384,70],"rad":[55,90,45],"col":"#3f9b3f"},{"t":"c","g":"plantes","n":"Pot","c":[690,1011.7970660146699,70],"rad":25.0,"l":45,"ax":"y","col":"#333333","r":0.0,"o":1.0},{"t":"e","g":"plantes","n":"Basilic","c":[690,1116.7970660146698,70],"rad":[55,90,45],"col":"#3f9b3f"},{"t":"c","g":"eau","n":"Collecteur A2 Ø40","c":[815,959.3520782396088,182.5],"rad":20,"l":255,"ax":"z","col":"#90a4ae","r":0.0,"o":1.0},{"t":"c","g":"eau","n":"Nourrice A2 PE 16","c":[27,1020.0,156.5],"rad":8,"l":257,"ax":"z","col":"#2c3e50","r":0.0,"o":1.0},{"t":"c","g":"eau","n":"Tube B Ø100 · Tomates naines","c":[410.0,1462.273838630807,270],"rad":50.0,"l":700,"ax":"x","col":"#e9eef1","r":-0.019557408300093723,"o":1.0},{"t":"c","g":"eau","n":"Bouchon","c":[50.0,1469.3154034229829,270],"rad":53.0,"l":20,"ax":"x","col":"#90a4ae","r":0.0,"o":1.0},{"t":"c","g":"eau","n":"Bouchon","c":[770.0,1455.2322738386308,270],"rad":53.0,"l":20,"ax":"x","col":"#90a4ae","r":0.0,"o":1.0},{"t":"c","g":"eau","n":"Sortie Ø32","c":[787.5,1419.036674816626,270],"rad":16,"l":15,"ax":"x","col":"#90a4ae","r":0.0,"o":1.0},{"t":"c","g":"eau","n":"Entrée PE 16","c":[33.5,1505.0,270],"rad":8,"l":13,"ax":"x","col":"#2c3e50","r":0.0,"o":1.0},{"t":"c","g":"plantes","n":"Pot","c":[177,1506.8312958435208,270],"rad":37.5,"l":45,"ax":"y","col":"#333333","r":0.0,"o":1.0},{"t":"e","g":"plantes","n":"Tomate micro-naine","c":[177,1656.8312958435208,270],"rad":[95,130,85],"col":"#4e8f3a"},{"t":"e","g":"plantes","n":"Tomate","c":[269.0,1606.8312958435208,270.0],"rad":[14,14,14],"col":"#d9534f"},{"t":"e","g":"plantes","n":"Tomate","c":[201.60989223346203,1628.8312958435208,347.08465483337545],"rad":[14,14,14],"col":"#d9534f"},{"t":"e","g":"plantes","n":"Tomate","c":[98.16623469005685,1650.8312958435208,311.2401097457171],"rad":[14,14,14],"col":"#d9534f"},{"t":"e","g":"plantes","n":"Tomate","c":[110.21422801358713,1672.8312958435208,214.97870726528208],"rad":[14,14,14],"col":"#d9534f"},{"t":"e","g":"plantes","n":"Tomate","c":[220.1035337596347,1694.8312958435208,199.32362754238775],"rad":[14,14,14],"col":"#d9534f"},{"t":"c","g":"plantes","n":"Pot","c":[410,1502.273838630807,270],"rad":37.5,"l":45,"ax":"y","col":"#333333","r":0.0,"o":1.0},{"t":"e","g":"plantes","n":"Tomate micro-naine","c":[410,1652.273838630807,270],"rad":[95,130,85],"col":"#4e8f3a"},{"t":"e","g":"plantes","n":"Tomate","c":[502.0,1602.273838630807,270.0],"rad":[14,14,14],"col":"#d9534f"},{"t":"e","g":"plantes","n":"Tomate","c":[434.60989223346206,1624.273838630807,347.08465483337545],"rad":[14,14,14],"col":"#d9534f"},{"t":"e","g":"plantes","n":"Tomate","c":[331.16623469005685,1646.273838630807,311.2401097457171],"rad":[14,14,14],"col":"#d9534f"},{"t":"e","g":"plantes","n":"Tomate","c":[343.2142280135871,1668.273838630807,214.97870726528208],"rad":[14,14,14],"col":"#d9534f"},{"t":"e","g":"plantes","n":"Tomate","c":[453.1035337596347,1690.273838630807,199.32362754238775],"rad":[14,14,14],"col":"#d9534f"},{"t":"c","g":"plantes","n":"Pot","c":[643,1497.7163814180929,270],"rad":37.5,"l":45,"ax":"y","col":"#333333","r":0.0,"o":1.0},{"t":"e","g":"plantes","n":"Tomate micro-naine","c":[643,1647.7163814180929,270],"rad":[95,130,85],"col":"#4e8f3a"},{"t":"e","g":"plantes","n":"Tomate","c":[735.0,1597.7163814180929,270.0],"rad":[14,14,14],"col":"#d9534f"},{"t":"e","g":"plantes","n":"Tomate","c":[667.609892233462,1619.7163814180929,347.08465483337545],"rad":[14,14,14],"col":"#d9534f"},{"t":"e","g":"plantes","n":"Tomate","c":[564.1662346900569,1641.7163814180929,311.2401097457171],"rad":[14,14,14],"col":"#d9534f"},{"t":"e","g":"plantes","n":"Tomate","c":[576.2142280135871,1663.7163814180929,214.97870726528208],"rad":[14,14,14],"col":"#d9534f"},{"t":"e","g":"plantes","n":"Tomate","c":[686.1035337596347,1685.7163814180929,199.32362754238775],"rad":[14,14,14],"col":"#d9534f"},{"t":"c","g":"eau","n":"Tube B Ø100 · Pois nains","c":[410.0,1462.273838630807,95],"rad":50.0,"l":700,"ax":"x","col":"#e9eef1","r":-0.019557408300093723,"o":1.0},{"t":"c","g":"eau","n":"Bouchon","c":[50.0,1469.3154034229829,95],"rad":53.0,"l":20,"ax":"x","col":"#90a4ae","r":0.0,"o":1.0},{"t":"c","g":"eau","n":"Bouchon","c":[770.0,1455.2322738386308,95],"rad":53.0,"l":20,"ax":"x","col":"#90a4ae","r":0.0,"o":1.0},{"t":"c","g":"eau","n":"Sortie Ø32","c":[787.5,1419.036674816626,95],"rad":16,"l":15,"ax":"x","col":"#90a4ae","r":0.0,"o":1.0},{"t":"c","g":"eau","n":"Entrée PE 16","c":[33.5,1505.0,95],"rad":8,"l":13,"ax":"x","col":"#2c3e50","r":0.0,"o":1.0},{"t":"c","g":"plantes","n":"Pot","c":[118.3,1507.9794621026895,95],"rad":25.0,"l":45,"ax":"y","col":"#333333","r":0.0,"o":1.0},{"t":"e","g":"plantes","n":"Pois nain","c":[118.3,1627.9794621026895,95],"rad":[45,105,45],"col":"#7cc46a"},{"t":"c","g":"plantes","n":"Pot","c":[235.0,1505.6968215158925,95],"rad":25.0,"l":45,"ax":"y","col":"#333333","r":0.0,"o":1.0},{"t":"e","g":"plantes","n":"Pois nain","c":[235.0,1625.6968215158925,95],"rad":[45,105,45],"col":"#7cc46a"},{"t":"c","g":"plantes","n":"Pot","c":[351.7,1503.4141809290954,95],"rad":25.0,"l":45,"ax":"y","col":"#333333","r":0.0,"o":1.0},{"t":"e","g":"plantes","n":"Pois nain","c":[351.7,1623.4141809290954,95],"rad":[45,105,45],"col":"#7cc46a"},{"t":"c","g":"plantes","n":"Pot","c":[468.3,1501.1334963325182,95],"rad":25.0,"l":45,"ax":"y","col":"#333333","r":0.0,"o":1.0},{"t":"e","g":"plantes","n":"Pois nain","c":[468.3,1621.1334963325182,95],"rad":[45,105,45],"col":"#7cc46a"},{"t":"c","g":"plantes","n":"Pot","c":[585.0,1498.8508557457212,95],"rad":25.0,"l":45,"ax":"y","col":"#333333","r":0.0,"o":1.0},{"t":"e","g":"plantes","n":"Pois nain","c":[585.0,1618.8508557457212,95],"rad":[45,105,45],"col":"#7cc46a"},{"t":"c","g":"plantes","n":"Pot","c":[701.7,1496.5682151589242,95],"rad":25.0,"l":45,"ax":"y","col":"#333333","r":0.0,"o":1.0},{"t":"e","g":"plantes","n":"Pois nain","c":[701.7,1616.5682151589242,95],"rad":[45,105,45],"col":"#7cc46a"},{"t":"c","g":"eau","n":"Collecteur B Ø40","c":[815,1424.3520782396088,182.5],"rad":20,"l":255,"ax":"z","col":"#90a4ae","r":0.0,"o":1.0},{"t":"c","g":"eau","n":"Nourrice B PE 16","c":[27,1505.0,149.0],"rad":8,"l":242,"ax":"z","col":"#2c3e50","r":0.0,"o":1.0},{"t":"c","g":"eau","n":"Colonne PE Ø20","c":[27,912.5,28],"rad":10,"l":1175,"ax":"y","col":"#2c3e50","r":0.0,"o":1.0},{"t":"c","g":"eau","n":"Liaison pompe → colonne","c":[181.0,325,28],"rad":10,"l":308,"ax":"x","col":"#2c3e50","r":0.0,"o":1.0},{"t":"c","g":"eau","n":"Descente retour Ø40","c":[815,952.5,35],"rad":20,"l":995,"ax":"y","col":"#90a4ae","r":0.0,"o":1.0},{"t":"b","g":"technique","n":"Cuve ≈ 30 L","c":[555.0,201.0,195.0],"s":[550,288,340],"col":"#37474f","r":0.0,"o":0.35,"e":false},{"t":"b","g":"technique","n":"Solution nutritive","c":[555.0,142.0,195.0],"s":[538,160,328],"col":"#4f9ad8","r":0.0,"o":0.6,"e":false},{"t":"b","g":"technique","n":"Pompe","c":[345.0,107.0,130.0],"s":[80,90,100],"col":"#263238","r":0.0,"o":1.0,"e":false},{"t":"b","g":"technique","n":"Sonar JSN-SR04T","c":[600.0,479.0,205.0],"s":[50,28,50],"col":"#c0392b","r":0.0,"o":1.0,"e":false},{"t":"b","g":"technique","n":"Boîtier électronique IP65","c":[65.0,250.0,195.0],"s":[100,200,250],"col":"#eceff1","r":0.0,"o":1.0,"e":false},{"t":"b","g":"technique","n":"Drivers LED","c":[195.0,215.0,45.0],"s":[130,90,60],"col":"#78909c","r":0.0,"o":1.0,"e":false},{"t":"b","g":"technique","n":"Alimentations 5 V / 12 V","c":[195.0,115.0,45.0],"s":[130,70,60],"col":"#78909c","r":0.0,"o":1.0,"e":false},{"t":"b","g":"technique","n":"Détecteur de fuite","c":[185.0,58.5,65.0],"s":[40,3,30],"col":"#c0392b","r":0.0,"o":1.0,"e":false},{"t":"b","g":"technique","n":"Sonde SHT31 (air)","c":[25.0,1680.0,190.0],"s":[14,40,20],"col":"#c0392b","r":0.0,"o":1.0,"e":false},{"t":"b","g":"lumiere","n":"LED A1 ≈ 40 W","c":[425.0,925.0,280.0],"s":[700,20,60],"col":"#ffe680","r":0.0,"o":1.0,"e":true},{"t":"b","g":"lumiere","n":"LED A1 ≈ 40 W","c":[425.0,925.0,185.0],"s":[700,20,60],"col":"#ffe680","r":0.0,"o":1.0,"e":true},{"t":"b","g":"lumiere","n":"LED A1 ≈ 40 W","c":[425.0,925.0,90.0],"s":[700,20,60],"col":"#ffe680","r":0.0,"o":1.0,"e":true},{"t":"b","g":"lumiere","n":"LED A2 ≈ 40 W","c":[425.0,1390.0,280.0],"s":[700,20,60],"col":"#ffe680","r":0.0,"o":1.0,"e":true},{"t":"b","g":"lumiere","n":"LED A2 ≈ 40 W","c":[425.0,1390.0,185.0],"s":[700,20,60],"col":"#ffe680","r":0.0,"o":1.0,"e":true},{"t":"b","g":"lumiere","n":"LED A2 ≈ 40 W","c":[425.0,1390.0,90.0],"s":[700,20,60],"col":"#ffe680","r":0.0,"o":1.0,"e":true},{"t":"b","g":"lumiere","n":"LED B ≈ 65–80 W","c":[425.0,2027.5,280.0],"s":[700,25,60],"col":"#ffe680","r":0.0,"o":1.0,"e":true},{"t":"b","g":"lumiere","n":"LED B ≈ 65–80 W","c":[425.0,2027.5,185.0],"s":[700,25,60],"col":"#ffe680","r":0.0,"o":1.0,"e":true},{"t":"b","g":"lumiere","n":"LED B ≈ 65–80 W","c":[425.0,2027.5,90.0],"s":[700,25,60],"col":"#ffe680","r":0.0,"o":1.0,"e":true},{"t":"b","g":"lumiere","n":"Ventilateur 120 mm","c":[265.0,2122.5,200.0],"s":[120,25,120],"col":"#37474f","r":0.0,"o":1.0,"e":false},{"t":"b","g":"lumiere","n":"Ventilateur 120 mm","c":[585.0,2122.5,200.0],"s":[120,25,120],"col":"#37474f","r":0.0,"o":1.0,"e":false}];
+const GROUPES = {"portes": "Portes", "plafond": "Dessus de l'armoire", "cote_droit": "Côté droit", "plantes": "Plantes", "lumiere": "Éclairage et ventilation", "eau": "Circuit d'eau", "technique": "Zone technique"};
+const DIM = {w: 850, d: 395, h: 2150};
+
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({canvas, antialias: true, preserveDrawingBuffer: true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#eef1f4');
+const camera = new THREE.PerspectiveCamera(32, 1, 10, 20000);
+
+scene.add(new THREE.HemisphereLight('#ffffff', '#b0a89a', 1.6));
+const sun = new THREE.DirectionalLight('#ffffff', 1.4);
+sun.position.set(2200, 3500, 2600);
+scene.add(sun);
+const fill = new THREE.DirectionalLight('#ffffff', 0.5);
+fill.position.set(-2000, 1500, -1500);
+scene.add(fill);
+const sol = new THREE.Mesh(new THREE.CircleGeometry(2200, 64), new THREE.MeshLambertMaterial({color: '#dfe3e7'}));
+sol.rotation.x = -Math.PI / 2; sol.position.set(DIM.w / 2, -1, DIM.d / 2);
+scene.add(sol);
+
+const groupes = {};
+const pickables = [];
+function groupe(g) {
+  if (!groupes[g]) { groupes[g] = new THREE.Group(); scene.add(groupes[g]); }
+  return groupes[g];
+}
+OBJETS.forEach(function (o) {
+  const mat = new THREE.MeshStandardMaterial({color: o.col, roughness: 0.75, metalness: 0.02,
+    transparent: o.o < 1 || false, opacity: o.o === undefined ? 1 : o.o,
+    emissive: o.e ? new THREE.Color(o.col) : new THREE.Color('#000'), emissiveIntensity: o.e ? 0.8 : 0});
+  let geo;
+  if (o.t === 'b') geo = new THREE.BoxGeometry(o.s[0], o.s[1], o.s[2]);
+  else if (o.t === 'c') geo = new THREE.CylinderGeometry(o.rad, o.rad, o.l, 32);
+  else geo = new THREE.SphereGeometry(1, 24, 16);
+  const m = new THREE.Mesh(geo, mat);
+  m.position.set(o.c[0], o.c[1], o.c[2]);
+  if (o.t === 'c' && o.ax === 'x') m.rotation.z = Math.PI / 2;
+  if (o.t === 'c' && o.ax === 'z') m.rotation.x = Math.PI / 2;
+  if (o.t === 'e') m.scale.set(o.rad[0], o.rad[1], o.rad[2]);
+  if (o.r) {  // pente : rotation autour de l'axe de profondeur
+    const q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), o.r);
+    m.quaternion.premultiply(q);
+  }
+  m.userData.nom = o.n;
+  groupe(o.g).add(m);
+  pickables.push(m);
+});
+
+// ── Commandes de caméra (orbite autour d'une cible) ──
+const cible = new THREE.Vector3(DIM.w / 2, DIM.h / 2, DIM.d / 2);
+let rayon = 5200, theta = 0.6, phi = 1.32;  // azimut, angle depuis la verticale
+function placer() {
+  camera.position.set(cible.x + rayon * Math.sin(phi) * Math.sin(theta), cible.y + rayon * Math.cos(phi),
+                      cible.z + rayon * Math.sin(phi) * Math.cos(theta));
+  camera.lookAt(cible);
+}
+const VUES = {
+  'Perspective': {t: 0.6, p: 1.32, r: 5200, c: [DIM.w / 2, DIM.h / 2, DIM.d / 2], cacher: []},
+  'Face': {t: 0, p: Math.PI / 2, r: 5600, c: [DIM.w / 2, DIM.h / 2, DIM.d / 2], cacher: ['portes']},
+  'Côté': {t: Math.PI / 2, p: Math.PI / 2, r: 5600, c: [DIM.w / 2, DIM.h / 2, DIM.d / 2], cacher: ['portes', 'cote_droit']},
+  'Dessus': {t: 0, p: 0.0001, r: 4200, c: [DIM.w / 2, 0, DIM.d / 2], cacher: ['plafond', 'lumiere']},
+  'Arrière': {t: Math.PI + 0.5, p: 1.3, r: 5200, c: [DIM.w / 2, DIM.h / 2, DIM.d / 2], cacher: []},
+  'Zone B': {t: 0.45, p: 1.2, r: 2300, c: [DIM.w / 2, 1650, DIM.d / 2], cacher: ['portes']},
+  'Zone A': {t: -0.45, p: 1.25, r: 2500, c: [DIM.w / 2, 950, DIM.d / 2], cacher: ['portes']},
+  'Technique': {t: 0.5, p: 1.15, r: 2100, c: [DIM.w / 2, 280, DIM.d / 2], cacher: ['portes']},
+  'Ouverte': {t: 0.6, p: 1.32, r: 5200, c: [DIM.w / 2, DIM.h / 2, DIM.d / 2], cacher: ['portes', 'cote_droit']},
+};
+const visible = {};
+Object.keys(GROUPES).forEach(function (g) { visible[g] = true; });
+
+const vuesDiv = document.getElementById('views');
+Object.keys(VUES).forEach(function (nom) {
+  const b = document.createElement('button');
+  b.textContent = nom;
+  b.onclick = function () { vue(nom); };
+  b.dataset.vue = nom;
+  vuesDiv.appendChild(b);
+});
+const togglesDiv = document.getElementById('toggles');
+Object.keys(GROUPES).forEach(function (g) {
+  const l = document.createElement('label');
+  l.className = 'tg';
+  l.innerHTML = '<input type="checkbox" checked data-g="' + g + '"> ' + GROUPES[g];
+  l.querySelector('input').onchange = function (e) { visible[g] = e.target.checked; appliquer(); };
+  togglesDiv.appendChild(l);
+});
+function appliquer() {
+  Object.keys(groupes).forEach(function (g) { groupes[g].visible = visible[g] !== false; });
+  document.querySelectorAll('input[data-g]').forEach(function (i) { i.checked = visible[i.dataset.g] !== false; });
+  rendre();
+}
+function vue(nom) {
+  const v = VUES[nom];
+  theta = v.t; phi = v.p; rayon = v.r; cible.set(v.c[0], v.c[1], v.c[2]);
+  Object.keys(visible).forEach(function (g) { visible[g] = v.cacher.indexOf(g) < 0; });
+  document.querySelectorAll('[data-vue]').forEach(function (b) { b.classList.toggle('sel', b.dataset.vue === nom); });
+  placer(); appliquer();
+}
+window.vue = vue;
+
+let drag = null;
+canvas.addEventListener('pointerdown', function (e) {
+  drag = {x: e.clientX, y: e.clientY, pan: e.button === 2 || e.shiftKey};
+  canvas.setPointerCapture(e.pointerId);
+});
+canvas.addEventListener('pointerup', function () { drag = null; });
+canvas.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+canvas.addEventListener('pointermove', function (e) {
+  if (drag) {
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    drag.x = e.clientX; drag.y = e.clientY;
+    if (drag.pan) {
+      const k = rayon / 900;
+      const droite = new THREE.Vector3().setFromMatrixColumn(camera.matrix, 0);
+      const haut = new THREE.Vector3().setFromMatrixColumn(camera.matrix, 1);
+      cible.addScaledVector(droite, -dx * k).addScaledVector(haut, dy * k);
+    } else {
+      theta -= dx * 0.006;
+      phi = Math.min(Math.PI - 0.01, Math.max(0.0001, phi - dy * 0.006));
+    }
+    document.querySelectorAll('[data-vue]').forEach(function (b) { b.classList.remove('sel'); });
+    placer(); rendre();
+  } else survol(e);
+});
+canvas.addEventListener('wheel', function (e) {
+  e.preventDefault();
+  rayon = Math.min(12000, Math.max(600, rayon * Math.exp(e.deltaY * 0.001)));
+  placer(); rendre();
+}, {passive: false});
+
+const ray = new THREE.Raycaster(), souris = new THREE.Vector2(), info = document.getElementById('info');
+function survol(e) {
+  const r = canvas.getBoundingClientRect();
+  souris.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
+  ray.setFromCamera(souris, camera);
+  const hit = ray.intersectObjects(pickables.filter(function (m) { return m.parent.visible; }))[0];
+  info.style.display = hit ? 'block' : 'none';
+  if (hit) info.textContent = hit.object.userData.nom;
+}
+
+function redim() {
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  rendre();
+}
+function rendre() { renderer.render(scene, camera); }
+window.addEventListener('resize', redim);
+if (new URLSearchParams(location.search).has('capture'))
+  document.querySelectorAll('.panel,.help').forEach(function (e) { e.style.display = 'none'; });
+const depart = new URLSearchParams(location.search).get('vue');
+vue(VUES[depart] ? depart : 'Perspective');
+redim();
+</script>
+</body>
+</html>
