@@ -33,6 +33,7 @@ Elle est pilotée par deux ESP32 sur le modèle de [HydroponX](https://github.co
 | [`firmware/HydroponX`](firmware/) | Sous-module git vers HydroponX (bibliothèques partagées) |
 | [`firmware/PlatformIO-Capteur-Armoire`](firmware/PlatformIO-Capteur-Armoire) | Module Capteur : eau (HydroponX) + air + fuite |
 | [`firmware/PlatformIO-Gateway-Armoire`](firmware/PlatformIO-Gateway-Armoire) | Module Gateway : 3 relais (+1 libre), automate local, MQTT, tableau de bord |
+| [`impression3d/barrage-filtrant`](impression3d/barrage-filtrant) | Barrage filtrant amovible imprimable en 3D (OpenSCAD + STL) pour retenir l'eau après repiquage |
 
 ### Plans
 
