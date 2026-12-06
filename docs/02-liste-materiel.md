@@ -34,7 +34,7 @@ L'armoire est ouverte sur l'avant : pas de portes, de charnières, de poignées 
 | 18 | Pompe immergée | 1 | 1500–2500 L/h, **Hmax ≥ 3 m**, ≤ 40 W, 230 V | 30–50 € |
 | 19 | Pots filets 2" (5 cm) à large collerette | 20 | 18 utilisés + réserve ; Ø ≈ 50 mm sous la collerette, hauteur ≈ 50 mm | 6–10 € |
 | 20 | Cubes de laine de roche ou billes d'argile | lot | germination et maintien | 10–15 € |
-| 20b | Barrages amovibles imprimés en 3D (optionnel) | 4 paires | barrage TPU 95A ≈ 14 g + tige PETG ≈ 16 g, voir [impression3d/barrage-filtrant](../impression3d/barrage-filtrant/README.md) | ≈ 4–6 € de filament |
+| 20b | Barrages amovibles imprimés en 3D (optionnel) | 4 paires | barrage PETG ≈ 12 g + tige PETG ≈ 19 g, voir [impression3d/barrage-filtrant](../impression3d/barrage-filtrant/README.md) | ≈ 4–6 € de filament |
 | 21 | Scie cloche Ø51 | 1 | pour les trous de pots | 8–12 € |
 | | **Sous-total eau** | | | **≈ 185–270 €** |
 
