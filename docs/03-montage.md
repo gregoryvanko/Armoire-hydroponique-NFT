@@ -38,10 +38,9 @@ Hauteurs du **dessus des tasseaux** (depuis le sol) :
 
 ## 3.4 Gouttières NFT
 
-1. Couper 6 tubes Ø80 et 2 tubes Ø100 à **700 mm**. Ébavurer.
+1. Couper 4 tubes Ø80 et 2 tubes Ø100 à **700 mm**. Ébavurer.
 2. Tracer l'axe supérieur de chaque tube, puis les centres des trous ([plan 03](../plans/03-vues-de-dessus.svg)), cotes prises depuis l'extrémité côté entrée :
-   - salades (tubes avant et arrière) : 87,5 / 262,5 / 437,5 / 612,5 ;
-   - salades en quinconce (tube du milieu) : 175 / 350 / 525 ;
+   - salades : 87,5 / 262,5 / 437,5 / 612,5 ;
    - basilic : 70 / 210 / 350 / 490 / 630 ;
    - tomates (Ø76) : 117 / 350 / 583 ;
    - pois : 58 / 175 / 292 / 408 / 525 / 642.
@@ -49,7 +48,7 @@ Hauteurs du **dessus des tasseaux** (depuis le sol) :
 4. **Bouchons d'entrée** (gauche) : percer pour le raccord cannelé 16 mm (en partie haute du bouchon), avec joint.
 5. **Bouchons de sortie** (droite) : percer **Ø25 au ras du fond** du tube et monter le passe-paroi. Plus le trou est bas, plus le film d'eau est fin.
 6. Peindre l'extérieur des tubes en blanc (s'ils sont gris) : moins de chaleur, moins d'algues.
-7. Poser les tubes à plat sur les étagères, axes aux cotes du [plan 02](../plans/02-coupe-laterale.svg) (95 / 202 / 310 mm en zone A, 110 / 285 mm en zone B, depuis l'avant des côtés). Les maintenir par 2 petites cales vissées par tube.
+7. Poser les tubes à plat sur les étagères, axes aux cotes du [plan 02](../plans/02-coupe-laterale.svg) (110 / 285 mm sur les trois niveaux, depuis l'avant des côtés). Les maintenir par 2 petites cales vissées par tube.
 
 ## 3.5 Alimentation et retour
 

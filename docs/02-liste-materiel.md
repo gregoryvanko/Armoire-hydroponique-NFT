@@ -21,21 +21,21 @@ L'armoire est ouverte sur l'avant : pas de portes, de charnières, de poignées 
 
 | # | Article | Qté | Spécification | Prix indicatif |
 |---|---|---|---|---|
-| 8 | Tube PVC évacuation Ø80 (ou Ø75) | 3 × 2 m | 6 tubes de 700 mm | 25–35 € |
-| 9 | Bouchons Ø80 (ou Ø75) | 12 | à emboîter | 15–25 € |
+| 8 | Tube PVC évacuation Ø80 (ou Ø75) | 2 × 2 m | 4 tubes de 700 mm | 17–25 € |
+| 9 | Bouchons Ø80 (ou Ø75) | 8 | à emboîter | 10–17 € |
 | 10 | Tube PVC Ø100 | 1 × 2 m | 2 tubes de 700 mm | 10–15 € |
 | 11 | Bouchons Ø100 | 4 | | 8–12 € |
 | 12 | Tube PVC Ø40 + 3 tés + 1 coude 45° + 3 bouchons | 2 × 2 m | collecteurs et descente | 20–30 € |
-| 13 | Raccords passe-paroi Ø25 (joint) + manchons Ø32 courts | 8 | sorties des tubes | 20–30 € |
+| 13 | Raccords passe-paroi Ø25 (joint) + manchons Ø32 courts | 6 | sorties des tubes | 15–23 € |
 | 14 | Tuyau PE Ø20 | 3 m | colonne d'alimentation | 5 € |
 | 15 | Tuyau PE Ø16 + tés, coudes, raccords cannelés | 5 m + lot | nourrices | 15–20 € |
-| 16 | Vannes 16 mm | 9 | 8 tubes + by-pass | 15–25 € |
+| 16 | Vannes 16 mm | 7 | 6 tubes + by-pass | 12–20 € |
 | 17 | Cuve opaque alimentaire avec couvercle | 1 | ≤ 560 × 345 × 320 mm, ≈ 30–40 L | 15–25 € |
 | 18 | Pompe immergée | 1 | 1500–2500 L/h, **Hmax ≥ 3 m**, ≤ 40 W, 230 V | 30–50 € |
-| 19 | Pots filets 2" et 3" | 30 + 5 | | 10–15 € |
+| 19 | Pots filets 2" et 3" | 24 + 5 | | 10–15 € |
 | 20 | Cubes de laine de roche ou billes d'argile | lot | germination et maintien | 10–15 € |
 | 21 | Scies cloches Ø51 et Ø76 | 1 + 1 | pour les trous de pots | 15–25 € |
-| | **Sous-total eau** | | | **≈ 215–330 €** |
+| | **Sous-total eau** | | | **≈ 195–300 €** |
 
 ## 2.3 Éclairage
 
@@ -82,11 +82,11 @@ L'armoire est ouverte sur l'avant : pas de portes, de charnières, de poignées 
 | Poste | Fourchette |
 |---|---|
 | Menuiserie | 165–240 € |
-| Circuit d'eau | 215–330 € |
+| Circuit d'eau | 195–300 € |
 | Éclairage | 210–430 € |
 | Électronique | 125–200 € |
 | Culture | 85–120 € |
-| **Total** | **≈ 800–1320 €** |
+| **Total** | **≈ 780–1290 €** |
 
 Le poste le plus variable est l'éclairage : des barres LED d'entrée de gamme divisent la facture par deux, mais leur efficacité réelle est souvent plus basse qu'annoncé, ce qui oblige à les pousser plus fort (plus de chaleur, plus de consommation).
 

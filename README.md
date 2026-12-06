@@ -7,11 +7,11 @@ Elle est pilotée par deux ESP32 sur le modèle de [HydroponX](https://github.co
 |---|---|
 | Encombrement | **850 × 380 × 2150 mm** (L × P × H), façade ouverte, sans portes ni ventilateurs |
 | Niveaux | 2 niveaux salades/basilic (tubes Ø80) + 1 niveau tomates/pois (tubes Ø100) |
-| Capacité | 18 salades, 5 basilics, 3 tomates micro-naines, ≈ 15 pieds de pois nains |
+| Capacité | 12 salades, 5 basilics, 3 tomates micro-naines, ≈ 15 pieds de pois nains |
 | Cuve | ≈ 30 L (≈ 18 L utiles) |
 | Éclairage | ≈ 40 W + 40 W + 65–80 W LED, 16 h/jour |
 | Consommation | ≈ 3,4 kWh/jour (≈ 24 €/mois) |
-| Budget matériel | ≈ 800 à 1300 € |
+| Budget matériel | ≈ 780 à 1290 € |
 
 | Perspective | Côté retiré | Zone B |
 |---|---|---|

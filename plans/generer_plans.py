@@ -36,7 +36,7 @@ TUBE_L = 700
 TUBE_X0 = 45                  # début du tube (intérieur, depuis le côté gauche)
 BOUCHON = 20
 DA, DB = 80, 100              # diamètres zone A / zone B
-Y_TUBES_A = [95, 202, 310]    # axes des tubes A (depuis le bord avant des côtés)
+Y_TUBES_A = [110, 285]        # axes des tubes A (depuis le bord avant des côtés)
 Y_TUBES_B = [110, 285]
 
 def trous(n, pas=None, debut=None):
@@ -45,15 +45,12 @@ def trous(n, pas=None, debut=None):
     return [round(debut + i * pas, 1) for i in range(n)]
 
 TROUS_SALADE = trous(4)                     # 87.5, 262.5, 437.5, 612.5
-TROUS_SALADE_DECALES = [175, 350, 525]      # tube du milieu, en quinconce
 TROUS_BASILIC = trous(5, 140, 70)
 TROUS_TOMATE = [117, 350, 583]
 TROUS_POIS = trous(6)
 NIVEAUX = {
-    "A1": dict(z=Z_S1, d=DA, tubes=[("Salades", TROUS_SALADE, 50), ("Salades", TROUS_SALADE_DECALES, 50),
-                                    ("Salades", TROUS_SALADE, 50)]),
-    "A2": dict(z=Z_S2, d=DA, tubes=[("Salades", TROUS_SALADE, 50), ("Salades", TROUS_SALADE_DECALES, 50),
-                                    ("Basilic", TROUS_BASILIC, 50)]),
+    "A1": dict(z=Z_S1, d=DA, tubes=[("Salades", TROUS_SALADE, 50), ("Salades", TROUS_SALADE, 50)]),
+    "A2": dict(z=Z_S2, d=DA, tubes=[("Salades", TROUS_SALADE, 50), ("Basilic", TROUS_BASILIC, 50)]),
     "B": dict(z=Z_S3, d=DB, tubes=[("Tomates naines", TROUS_TOMATE, 75), ("Pois nains", TROUS_POIS, 50)]),
 }
 
@@ -368,7 +365,7 @@ def coupe_laterale():
 
 
 # ═════════════════════════════════════════════════════════════════════════════
-# 3. Vues de dessus des trois niveaux (trous, quinconce, colonne, collecteur)
+# 3. Vues de dessus des trois niveaux (trous, colonne, collecteur)
 # ═════════════════════════════════════════════════════════════════════════════
 def vues_dessus():
     s = Svg(1150, 3 * 470 + 300, "1:5", "Vues de dessus des niveaux")
@@ -432,7 +429,7 @@ def vues_dessus():
                 prev = yc
     s.cartouche("Vue de dessus : l'avant (façade ouverte) est en haut de chaque vue. Trous de pots Ø51 (pots 2\") et Ø76 (pots 3\").",
                 [f"Tubes : {TUBE_L} mm entre bouchons, posés à plat sur l'étagère inclinée. Trous cotés depuis l'extrémité côté entrée.",
-                 "Salades en quinconce entre tubes voisins. Pois : 2 à 3 graines par pot."])
+                 "2 tubes par niveau, 175 mm entre axes. Pois : 2 à 3 graines par pot."])
     s.save("03-vues-de-dessus.svg", impression=5)
 
 
@@ -528,7 +525,7 @@ def hydraulique():
     s.rect(880, 880, 50, 22, C_ELEC, "#fff", 1.5)
     s.text(905, 870, "Capteur retour", 15, "middle", C_ELEC)
     s.text(280, 120, "vannes 16 mm : équilibrer ≈ 1 L/min (A) et 1,5–2 L/min (B)", 17, "start", C_EAU)
-    s.cartouche("Débit total visé ≈ 9,5 L/min (≈ 570 L/h) pour une hauteur manométrique ≈ 1,8 m.",
+    s.cartouche("Débit total visé ≈ 7,5 L/min (≈ 450 L/h) pour une hauteur manométrique ≈ 1,8 m.",
                 ["Pompe : 1500 à 2500 L/h, Hmax ≥ 3 m. L'excédent retourne à la cuve par le by-pass et l'oxygène.",
                  "Toute l'eau qui sort des tubes redescend par gravité : aucune vanne sur le retour."])
     s.save("05-schema-hydraulique.svg", impression=5)

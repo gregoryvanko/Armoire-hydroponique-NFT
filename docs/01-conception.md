@@ -20,8 +20,8 @@ Ce document explique **pourquoi** l'armoire a ces dimensions. Les cotes exactes 
 |---|---|---|
 | Patins + fond | 0 → 45 | patins réglables 30 mm, fond 15 mm, bac de rétention, détecteur de fuite |
 | **Zone technique** | 45 → 495 | cuve ≈ 30 L, pompe, sonar, boîtier IP65 (2 ESP32), drivers LED, alimentations |
-| **Niveau A1** | 495 → 940 | étagère S1 (dessus à 510 côté gauche), 3 tubes Ø80, 11 salades, LED A1 sous S2 |
-| **Niveau A2** | 940 → 1405 | étagère S2 (955), 3 tubes Ø80, 7 salades + 5 basilics, LED A2 sous S3 |
+| **Niveau A1** | 495 → 940 | étagère S1 (dessus à 510 côté gauche), 2 tubes Ø80, 8 salades, LED A1 sous S2 |
+| **Niveau A2** | 940 → 1405 | étagère S2 (955), 2 tubes Ø80, 4 salades + 5 basilics, LED A2 sous S3 |
 | **Zone B** | 1405 → 2135 | étagère S3 (1420), 2 tubes Ø100, 3 tomates naines + 6 pots de pois nains, LED B suspendue |
 
 Pourquoi cet ordre :
@@ -51,22 +51,24 @@ Si tu préfères des tomates cerises « normales », il faut renoncer à un nive
 ### Gouttières
 - Tubes PVC d'évacuation : **Ø80 en zone A** (Ø75 convient si c'est ce que vend ton magasin), **Ø100 en zone B** (diamètre courant en France ; en Belgique le Ø110 est plus répandu et convient aussi, les plans gardent alors 10 mm de moins en hauteur), longueur 700 mm entre bouchons.
 - **Pente 2 %** : 16 mm de dénivelé sur la longueur de l'étagère (818 mm). Le côté gauche (entrée) est plus haut. La pente est donnée par les tasseaux d'appui (le tasseau droit est 16 mm plus bas), les tubes sont posés à plat sur l'étagère.
-- Trous : Ø51 pour pots 2" (salades, basilic, pois), Ø76 pour pots 3" (tomates). Entre-axes et quinconce : [plan 03](../plans/03-vues-de-dessus.svg).
+- Trous : Ø51 pour pots 2" (salades, basilic, pois), Ø76 pour pots 3" (tomates). Entre-axes : [plan 03](../plans/03-vues-de-dessus.svg).
 
-| Niveau | Tube avant | Tube milieu | Tube arrière |
-|---|---|---|---|
-| A1 | 4 salades | 3 salades (quinconce) | 4 salades |
-| A2 | 4 salades | 3 salades (quinconce) | 5 basilics |
-| B | 3 tomates naines (pots 3") | — | 6 pots de pois (2–3 graines/pot) |
+| Niveau | Tube avant | Tube arrière |
+|---|---|---|
+| A1 | 4 salades | 4 salades |
+| A2 | 4 salades | 5 basilics |
+| B | 3 tomates naines (pots 3") | 6 pots de pois (2–3 graines/pot) |
 
-**Total : 18 salades, 5 basilics, 3 tomates, ≈ 15 pieds de pois.**
+Deux tubes par niveau partout, axes à 110 et 285 mm de l'avant : 175 mm entre tubes, ce qui laisse plus de place à chaque salade et facilite le nettoyage qu'avec trois tubes serrés.
+
+**Total : 12 salades, 5 basilics, 3 tomates, ≈ 15 pieds de pois.**
 
 ### Débit et pompe
 | | Débit par tube | Tubes | Total |
 |---|---|---|---|
-| Zone A | ≈ 1 L/min | 6 | 6 L/min |
+| Zone A | ≈ 1 L/min | 4 | 4 L/min |
 | Zone B | 1,5–2 L/min | 2 | ≈ 3,5 L/min |
-| **Total** | | 8 | **≈ 9,5 L/min ≈ 570 L/h** |
+| **Total** | | 6 | **≈ 7,5 L/min ≈ 450 L/h** |
 
 Hauteur manométrique : de la surface de l'eau (≈ 100 mm) à l'entrée du niveau B (≈ 1475 mm) ≈ 1,4 m, plus ≈ 0,4 m de pertes (tuyaux, vannes) → **≈ 1,8 m**.
 
