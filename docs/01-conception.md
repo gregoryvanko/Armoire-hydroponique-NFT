@@ -20,8 +20,8 @@ Ce document explique **pourquoi** l'armoire a ces dimensions. Les cotes exactes 
 |---|---|---|
 | Patins + fond | 0 → 45 | patins réglables 30 mm, fond 15 mm, bac de rétention, détecteur de fuite |
 | **Zone technique** | 45 → 495 | cuve ≈ 30 L, pompe, sonar, boîtier IP65 (2 ESP32), drivers LED, alimentations |
-| **Niveau A1** | 495 → 940 | étagère S1 (dessus à 510 côté gauche), 2 tubes Ø80, 8 salades, LED A1 sous S2 |
-| **Niveau A2** | 940 → 1405 | étagère S2 (955), 2 tubes Ø80, 4 salades + 5 basilics, LED A2 sous S3 |
+| **Niveau A1** | 495 → 940 | étagère S1 (dessus à 510 côté gauche), 2 tubes Ø100, 8 salades, LED A1 sous S2 |
+| **Niveau A2** | 940 → 1405 | étagère S2 (955), 2 tubes Ø100, 4 salades + 5 basilics, LED A2 sous S3 |
 | **Zone B** | 1405 → 2135 | étagère S3 (1420), 2 tubes Ø100, 3 tomates naines + 6 pots de pois nains, LED B suspendue |
 
 Pourquoi cet ordre :
@@ -34,8 +34,8 @@ Avec trois niveaux dans 2,09 m intérieurs, chaque niveau n'a que la place pour 
 
 | Niveau | Hauteur libre au-dessus du tube | Plante à maturité | Distance plante → LED |
 |---|---|---|---|
-| A1 | 320 mm | ≈ 170–200 mm | ≈ 120 mm |
-| A2 | 340 mm | ≈ 200–220 mm | ≈ 120 mm |
+| A1 | 300 mm | ≈ 170–200 mm | ≈ 100 mm |
+| A2 | 320 mm | ≈ 200–220 mm | ≈ 100 mm |
 | B | 490 mm (LED en position nominale) | ≈ 250–300 mm | ≈ 180 mm |
 
 **Conséquence sur les variétés** (à respecter, sinon les plantes touchent les LED) :
@@ -49,15 +49,20 @@ Si tu préfères des tomates cerises « normales », il faut renoncer à un nive
 ## 1.3 Circuit NFT
 
 ### Gouttières
-- Tubes PVC d'évacuation : **Ø80 en zone A** (Ø75 convient si c'est ce que vend ton magasin), **Ø100 en zone B** (diamètre courant en France ; en Belgique le Ø110 est plus répandu et convient aussi, les plans gardent alors 10 mm de moins en hauteur), longueur 600 mm. Entrée par un bouchon, sortie par un manchon et une **réduction excentrée vers du PVC Ø40** (partie plate en bas, pour que l'eau ne stagne pas).
+- Tubes PVC d'évacuation **Ø100 sur les trois niveaux**, longueur 650 mm. Un seul diamètre : mêmes bouchons, manchons et réductions partout. Par rapport à des Ø80 en zone A, chaque niveau A perd 20 mm de hauteur pour les plantes (voir tableau ci-dessus).
+- Entrée par un bouchon Ø100. Sortie par un **manchon Ø100** dans lequel est collée une **bague de réduction Martens 40×100** (Brico, réf. 2027120), puis un court tronçon de PVC Ø40 vers le collecteur. Très compact : ≈ 45 mm au-delà du bout du tube.
+- **Lame d'eau** : cette bague est **centrée**. Le fond du Ø40 se trouve ≈ 30 mm au-dessus du fond du tube, donc chaque tube garde en permanence une lame d'eau d'≈ 30 mm à la sortie et ≈ 17 mm à l'entrée (pente 2 % sur 650 mm), soit ≈ 0,9 L par tube et ≈ 5–6 L pour l'armoire. Ce n'est plus du NFT strict (film de quelques mm) mais un NFT « à lame d'eau » :
+  - avantage : si la pompe s'arrête (panne, alarme de fuite), les racines restent dans l'eau plusieurs heures au lieu de sécher ;
+  - inconvénients : eau moins oxygénée au fond, racines du bas qui baignent en permanence (risque de pourriture plus élevé, surtout au-delà de 22 °C dans la solution) ; les 5–6 L retenus dans les tubes ne reviennent pas à la cuve à l'arrêt de la pompe ; remplir la cuve **pompe en marche** ;
+  - pour revenir à un vrai film : réduction **excentrée** 100×40 posée partie plate en bas (plus longue de ≈ 55 mm, tubes à raccourcir d'autant).
 - **Pente 2 %** : 16 mm de dénivelé sur la longueur de l'étagère (818 mm). Le côté gauche (entrée) est plus haut. La pente est donnée par les tasseaux d'appui (le tasseau droit est 16 mm plus bas), les tubes sont posés à plat sur l'étagère.
-- Trous : Ø51 pour pots 2" (salades, basilic, pois), Ø76 pour pots 3" (tomates). Entre-axes : [plan 03](../plans/03-vues-de-dessus.svg).
+- Trous : **Ø51 pour des pots 2" (5 cm) partout**, tomates comprises : un trou de 76 mm (pots 3") sur un tube de 100 mm affaiblit le tube et la collerette du pot n'y porte plus que sur deux points. Le fond d'un pot 2" se trouve ≈ 20 à 30 mm au-dessus de la lame d'eau : repiquer quand les racines dépassent d'au moins 3–4 cm sous le cube. Entre-axes : [plan 03](../plans/03-vues-de-dessus.svg).
 
 | Niveau | Tube avant | Tube arrière |
 |---|---|---|
 | A1 | 4 salades | 4 salades |
 | A2 | 4 salades | 5 basilics |
-| B | 3 tomates naines (pots 3") | 6 pots de pois (2–3 graines/pot) |
+| B | 3 tomates naines (pots 2", tuteurées) | 6 pots de pois (2–3 graines/pot) |
 
 Deux tubes par niveau partout, axes à 110 et 285 mm de l'avant : 175 mm entre tubes, ce qui laisse plus de place à chaque salade et facilite le nettoyage qu'avec trois tubes serrés.
 

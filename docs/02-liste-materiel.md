@@ -21,21 +21,21 @@ L'armoire est ouverte sur l'avant : pas de portes, de charnières, de poignées 
 
 | # | Article | Qté | Spécification | Prix indicatif |
 |---|---|---|---|---|
-| 8 | Tube PVC évacuation Ø80 (ou Ø75) | 2 × 2 m | 4 tubes de 600 mm | 17–25 € |
-| 9 | Bouchons Ø80 (ou Ø75) | 4 | à emboîter, côté entrée | 5–9 € |
-| 10 | Tube PVC Ø100 | 1 × 2 m | 2 tubes de 600 mm | 10–15 € |
-| 11 | Bouchons Ø100 | 2 | côté entrée | 4–6 € |
+| 8 | Tube PVC évacuation Ø100 | 2 × 2 m | 6 tubes de 650 mm (3 par barre) | 20–30 € |
+| 9 | Bouchons Ø100 | 6 | à emboîter, côté entrée | 12–18 € |
+| 10 | Manchons Ø100 à coller | 6 | côté sortie, emboîtés sans colle sur le tube | 12–18 € |
+| 11 | Bagues de réduction Martens 40×100 (centrées) | 6 | [Brico réf. 2027120](https://www.brico.be/fr/plomberie/evacuation-des-eaux/tuyaux-raccords-evacuation-des-eaux/raccords-evacuation-eaux-usees/raccords-evacuation-pvc/san-40x100-augment-gr-mc/2027120), collées dans le manchon | ≈ 32 € (5,29 € pièce) |
 | 12 | Tube PVC Ø40 + 9 tés 87°30 + 1 coude 45° + 3 bouchons | 2 × 2 m | collecteurs (2 tés par niveau) et descente (1 té par niveau) | 30–45 € |
-| 13 | Manchons Ø80 (4) et Ø100 (2) + réductions **excentrées** M/F 80 × 40 (4) et 100 × 40 (2) | 6 + 6 | sorties des tubes, partie plate en bas | 30–50 € |
+| 13 | Cales bois 30 mm + ruban PTFE | lot | cales sous les collecteurs, étanchéité manchon/tube | 0–5 € |
 | 14 | Tuyau PE Ø20 | 3 m | colonne d'alimentation | 5 € |
 | 15 | Tuyau PE Ø16 + tés, coudes, raccords cannelés | 5 m + lot | nourrices | 15–20 € |
 | 16 | Vannes 16 mm | 7 | 6 tubes + by-pass | 12–20 € |
 | 17 | Cuve opaque alimentaire avec couvercle | 1 | ≤ 560 × 345 × 320 mm, ≈ 30–40 L | 15–25 € |
 | 18 | Pompe immergée | 1 | 1500–2500 L/h, **Hmax ≥ 3 m**, ≤ 40 W, 230 V | 30–50 € |
-| 19 | Pots filets 2" et 3" | 24 + 5 | | 10–15 € |
+| 19 | Pots filets 2" (5 cm) à large collerette | 30 | 26 utilisés + réserve ; Ø ≈ 50 mm sous la collerette, hauteur ≈ 50 mm | 8–12 € |
 | 20 | Cubes de laine de roche ou billes d'argile | lot | germination et maintien | 10–15 € |
-| 21 | Scies cloches Ø51 et Ø76 | 1 + 1 | pour les trous de pots | 15–25 € |
-| | **Sous-total eau** | | | **≈ 210–330 €** |
+| 21 | Scie cloche Ø51 | 1 | pour les trous de pots | 8–12 € |
+| | **Sous-total eau** | | | **≈ 215–310 €** |
 
 ## 2.3 Éclairage
 
@@ -82,11 +82,11 @@ L'armoire est ouverte sur l'avant : pas de portes, de charnières, de poignées 
 | Poste | Fourchette |
 |---|---|
 | Menuiserie | 165–240 € |
-| Circuit d'eau | 210–330 € |
+| Circuit d'eau | 215–310 € |
 | Éclairage | 210–430 € |
 | Électronique | 125–200 € |
 | Culture | 85–120 € |
-| **Total** | **≈ 795–1320 €** |
+| **Total** | **≈ 800–1300 €** |
 
 Le poste le plus variable est l'éclairage : des barres LED d'entrée de gamme divisent la facture par deux, mais leur efficacité réelle est souvent plus basse qu'annoncé, ce qui oblige à les pousser plus fort (plus de chaleur, plus de consommation).
 

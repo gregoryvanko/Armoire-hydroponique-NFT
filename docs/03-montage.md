@@ -38,25 +38,24 @@ Hauteurs du **dessus des tasseaux** (depuis le sol) :
 
 ## 3.4 Gouttières NFT
 
-1. Couper 4 tubes Ø80 et 2 tubes Ø100 à **600 mm**. Ébavurer.
+1. Couper 6 tubes Ø100 à **650 mm** (3 par barre de 2 m). Ébavurer.
 2. Tracer l'axe supérieur de chaque tube, puis les centres des trous ([plan 03](../plans/03-vues-de-dessus.svg)), cotes prises depuis l'extrémité côté entrée :
-   - salades : 75 / 225 / 375 / 525 ;
-   - basilic : 70 / 185 / 300 / 415 / 530 ;
-   - tomates (Ø76) : 100 / 300 / 500 ;
-   - pois : 50 / 150 / 250 / 350 / 450 / 550.
-3. Percer à la scie cloche (Ø51 ou Ø76), tube bloqué dans un gabarit en V.
+   - salades : 80 / 240 / 400 / 560 ;
+   - basilic : 75 / 200 / 325 / 450 / 575 ;
+   - tomates : 110 / 325 / 540 ;
+   - pois : 60 / 165 / 270 / 375 / 480 / 585.
+3. Percer à la scie cloche Ø51 (tous les trous), tube bloqué dans un gabarit en V. Essayer un pot dans le premier trou avant de percer les autres.
 4. **Bouchons d'entrée** (gauche) : percer pour le raccord cannelé 16 mm (en partie haute du bouchon), avec joint.
-5. **Sorties** (droite) : emboîter un **manchon** Ø80 (ou Ø100) sur le bout du tube, puis une **réduction excentrée mâle/femelle 80 × 40** (ou 100 × 40) dans le manchon. **Tourner la partie plate de la réduction vers le bas** : le fond du Ø40 est alors au même niveau que le fond du tube et l'eau ne stagne pas. Une réduction centrée retiendrait 20 mm (Ø80) à 30 mm (Ø100) d'eau sur toute la longueur du tube. Coller la réduction dans le manchon, mais laisser le manchon simplement emboîté sur le tube (avec un joint ou du ruban PTFE si ça suinte) pour pouvoir démonter et nettoyer.
-   Les longueurs des raccords varient selon les marques : présenter manchon + réduction + té avant de recouper le tube, l'ensemble doit tenir entre le tube et le côté droit (≈ 150 mm).
+5. **Sorties** (droite) : coller la **bague de réduction Martens 40×100** dans un **manchon Ø100**, puis emboîter le manchon sur le bout du tube **sans colle** (ruban PTFE si ça suinte) pour pouvoir démonter et nettoyer les racines. La bague est centrée : le tube garde une lame d'eau d'≈ 30 mm à la sortie (voir [§ 1.3](01-conception.md#13-circuit-nft)). Présenter manchon + tronçon Ø40 + té avant de couper les tubes : l'ensemble doit tenir entre le bout du tube et le côté droit (≈ 125 mm).
 6. Peindre l'extérieur des tubes en blanc (s'ils sont gris) : moins de chaleur, moins d'algues.
 7. Poser les tubes à plat sur les étagères, axes aux cotes du [plan 02](../plans/02-coupe-laterale.svg) (110 / 285 mm sur les trois niveaux, depuis l'avant des côtés). Les maintenir par 2 petites cales vissées par tube.
 
 ## 3.5 Alimentation et retour
 
-1. **Collecteurs** : par niveau, deux **tés Ø40 (87°30)** couchés sur l'étagère le long du côté droit, un en face de chaque sortie, reliés par un bout de tube Ø40. Un bouchon Ø40 ferme l'avant, l'arrière rejoint le té de la descente. Chaque réduction est reliée à la branche de son té par un court tronçon de Ø40, collé. Caler l'avant du collecteur de 5 à 10 mm pour qu'il s'écoule vers l'arrière.
+1. **Collecteurs** : par niveau, deux **tés Ø40 (87°30)** le long du côté droit, un en face de chaque sortie, reliés par un bout de tube Ø40. La sortie étant centrée sur l'axe du tube, le collecteur est **surélevé de ≈ 30 mm** (cales bois). Un bouchon Ø40 ferme l'avant, l'arrière rejoint le té de la descente. Chaque bague est reliée à la branche de son té par un court tronçon de Ø40, collé. Caler l'avant du collecteur 5 à 10 mm plus haut que l'arrière pour qu'il s'écoule vers la descente.
 2. **Descente** Ø40 dans le coin arrière droit, à travers les encoches, avec un té à chaque niveau. En bas, sous S1, un **coude 45°** ramène l'eau dans la cuve par un trou du couvercle.
 3. **Colonne PE Ø20** dans le coin arrière gauche : pompe → té avec vanne de **by-pass** (retour direct dans la cuve) → passage sous S1 jusqu'au coin gauche → colonne. À chaque niveau, té vers une **nourrice PE Ø16** le long du côté gauche, avec **une vanne par tube** puis un coude vers le bouchon d'entrée.
-4. **Test à l'eau claire** (sans électronique, pompe branchée directement) pendant 24 h : aucune goutte au fond, film d'eau régulier dans chaque tube, aucun débordement aux entrées. Régler les vannes (≈ 1 L/min en A, 1,5–2 L/min en B, mesuré au verre doseur à la sortie pendant 15 s).
+4. **Test à l'eau claire** (sans électronique, pompe branchée directement) pendant 24 h : aucune goutte au fond, film d'eau régulier dans chaque tube, aucun débordement aux entrées, lame d'eau stable dans chaque tube. Régler les vannes (≈ 1 L/min en A, 1,5–2 L/min en B, mesuré au verre doseur à la sortie pendant 15 s).
 
 ## 3.6 Éclairage
 

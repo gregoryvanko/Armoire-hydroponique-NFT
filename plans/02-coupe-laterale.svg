@@ -14,24 +14,24 @@
 <rect x="385.0" y="1760.0" width="325.0" height="15.0" stroke="#8a5a2b" fill="#f3e3c8" stroke-width="1.5" />
 <rect x="385.0" y="1315.0" width="325.0" height="15.0" stroke="#8a5a2b" fill="#f3e3c8" stroke-width="1.5" />
 <rect x="385.0" y="850.0" width="325.0" height="15.0" stroke="#8a5a2b" fill="#f3e3c8" stroke-width="1.5" />
-<circle cx="455.0" cy="1720.0" r="40.0" stroke="#455a64" fill="#e3e8eb" stroke-width="2" />
-<rect x="430.0" y="1672.0" width="50.0" height="56.0" stroke="#555" fill="#fff" stroke-width="1" stroke-dasharray="4 3"/>
-<ellipse cx="455.0" cy="1587.0" rx="48" ry="85.0" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.2" opacity="0.8"/>
-<circle cx="630.0" cy="1720.0" r="40.0" stroke="#455a64" fill="#e3e8eb" stroke-width="2" />
-<rect x="605.0" y="1672.0" width="50.0" height="56.0" stroke="#555" fill="#fff" stroke-width="1" stroke-dasharray="4 3"/>
-<ellipse cx="630.0" cy="1587.0" rx="48" ry="85.0" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.2" opacity="0.8"/>
-<text x="455.0" y="1726.0" font-size="15" text-anchor="middle" fill="#455a64" style="font-family:Helvetica,Arial,sans-serif">Ø80</text>
-<text x="630.0" y="1726.0" font-size="15" text-anchor="middle" fill="#455a64" style="font-family:Helvetica,Arial,sans-serif">Ø80</text>
-<circle cx="455.0" cy="1275.0" r="40.0" stroke="#455a64" fill="#e3e8eb" stroke-width="2" />
-<rect x="430.0" y="1227.0" width="50.0" height="56.0" stroke="#555" fill="#fff" stroke-width="1" stroke-dasharray="4 3"/>
-<ellipse cx="455.0" cy="1142.0" rx="48" ry="85.0" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.2" opacity="0.8"/>
-<circle cx="630.0" cy="1275.0" r="40.0" stroke="#455a64" fill="#e3e8eb" stroke-width="2" />
-<rect x="605.0" y="1227.0" width="50.0" height="56.0" stroke="#555" fill="#fff" stroke-width="1" stroke-dasharray="4 3"/>
-<ellipse cx="630.0" cy="1142.0" rx="48" ry="85.0" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.2" opacity="0.8"/>
-<text x="455.0" y="1281.0" font-size="15" text-anchor="middle" fill="#455a64" style="font-family:Helvetica,Arial,sans-serif">Ø80</text>
-<text x="630.0" y="1281.0" font-size="15" text-anchor="middle" fill="#455a64" style="font-family:Helvetica,Arial,sans-serif">Ø80</text>
+<circle cx="455.0" cy="1710.0" r="50.0" stroke="#455a64" fill="#e3e8eb" stroke-width="2" />
+<rect x="430.0" y="1652.0" width="50.0" height="68.0" stroke="#555" fill="#fff" stroke-width="1" stroke-dasharray="4 3"/>
+<ellipse cx="455.0" cy="1567.0" rx="48" ry="85.0" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.2" opacity="0.8"/>
+<circle cx="630.0" cy="1710.0" r="50.0" stroke="#455a64" fill="#e3e8eb" stroke-width="2" />
+<rect x="605.0" y="1652.0" width="50.0" height="68.0" stroke="#555" fill="#fff" stroke-width="1" stroke-dasharray="4 3"/>
+<ellipse cx="630.0" cy="1567.0" rx="48" ry="85.0" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.2" opacity="0.8"/>
+<text x="455.0" y="1716.0" font-size="15" text-anchor="middle" fill="#455a64" style="font-family:Helvetica,Arial,sans-serif">Ø100</text>
+<text x="630.0" y="1716.0" font-size="15" text-anchor="middle" fill="#455a64" style="font-family:Helvetica,Arial,sans-serif">Ø100</text>
+<circle cx="455.0" cy="1265.0" r="50.0" stroke="#455a64" fill="#e3e8eb" stroke-width="2" />
+<rect x="430.0" y="1207.0" width="50.0" height="68.0" stroke="#555" fill="#fff" stroke-width="1" stroke-dasharray="4 3"/>
+<ellipse cx="455.0" cy="1122.0" rx="48" ry="85.0" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.2" opacity="0.8"/>
+<circle cx="630.0" cy="1265.0" r="50.0" stroke="#455a64" fill="#e3e8eb" stroke-width="2" />
+<rect x="605.0" y="1207.0" width="50.0" height="68.0" stroke="#555" fill="#fff" stroke-width="1" stroke-dasharray="4 3"/>
+<ellipse cx="630.0" cy="1122.0" rx="48" ry="85.0" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.2" opacity="0.8"/>
+<text x="455.0" y="1271.0" font-size="15" text-anchor="middle" fill="#455a64" style="font-family:Helvetica,Arial,sans-serif">Ø100</text>
+<text x="630.0" y="1271.0" font-size="15" text-anchor="middle" fill="#455a64" style="font-family:Helvetica,Arial,sans-serif">Ø100</text>
 <circle cx="455.0" cy="800.0" r="50.0" stroke="#455a64" fill="#e3e8eb" stroke-width="2" />
-<rect x="417.5" y="742.0" width="75.0" height="68.0" stroke="#555" fill="#fff" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="430.0" y="742.0" width="50.0" height="68.0" stroke="#555" fill="#fff" stroke-width="1" stroke-dasharray="4 3"/>
 <ellipse cx="455.0" cy="612.0" rx="75" ry="130.0" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.2" opacity="0.8"/>
 <circle cx="630.0" cy="800.0" r="50.0" stroke="#455a64" fill="#e3e8eb" stroke-width="2" />
 <rect x="605.0" y="742.0" width="50.0" height="68.0" stroke="#555" fill="#fff" stroke-width="1" stroke-dasharray="4 3"/>

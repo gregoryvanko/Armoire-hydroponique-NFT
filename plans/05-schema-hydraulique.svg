@@ -20,13 +20,13 @@
 <line x1="230.0" y1="660.0" x2="268.0" y2="660.0" stroke="#1d6fb8" stroke-width="4" />
 <line x1="292.0" y1="660.0" x2="340.0" y2="660.0" stroke="#1d6fb8" stroke-width="4" marker-end="url(#fl)"/>
 <rect x="345.0" y="642.0" width="520.0" height="36.0" stroke="#455a64" fill="#e3e8eb" stroke-width="2" />
-<text x="605.0" y="667.0" font-size="17" text-anchor="middle" fill="#000" style="font-family:Helvetica,Arial,sans-serif">Tube A1-1 Ø80 · Salades (4)</text>
+<text x="605.0" y="667.0" font-size="17" text-anchor="middle" fill="#000" style="font-family:Helvetica,Arial,sans-serif">Tube A1-1 Ø100 · Salades (4)</text>
 <line x1="865.0" y1="660.0" x2="1000.0" y2="660.0" stroke="#455a64" stroke-width="6" />
 <circle cx="280.0" cy="715.0" r="12.0" stroke="#1d6fb8" fill="#fff" stroke-width="2" />
 <line x1="230.0" y1="715.0" x2="268.0" y2="715.0" stroke="#1d6fb8" stroke-width="4" />
 <line x1="292.0" y1="715.0" x2="340.0" y2="715.0" stroke="#1d6fb8" stroke-width="4" marker-end="url(#fl)"/>
 <rect x="345.0" y="697.0" width="520.0" height="36.0" stroke="#455a64" fill="#e3e8eb" stroke-width="2" />
-<text x="605.0" y="722.0" font-size="17" text-anchor="middle" fill="#000" style="font-family:Helvetica,Arial,sans-serif">Tube A1-2 Ø80 · Salades (4)</text>
+<text x="605.0" y="722.0" font-size="17" text-anchor="middle" fill="#000" style="font-family:Helvetica,Arial,sans-serif">Tube A1-2 Ø100 · Salades (4)</text>
 <line x1="865.0" y1="715.0" x2="1000.0" y2="715.0" stroke="#455a64" stroke-width="6" />
 <line x1="1000.0" y1="660.0" x2="1000.0" y2="715.0" stroke="#455a64" stroke-width="10" />
 <line x1="1000.0" y1="715.0" x2="1100.0" y2="715.0" stroke="#455a64" stroke-width="8" />
@@ -38,13 +38,13 @@
 <line x1="230.0" y1="420.0" x2="268.0" y2="420.0" stroke="#1d6fb8" stroke-width="4" />
 <line x1="292.0" y1="420.0" x2="340.0" y2="420.0" stroke="#1d6fb8" stroke-width="4" marker-end="url(#fl)"/>
 <rect x="345.0" y="402.0" width="520.0" height="36.0" stroke="#455a64" fill="#e3e8eb" stroke-width="2" />
-<text x="605.0" y="427.0" font-size="17" text-anchor="middle" fill="#000" style="font-family:Helvetica,Arial,sans-serif">Tube A2-1 Ø80 · Salades (4)</text>
+<text x="605.0" y="427.0" font-size="17" text-anchor="middle" fill="#000" style="font-family:Helvetica,Arial,sans-serif">Tube A2-1 Ø100 · Salades (4)</text>
 <line x1="865.0" y1="420.0" x2="1000.0" y2="420.0" stroke="#455a64" stroke-width="6" />
 <circle cx="280.0" cy="475.0" r="12.0" stroke="#1d6fb8" fill="#fff" stroke-width="2" />
 <line x1="230.0" y1="475.0" x2="268.0" y2="475.0" stroke="#1d6fb8" stroke-width="4" />
 <line x1="292.0" y1="475.0" x2="340.0" y2="475.0" stroke="#1d6fb8" stroke-width="4" marker-end="url(#fl)"/>
 <rect x="345.0" y="457.0" width="520.0" height="36.0" stroke="#455a64" fill="#e3e8eb" stroke-width="2" />
-<text x="605.0" y="482.0" font-size="17" text-anchor="middle" fill="#000" style="font-family:Helvetica,Arial,sans-serif">Tube A2-2 Ø80 · Basilic (5)</text>
+<text x="605.0" y="482.0" font-size="17" text-anchor="middle" fill="#000" style="font-family:Helvetica,Arial,sans-serif">Tube A2-2 Ø100 · Basilic (5)</text>
 <line x1="865.0" y1="475.0" x2="1000.0" y2="475.0" stroke="#455a64" stroke-width="6" />
 <line x1="1000.0" y1="420.0" x2="1000.0" y2="475.0" stroke="#455a64" stroke-width="10" />
 <line x1="1000.0" y1="475.0" x2="1100.0" y2="475.0" stroke="#455a64" stroke-width="8" />
