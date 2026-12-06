@@ -12,7 +12,7 @@ Ce document explique **pourquoi** l'armoire a ces dimensions. Les cotes exactes 
 | Système | NFT (film nutritif), piloté par ESP32 comme [HydroponX](https://github.com/gregoryvanko/HydroponX) |
 | Matériaux | bois (caisson) et PVC (circuit d'eau) |
 
-**Encombrement retenu : 850 × 395 × 2150 mm.** Les 5 mm de marge en profondeur absorbent les butées de porte. Les poignées doivent être encastrées ou de type « push ».
+**Encombrement retenu : 850 × 380 × 2150 mm**, sans portes (côtés de 365 mm + dos de 15 mm). Il reste 20 mm sous la limite de profondeur.
 
 ## 1.2 Répartition verticale
 
@@ -22,7 +22,7 @@ Ce document explique **pourquoi** l'armoire a ces dimensions. Les cotes exactes 
 | **Zone technique** | 45 → 495 | cuve ≈ 30 L, pompe, sonar, boîtier IP65 (2 ESP32), drivers LED, alimentations |
 | **Niveau A1** | 495 → 940 | étagère S1 (dessus à 510 côté gauche), 3 tubes Ø80, 11 salades, LED A1 sous S2 |
 | **Niveau A2** | 940 → 1405 | étagère S2 (955), 3 tubes Ø80, 7 salades + 5 basilics, LED A2 sous S3 |
-| **Zone B** | 1405 → 2135 | étagère S3 (1420), 2 tubes Ø100, 3 tomates naines + 6 pots de pois nains, LED B suspendue, 2 ventilateurs |
+| **Zone B** | 1405 → 2135 | étagère S3 (1420), 2 tubes Ø100, 3 tomates naines + 6 pots de pois nains, LED B suspendue |
 
 Pourquoi cet ordre :
 - les **salades en bas** : c'est la partie la plus fraîche de l'armoire, et elles montent en graines au-delà de 24 °C environ ;
@@ -96,22 +96,38 @@ Surface éclairée par niveau : 818 × 325 mm ≈ **0,27 m²**.
 
 Choix pratiques :
 - **Zone A** : barres LED horticoles « full spectrum » de 55 à 75 cm, montées à plat sous l'étagère du dessus. À 12 cm des plantes, des barres réparties sur toute la surface éclairent plus uniformément qu'un seul panneau.
-- **Zone B** : barres ou carte LED de 65 à 80 W, **dimmable**, suspendue par des suspentes à cliquet pour la remonter quand les plantes grandissent (1900 → 2055 mm).
+- **Zone B** : barres ou carte LED de 65 à 80 W, **dimmable**, suspendue par des suspentes à cliquet pour la remonter quand les plantes grandissent (1900 → 2100 mm).
 - Drivers LED placés dans la zone technique : moins de chaleur près des plantes.
 - Pièce sombre : la photopériode est entièrement maîtrisée, pas besoin de pièges à lumière.
 
-## 1.5 Ventilation et température
+## 1.5 Façade ouverte : air, chaleur et humidité
 
-Chaleur dégagée en période d'éclairage : LED ≈ 160 W + pompe ≈ 30 W → **≈ 190 W**.
+L'armoire n'a **ni portes ni ventilateurs** : c'est une étagère ouverte sur l'avant. L'air de la pièce entre par la façade, se réchauffe au contact des LED et ressort en haut de chaque niveau par **convection naturelle**.
 
-Débit d'air pour limiter l'échauffement à ΔT :
-`Q = P / (ρ · cp · ΔT) = 190 / (1,2 × 1005 × 4) ≈ 0,039 m³/s ≈ 140 m³/h` pour ΔT = 4 °C.
+### Chaleur
+Chaleur dégagée en période d'éclairage : LED ≈ 160 W + pompe ≈ 30 W → **≈ 190 W**, soit l'équivalent d'un petit radiateur d'appoint réglé au minimum. Avec la façade ouverte, cette chaleur part dans la pièce au lieu de s'accumuler dans un caisson fermé.
 
-→ **2 ventilateurs 120 mm 12 V** (≈ 100 m³/h chacun à l'air libre, ≈ 130 m³/h ensemble une fois montés) en extraction sous le plafond. Température attendue : **≈ 24–25 °C** dans la zone B avec 20 °C dans la pièce, un peu moins en bas.
+Ce qu'il faut attendre (estimation, sans mesure) :
+- dans la pièce, à 20 °C : **≈ 22–24 °C au niveau des plantes** pendant l'éclairage, un peu plus en haut ;
+- **sous chaque étagère**, l'air chaud des LED reste piégé (l'étagère du dessus fait couvercle). C'est l'endroit le plus chaud et le moins aéré de chaque niveau.
 
-Circulation : 2 grilles 150 × 150 dans la porte basse → zone technique → **jeu de 40 mm à l'avant** de chaque étagère → ventilateurs. Les étagères pleines empêchent l'air chaud d'un niveau de monter au travers du suivant.
+Le **jeu de 40 mm à l'avant** des étagères est conservé : il laisse l'air chaud monter d'un niveau à l'autre le long de la façade.
 
-L'automate gère la ventilation (voir [§ 4.5](04-electronique-et-firmware.md#45-logique-de-lautomate)) : en marche quand une lumière est allumée, au-dessus de 26 °C ou 75 % HR, et 10 min par heure la nuit (purge de l'humidité).
+### Humidité
+Les plantes et la solution rejettent **3 à 6 L d'eau par jour** sous forme de vapeur, qui part directement dans la pièce. Ordre de grandeur : l'air d'une pièce de 25 m³ à 20 °C ne peut contenir qu'environ 0,4 L de vapeur avant de saturer. **Sans renouvellement d'air, la pièce devient humide en quelques heures** (condensation sur les murs froids, risque de moisissures).
+
+→ La pièce doit être **aérée** (VMC, grille d'aération, fenêtre entrouverte) ou équipée d'un **déshumidificateur**. La sonde SHT31 de l'armoire mesure l'humidité et déclenche une alarme `HUM_HAUTE` au-dessus de 80 % (réglable).
+
+### Ce qu'on perd sans ventilateurs
+- **Brassage de l'air entre les plantes** : sans mouvement d'air, les salades sont plus sujettes aux brûlures du bord des feuilles (manque de calcium localisé) et le basilic et les tomates à l'oïdium. Un petit ventilateur à pince, ajouté plus tard, règle ce point. Le relais 4 est laissé libre pour ça.
+- **Pollinisation** des tomates : déjà manuelle de toute façon.
+- **Régulation** : la température et l'humidité ne sont plus pilotées, seulement **surveillées** (alarmes `TEMP_HAUTE` à 28 °C et `HUM_HAUTE` à 80 %).
+
+### Lumière
+La pièce étant sombre, la lumière des LED s'y répand pendant 16 h par jour. Sans importance pour les plantes, mais à savoir si la pièce sert à autre chose (chambre, passage) ou si elle a une fenêtre visible de l'extérieur la nuit.
+
+### Sécurité
+Sans portes, la cuve, la pompe et les borniers de la zone technique sont accessibles. Garder la cuve fermée par son couvercle et le boîtier électrique vissé, surtout s'il y a des enfants ou des animaux.
 
 ## 1.6 Solution nutritive commune
 
@@ -132,7 +148,7 @@ Les quatre cultures partagent **une seule cuve**. C'est un compromis :
 |---|---|---|---|
 | LED (A1 + A2 + B) | ≈ 160 W | 16 h | 2,56 |
 | Pompe (continu) | ≈ 30 W | 24 h | 0,72 |
-| Ventilateurs + électronique | ≈ 10 W | 24 h | 0,24 |
-| **Total** | | | **≈ 3,5 kWh/jour ≈ 105 kWh/mois** |
+| Électronique | ≈ 3 W | 24 h | 0,07 |
+| **Total** | | | **≈ 3,4 kWh/jour ≈ 100 kWh/mois** |
 
-Au prix moyen de ≈ 0,235 €/kWh relevé pour novembre 2026 en Belgique ([CallMePower](https://callmepower.be/fr/energie/guides/tarifs/prix-kwh)), cela fait **≈ 25 €/mois**. C'est probablement plus que la valeur marchande des légumes récoltés : l'intérêt est ailleurs (fraîcheur, culture en hiver, plaisir). Le poste principal est l'éclairage : passer à 14 h ou baisser le variateur réduit nettement la facture.
+Au prix moyen de ≈ 0,235 €/kWh relevé pour novembre 2026 en Belgique ([CallMePower](https://callmepower.be/fr/energie/guides/tarifs/prix-kwh)), cela fait **≈ 24 €/mois**. C'est probablement plus que la valeur marchande des légumes récoltés : l'intérêt est ailleurs (fraîcheur, culture en hiver, plaisir). Le poste principal est l'éclairage : passer à 14 h ou baisser le variateur réduit nettement la facture.

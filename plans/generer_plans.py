@@ -11,7 +11,7 @@ from pathlib import Path
 OUT = Path(__file__).resolve().parent
 
 # ── Dimensions générales ──────────────────────────────────────────────────────
-W, D, H = 850, 395, 2150      # extérieur (max autorisé : 850 × 400 × 2150)
+W, D, H = 850, 380, 2150      # extérieur, sans portes (max autorisé : 850 × 400 × 2150)
 T = 15                        # épaisseur contreplaqué
 PIEDS = 30                    # hauteur des patins réglables
 IW = W - 2 * T                # largeur intérieure : 820
@@ -57,19 +57,15 @@ NIVEAUX = {
     "B": dict(z=Z_S3, d=DB, tubes=[("Tomates naines", TROUS_TOMATE, 75), ("Pois nains", TROUS_POIS, 50)]),
 }
 
-# ── Éclairage, ventilation, technique ─────────────────────────────────────────
+# ── Éclairage, technique ───────────────────────────────────────────────────────
 LED_EP = 30
 LED_A1 = (Z_S2 - T - LED_EP, Z_S2 - T)       # sous l'étagère S2
 LED_A2 = (Z_S3 - T - LED_EP, Z_S3 - T)       # sous l'étagère S3
-LED_B = (2010, 2045)                         # suspendue, réglable 1900 → 2055
-LED_B_REGLAGE = (1900, 2055)
-VENTILO = 120
-VENTILO_X = [250, 570]                       # centres (intérieur)
+LED_B = (2010, 2045)                         # suspendue, réglable 1900 → 2100
+LED_B_REGLAGE = (1900, 2100)
 CUVE = dict(x0=265, x1=815, y0=15, y1=355, z0=Z_INT_BAS, z1=Z_INT_BAS + 300)
 EAU_MAX, EAU_MIN = 160, 50                   # hauteurs d'eau dans la cuve
 BOITIER = dict(y0=60, y1=310, z0=150, z1=350, ep=100)
-PORTE_BAS = (PIEDS, 505)
-PORTE_HAUT = (508, H)
 RETOUR_X, RETOUR_Y = 800, 345                # descente Ø40 (intérieur)
 COLLECTEUR_Y = (70, 325)
 COLONNE_X, COLONNE_Y = 12, 352               # colonne d'alimentation PE Ø20
@@ -173,7 +169,7 @@ def z_etagere(z_gauche, x_int):
 # ═════════════════════════════════════════════════════════════════════════════
 def vue_face():
     OX, OY = 440, 120              # origine du dessin : coin bas-gauche extérieur à (OX, OY + H)
-    s = Svg(1640, H + 520, "1:10", "Vue de face, portes retirées")
+    s = Svg(1640, H + 520, "1:10", "Vue de face")
     X = lambda x_ext: OX + x_ext
     Xi = lambda x_int: OX + T + x_int
     Z = lambda z: OY + H - z
@@ -215,7 +211,7 @@ def vue_face():
     s.rect(Xi(115), Z(260), 130, 90, C_ELEC, "#fff", 1.2)
     s.text(Xi(180), Z(215) + 6, "Drivers LED", 14, "middle", C_ELEC)
     s.rect(Xi(115), Z(150), 130, 70, C_ELEC, "#fff", 1.2)
-    s.text(Xi(180), Z(115) + 6, "Alim. 5 V / 12 V", 14, "middle", C_ELEC)
+    s.text(Xi(180), Z(115) + 6, "Alim. 5 V", 14, "middle", C_ELEC)
 
     # Étagères, tasseaux, tubes, trous, plantes
     for nom, zg in ETAGERES.items():
@@ -253,11 +249,6 @@ def vue_face():
     s.line(Xi(150), Z(Z_INT_HAUT), Xi(150), Z(LED_B[1]), "#555", 1, 'stroke-dasharray="3 3"')
     s.line(Xi(IW - 150), Z(Z_INT_HAUT), Xi(IW - 150), Z(LED_B[1]), "#555", 1, 'stroke-dasharray="3 3"')
     s.text(Xi(IW - 140), Z(LED_B[1]) - 30, "suspentes réglables", 14, color="#555")
-    # Ventilateurs
-    for xv in VENTILO_X:
-        s.rect(Xi(xv - VENTILO / 2), Z(Z_INT_HAUT), VENTILO, 25, "#333", "#cfd8dc", 1.5)
-        s.line(Xi(xv), Z(Z_INT_HAUT) + 2, Xi(xv), Z(H) - 40, "#333", 2, 'marker-end="url(#fl)"')
-    s.text(Xi(410), Z(Z_INT_HAUT) + 45, "2 ventilateurs 120 mm (extraction)", 15, "middle", "#333")
 
     # Colonne d'alimentation et descente de retour
     s.line(Xi(COLONNE_X), Z(CUVE["z1"] - 20), Xi(COLONNE_X), Z(Z_S3 + 60), C_EAU, 5)
@@ -293,7 +284,7 @@ def vue_face():
         s.cote_v(Z(z0), Z(z1), X(W) + 60, X(W), f"{z1 - z0}", 17, droite=True)
         s.text(X(W) + 95, Z((z0 + z1) / 2) + 6, lab, 19, bold=True)
 
-    s.cartouche("Façade sans portes. Hauteurs mesurées depuis le sol, côté gauche (côté entrée d'eau).",
+    s.cartouche("Façade ouverte (sans portes). Hauteurs mesurées depuis le sol, côté gauche (côté entrée d'eau).",
                 ["Hachures : contreplaqué 15 mm. Bleu : eau. Jaune : éclairage. Rouge : électronique.",
                  "Plantes dessinées à maturité indicative (salades ≈ 17 cm, tomates/pois nains ≈ 26 cm)."])
     s.save("01-vue-de-face.svg")
@@ -305,26 +296,19 @@ def vue_face():
 def coupe_laterale():
     OX, OY = 330, 120
     s = Svg(1150, H + 500, "1:10", "Coupe latérale (vue de droite)")
-    # y : 0 = face avant de la porte ; porte 15, côtés 365, dos 15
-    Y = lambda y_ext: OX + y_ext
+    # y : bord avant des côtés en Y(T) ; côtés 365, dos 15 (pas de portes)
+    Y = lambda y_ext: OX + y_ext - T
     Yi = lambda y_int: OX + T + y_int          # y intérieur depuis le bord avant des côtés
     Z = lambda z: OY + H - z
 
-    s.rect(Y(0), Z(PORTE_BAS[1]), T, PORTE_BAS[1] - PORTE_BAS[0], C_BOIS, C_BOIS_F)
-    s.rect(Y(0), Z(PORTE_HAUT[1]), T, PORTE_HAUT[1] - PORTE_HAUT[0], C_BOIS, C_BOIS_F)
-    s.text(Y(0) - 10, Z(1300), "Portes hautes (2)", 18, "end", C_BOIS, rot=0)
-    s.text(Y(0) - 10, Z(270), "Porte basse", 18, "end", C_BOIS)
+    s.text(Y(T) - 10, Z(1300), "Façade ouverte", 18, "end", C_BOIS)
     s.rect(Y(T + ID), Z(H), T, H - PIEDS, C_BOIS, "url(#hach)")
     s.rect(Y(T), Z(H), ID, T, C_BOIS, "url(#hach)")
     s.rect(Y(T), Z(PIEDS + T), ID, T, C_BOIS, "url(#hach)")
     s.rect(Y(T), Z(Z_INT_HAUT), ID, Z_INT_HAUT - Z_INT_BAS, "#ccc", "#fafafa", 0.8)
     s.rect(Y(40), Z(PIEDS), 40, PIEDS, "#555", "#bbb")
-    s.rect(Y(D - 80), Z(PIEDS), 40, PIEDS, "#555", "#bbb")
+    s.rect(Y(T + D - 80), Z(PIEDS), 40, PIEDS, "#555", "#bbb")
 
-    # Grilles d'entrée d'air dans la porte basse
-    for zg in (200, 380):
-        s.rect(Y(0) - 2, Z(zg + 75), T + 4, 150, "#333", "#fff", 1.5, 'stroke-dasharray="5 3"')
-    s.text(Y(0) - 10, Z(470), "Grilles d'aération", 16, "end", "#333")
 
     # Cuve et boîtier
     c = CUVE
@@ -348,12 +332,13 @@ def coupe_laterale():
             s.text(Yi(yc), Z(niv["z"] + d / 2) + 6, f"Ø{d}", 15, "middle", C_PVC)
     for (z0, z1) in (LED_A1, LED_A2, LED_B):
         s.rect(Yi(JEU_AVANT + 15), Z(z1), ETAGERE_P - 30, z1 - z0, C_LED, C_LED_F, 1.5)
-    s.rect(Yi(180 - VENTILO / 2), Z(Z_INT_HAUT), VENTILO, 25, "#333", "#cfd8dc", 1.5)
 
-    # Flux d'air
-    s.polyline([(Y(T) + 18, Z(300)), (Y(T) + 18, Z(1950)), (Yi(180), Z(2090)), (Yi(180), Z(H) - 50)],
-               "#00897b", 3, 'stroke-dasharray="14 8" marker-end="url(#fl)"')
-    s.text(Y(T) + 28, Z(1980), "air", 18, color="#00897b", bold=True)
+    # Air : convection naturelle par la façade ouverte
+    for zc in (700, 1150, 1650):
+        s.line(Y(T) - 70, Z(zc - 60), Y(T) + 25, Z(zc - 60), "#00897b", 2.5, 'marker-end="url(#fl)"')
+        s.line(Y(T) + 25, Z(zc + 80), Y(T) - 70, Z(zc + 80), "#00897b", 2.5, 'marker-end="url(#fl)"')
+    s.text(Y(T) - 75, Z(1650 + 110), "air chaud", 15, "end", "#00897b")
+    s.text(Y(T) - 75, Z(1650 - 80), "air frais", 15, "end", "#00897b")
     # Colonne et retour (derrière)
     s.line(Yi(COLONNE_Y), Z(CUVE["z1"]), Yi(COLONNE_Y), Z(Z_S3 + 60), C_EAU, 4, 'opacity="0.5"')
     s.line(Yi(RETOUR_Y), Z(Z_S3 + 20), Yi(RETOUR_Y), Z(Z_S1 - T - 40), C_PVC, 8, 'opacity="0.35"')
@@ -361,7 +346,7 @@ def coupe_laterale():
     s.text(Yi(ID) + 30, Z(Z_S2 + 278), "dans le coin arrière (gauche / droite)", 15, color=C_PVC)
 
     # Cotes
-    s.cote_h(Y(0), Y(D), Z(0) + 70, Z(0), f"{D} (≤ 400)", dessous=True)
+    s.cote_h(Y(T), Y(T + D), Z(0) + 70, Z(0), f"{D} (≤ 400)", dessous=True)
     s.cote_h(Y(T), Y(T + ID), Z(0) + 130, Z(PIEDS + T), f"{ID} (côtés)", dessous=True)
     s.cote_h(Yi(0), Yi(JEU_AVANT), Z(Z_S1 - T) + 70, Z(Z_S1 - T), f"{JEU_AVANT}", 16, dessous=True)
     s.cote_h(Yi(JEU_AVANT), Yi(ID), Z(Z_S1 - T) + 70, Z(Z_S1 - T), f"Étagère {ETAGERE_P}", 16, dessous=True)
@@ -374,12 +359,11 @@ def coupe_laterale():
         for yc in ys:
             s.cote_h(Yi(prev), Yi(yc), Z(zc), None, f"{yc - prev}", 14, dessous=True)
             prev = yc
-    s.cote_v(Z(0), Z(H), Y(0) - 260, Y(0), "2150")
+    s.cote_v(Z(0), Z(H), Y(T) - 260, Y(T), "2150")
 
     s.cartouche("Coupe verticale près du côté droit. Axes des tubes cotés depuis le bord avant des côtés (A2 = A1).",
-                ["Air (vert) : grilles de la porte basse → jeu avant de 40 mm le long des étagères → ventilateurs en haut.",
-                 "Les portes se ferment devant les côtés (pose en applique). Prévoir des poignées encastrées",
-                 "ou un système « push » : l'armoire fait 395 mm, il reste 5 mm sous la limite de 400 mm."])
+                ["Pas de portes ni de ventilateurs : l'air de la pièce entre par la façade et la chaleur des LED",
+                 "s'évacue par convection naturelle (flèches vertes). Profondeur totale 380 mm (côtés 365 + dos 15)."])
     s.save("02-coupe-laterale.svg")
 
 
@@ -446,7 +430,7 @@ def vues_dessus():
             for yc in ys:
                 s.cote_v(Yi(prev), Yi(yc), Xi(IW) + 220, None, f"{yc - prev}", 14, droite=True)
                 prev = yc
-    s.cartouche("Vue de dessus : l'avant (portes) est en haut de chaque vue. Trous de pots Ø51 (pots 2\") et Ø76 (pots 3\").",
+    s.cartouche("Vue de dessus : l'avant (façade ouverte) est en haut de chaque vue. Trous de pots Ø51 (pots 2\") et Ø76 (pots 3\").",
                 [f"Tubes : {TUBE_L} mm entre bouchons, posés à plat sur l'étagère inclinée. Trous cotés depuis l'extrémité côté entrée.",
                  "Salades en quinconce entre tubes voisins. Pois : 2 à 3 graines par pot."])
     s.save("03-vues-de-dessus.svg", impression=5)
@@ -460,25 +444,22 @@ PIECES = [  # nom, longueur, largeur, quantité
     ("Dos", H - PIEDS, W, 1),
     ("Dessus / fond", IW, ID, 2),
     ("Étagère S1–S3", ETAGERE_L, ETAGERE_P, 3),
-    ("Porte haute", PORTE_HAUT[1] - PORTE_HAUT[0], (W - 3) / 2, 2),
-    ("Porte basse", W, PORTE_BAS[1] - PORTE_BAS[0], 1),
 ]
 
 def debit():
     PL, PW, K = 2440, 1220, 3  # panneau, trait de scie
-    s = Svg(2 * PL + 300, 2 * PW + 700, "1:20", "Plan de débit · contreplaqué 15 mm")
+    s = Svg(2 * PL + 300, PW + 900, "1:20", "Plan de débit · contreplaqué 15 mm")
     # Disposition manuelle (guillotine), coordonnées dans le panneau
     LH = H - PIEDS
     plans = [
         ("Panneau 1", [("Dos", 0, 0, LH, W), ("Côté", 0, W + K, LH, ID)]),
         ("Panneau 2", [("Côté", 0, 0, LH, ID),
-                       ("Porte haute", 0, ID + K, 1642, 423.5), ("Porte haute", 0, ID + K + 423.5 + K, 1642, 423.5),
-                       ("Porte basse", 1642 + K, ID + K, 475, 850)]),
-        ("Panneau 3", [("Dessus", 0, 0, IW, ID), ("Fond", 0, ID + K, IW, ID),
-                       ("Étagère S1", IW + K, 0, ETAGERE_L, ETAGERE_P), ("Étagère S2", IW + K, ETAGERE_P + K, ETAGERE_L, ETAGERE_P),
-                       ("Étagère S3", IW + K, 2 * (ETAGERE_P + K), ETAGERE_L, ETAGERE_P)]),
+                       ("Dessus", 0, ID + K, ID, IW), ("Fond", ID + K, ID + K, ID, IW),
+                       ("Étagère S1", 2 * (ID + K), ID + K, ETAGERE_P, ETAGERE_L),
+                       ("Étagère S2", 2 * (ID + K) + ETAGERE_P + K, ID + K, ETAGERE_P, ETAGERE_L),
+                       ("Étagère S3", 2 * (ID + K) + 2 * (ETAGERE_P + K), ID + K, ETAGERE_P, ETAGERE_L)]),
     ]
-    pos = [(80, 80), (PL + 220, 80), (80, PW + 260)]
+    pos = [(80, 80), (PL + 220, 80)]
     for (titre, pieces), (ox, oy) in zip(plans, pos):
         s.text(ox, oy - 20, f"{titre} · {PL} × {PW}", 40, bold=True)
         s.rect(ox, oy, PL, PW, "#666", "#f5f5f5", 3)
@@ -488,15 +469,14 @@ def debit():
             s.text(ox + x + l / 2, oy + y + w / 2 - 6, nom, 42, "middle", "#5d3a14", True)
             s.text(ox + x + l / 2, oy + y + w / 2 + 44, f"{l:g} × {w:g}", 36, "middle", "#5d3a14")
     # Liste
-    ox, oy = PL + 220, PW + 260
+    ox, oy = 80, PW + 260
     s.text(ox, oy + 10, "Liste de débit (mm)", 44, bold=True)
     for i, (nom, l, w, q) in enumerate(PIECES):
         s.text(ox, oy + 80 + i * 60, f"{q} × {nom} : {l:g} × {w:g}", 38)
-    s.text(ox, oy + 80 + len(PIECES) * 60 + 20, "Fil du bois dans la longueur. Trait de scie compté : 3 mm.", 32, color="#333")
+    s.text(ox, oy + 80 + len(PIECES) * 60 + 20, "Panneau 2 : dessus, fond et étagères coupés en travers (sans importance pour du contreplaqué). Trait de scie : 3 mm.", 32, color="#333")
     s.text(ox, oy + 80 + len(PIECES) * 60 + 70, "Si le magasin vend du 2500 × 1250, la disposition reste valable.", 32, color="#333")
-    s.cartouche("Débit sur 3 panneaux 2440 × 1220 (format le plus courant). Faire couper en magasin si possible.",
-                ["Le panneau 3 n'est utilisé qu'à moitié : un demi-panneau (1220 × 1220 ou 1250 × 1250) suffit.",
-                 "Tasseaux d'appui (22 × 44) : 6 × 325 mm, achetés à part."], k=2.2)
+    s.cartouche("Débit sur 2 panneaux 2440 × 1220 (format le plus courant). Faire couper en magasin si possible.",
+                ["Sans portes, tout tient dans 2 panneaux. Tasseaux d'appui (22 × 44) : 6 × 325 mm, achetés à part."], k=2.2)
     s.save("04-plan-de-debit.svg", impression=20)
 
 
@@ -567,24 +547,23 @@ def electrique():
     bloc(60, 60, 300, 140, "Secteur 230 V", ["Prise protégée différentiel 30 mA", "Fusible 5 A en tête", "Bornier de répartition"],
          "#000", "#eee")
     bloc(60, 300, 300, 120, "Alim. 5 V 3 A", ["→ 2 ESP32 (VIN 5 V)", "→ capteurs 5 V, relais JD-VCC"], C_ELEC, "#fff")
-    bloc(60, 470, 300, 100, "Alim. 12 V 2 A", ["→ ventilateurs (via relais 4)"], C_ELEC, "#fff")
     bloc(470, 300, 360, 380, "Module Capteur (ESP32)", [
         "GPIO 4   DS18B20 eau (+4,7 kΩ)", "GPIO 34  Sonde EC (TDS)", "GPIO 5/18 Sonar Trig/Echo (div. 5→3,3 V)",
         "GPIO 35  Présence eau (retour)", "GPIO 21/22 SHT31 SDA/SCL (air)", "GPIO 39  Détecteur de fuite (DO)",
         "GPIO 16/17 CAN RX/TX", "         → SN65HVD230", "Programme : PlatformIO-Capteur-Armoire"])
     bloc(470, 760, 360, 300, "Module Gateway (ESP32)", [
         "GPIO 16/17 CAN RX/TX → SN65HVD230", "GPIO 32  Relais 1 : pompe", "GPIO 33  Relais 2 : LED zone A",
-        "GPIO 25  Relais 3 : LED zone B", "GPIO 26  Relais 4 : ventilation", "Wi-Fi → MQTT (armoire1/…)",
+        "GPIO 25  Relais 3 : LED zone B", "Relais 4 : libre (réserve)", "Wi-Fi → MQTT (armoire1/…)",
         "Programme : PlatformIO-Gateway-Armoire"])
     s.line(650, 680, 650, 760, "#6a1b9a", 5)
     s.text(665, 725, "Bus CAN 500 kbit/s (paire torsadée, 120 Ω aux 2 extrémités)", 16, color="#6a1b9a")
     bloc(960, 760, 330, 300, "Module 4 relais 5 V", ["Optocoupleurs, actifs à l'état bas", "VCC 3,3 V (ESP32), JD-VCC 5 V",
                                                        "Contacts 10 A / 250 V", "", "R1 → pompe 230 V",
-                                                       "R2 → drivers LED A1 + A2", "R3 → driver LED B", "R4 → +12 V ventilateurs"],
+                                                       "R2 → drivers LED A1 + A2", "R3 → driver LED B", "R4 → libre (réserve)"],
          "#000", "#fff")
     s.line(830, 900, 960, 900, C_ELEC, 3, 'marker-end="url(#fl)"')
     for i, (nom, y) in enumerate([("Pompe 230 V ≈ 30 W", 120), ("Driver LED A (2 × 40 W)", 260),
-                                  ("Driver LED B (65–80 W)", 400), ("Ventilateurs 2 × 12 V", 540)]):
+                                  ("Driver LED B (65–80 W)", 400)]):
         bloc(1380, y, 280, 90, nom, [], "#000", "#fffde7" if "LED" in nom else "#fff")
         xb = 1310 + i * 18
         s.polyline([(1290, 840 + i * 50), (xb, 840 + i * 50), (xb, y + 45), (1380, y + 45)], "#000", 2.5)
@@ -593,11 +572,8 @@ def electrique():
     s.text(900, 120, "Phase 230 V vers les contacts des relais 1 à 3 (neutre et terre directs vers les appareils)", 16, "middle")
     s.line(360, 360, 470, 360, C_ELEC, 3)
     s.polyline([(360, 360), (420, 360), (420, 820), (470, 820)], C_ELEC, 3)
-    s.polyline([(360, 520), (440, 520), (440, 1110), (1180, 1110), (1180, 1060)], C_ELEC, 3)
-    s.text(800, 1135, "+12 V → contact R4", 16, "middle", C_ELEC)
     s.line(210, 200, 210, 300, "#000", 2.5)
-    s.line(210, 420, 210, 470, "#000", 2.5)
-    s.cartouche("Basse tension dans le boîtier IP65. Le 230 V reste dans des borniers fermés, séparé du 5/12 V.",
+    s.cartouche("Basse tension dans le boîtier IP65. Le 230 V reste dans des borniers fermés, séparé du 5 V.",
                 ["Câblage 230 V à faire réaliser ou contrôler par une personne qualifiée. GND communs entre ESP32, capteurs et relais.",
                  "Mêmes broches que HydroponX pour le CAN, les capteurs d'eau et les relais 1–2."])
     s.save("06-schema-electrique.svg", impression=5)
@@ -649,7 +625,7 @@ def details():
         "1. Fixer l'armoire au mur (équerre anti-basculement en haut) : 2,15 m de haut pour 0,4 m de profondeur.",
         "2. Bac de rétention (ou feuille PVC relevée de 30 mm) au fond, détecteur de fuite au point bas.",
         "3. Peindre l'intérieur en blanc mat lessivable (ou film réfléchissant) et vernir les chants des étagères.",
-        "4. Joint mousse EPDM sur les portes : la pièce est sombre, il s'agit surtout de limiter l'humidité.",
+        "4. Façade ouverte : la vapeur d'eau (3 à 6 L/jour) part dans la pièce. Aérer ou déshumidifier la pièce.",
         "5. Câbles basse tension par l'encoche centrale arrière ; aucun bornier 230 V au-dessus de l'eau.",
     ]
     for i, n in enumerate(notes):

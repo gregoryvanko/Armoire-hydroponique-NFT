@@ -3,7 +3,7 @@
 #include <Arduino.h>
 
 // Configuration du Module Gateway de l'armoire hydroponique NFT.
-// Même structure que HydroponX/PlatformIO-Gateway/src/Config.h, avec quatre
+// Même structure que HydroponX/PlatformIO-Gateway/src/Config.h, avec trois
 // relais, les mesures d'air et de fuite, et les topics "armoire1/…".
 
 // ── Appareil ──────────────────────────────────────────────────────────────────
@@ -23,12 +23,12 @@ constexpr uint16_t CONFIG_OTA_PORT = 3232;
 // ── PIN ───────────────────────────────────────────────────────────────────────
 constexpr uint8_t CONFIG_PIN_CAN_TX = 17;
 constexpr uint8_t CONFIG_PIN_CAN_RX = 16;
-// Module 4 relais à optocoupleurs, actifs à l'état bas (comme HydroponX)
-constexpr uint8_t CONFIG_PIN_RELAY_POMPE       = 32;  // relais 1 : pompe 230 V
-constexpr uint8_t CONFIG_PIN_RELAY_LUMIERE_A   = 33;  // relais 2 : drivers LED zone A (230 V)
-constexpr uint8_t CONFIG_PIN_RELAY_LUMIERE_B   = 25;  // relais 3 : driver LED zone B (230 V)
-constexpr uint8_t CONFIG_PIN_RELAY_VENTILATION = 26;  // relais 4 : ventilateurs 12 V
-constexpr bool    CONFIG_RELAY_ACTIVE_LOW      = true;
+// Module 4 relais à optocoupleurs, actifs à l'état bas (comme HydroponX).
+// Le relais 4 (GPIO 26) reste libre : l'armoire n'a pas de ventilateurs.
+constexpr uint8_t CONFIG_PIN_RELAY_POMPE     = 32;  // relais 1 : pompe 230 V
+constexpr uint8_t CONFIG_PIN_RELAY_LUMIERE_A = 33;  // relais 2 : drivers LED zone A (230 V)
+constexpr uint8_t CONFIG_PIN_RELAY_LUMIERE_B = 25;  // relais 3 : driver LED zone B (230 V)
+constexpr bool    CONFIG_RELAY_ACTIVE_LOW    = true;
 
 // ── Série ─────────────────────────────────────────────────────────────────────
 constexpr uint32_t CONFIG_BAUDRATE = 115200;
@@ -54,7 +54,7 @@ constexpr const char* CONFIG_TOPIC_CMD_PREFIX    = "armoire1/cmd/";    // + nom 
 constexpr const char* CONFIG_TOPIC_CMD_ACK       = "armoire1/cmd/acquitter";
 
 // Noms des sorties dans les topics (même ordre que armoire::Sortie)
-constexpr const char* CONFIG_NOMS_SORTIES[] = {"pompe", "lumiereA", "lumiereB", "ventilation"};
+constexpr const char* CONFIG_NOMS_SORTIES[] = {"pompe", "lumiereA", "lumiereB"};
 
 // ── CAN ───────────────────────────────────────────────────────────────────────
 // 0x101–0x104 : identiques à HydroponX. 0x105–0x107 : ajoutés pour l'armoire.
@@ -82,7 +82,7 @@ constexpr float       CONFIG_LEVEL_MAX_CM  = 500.0f;
 
 // ── NTP ───────────────────────────────────────────────────────────────────────
 // Heure de Bruxelles (CET/CEST). Sans heure synchronisée, les lumières restent
-// éteintes (alarme HEURE_INCONNUE) ; la pompe et la ventilation continuent.
+// éteintes (alarme HEURE_INCONNUE) ; la pompe continue.
 constexpr const char* CONFIG_NTP_TZ      = "CET-1CEST,M3.5.0,M10.5.0/3";
 constexpr const char* CONFIG_NTP_SERVER1 = "be.pool.ntp.org";
 constexpr const char* CONFIG_NTP_SERVER2 = "pool.ntp.org";

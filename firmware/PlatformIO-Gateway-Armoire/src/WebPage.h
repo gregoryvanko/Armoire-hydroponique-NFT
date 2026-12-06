@@ -6,10 +6,10 @@
 // Protocole WebSocket (texte) :
 //  - page → passerelle : "get"                         état complet
 //                        "mode:<n°>:<AUTO|ON|OFF>"     mode d'une sortie (0 pompe, 1 lumière A,
-//                                                      2 lumière B, 3 ventilation)
+//                                                      2 lumière B)
 //                        "ack"                         acquitter les alarmes
 //                        "config:<haut>:<bas>"         niveaux de la cuve (cm)
-//                        "reglages:<10 valeurs>"       voir traiterReglages() dans main.cpp
+//                        "reglages:<9 valeurs>"        voir traiterReglages() dans main.cpp
 //  - passerelle → page : objet JSON d'état (construireEtat()) ou réponse {cfgResult,…}
 
 const char DASHBOARD_HTML[] PROGMEM = R"rawliteral(<!DOCTYPE html>
@@ -107,10 +107,9 @@ footer a{color:inherit}
       <label class="field"><span class="label">Lumière B : durée (h)</span><input id="r3" type="number" min="0" max="24" step="0.25" required></label>
       <label class="field"><span class="label">Pompe : marche (min)</span><input id="r4" type="number" min="0" max="720" step="1" required></label>
       <label class="field"><span class="label">Pompe : arrêt (min, 0 = continu)</span><input id="r5" type="number" min="0" max="720" step="1" required></label>
-      <label class="field"><span class="label">Ventilation : temp. max (°C)</span><input id="r6" type="number" min="10" max="40" step="0.5" required></label>
-      <label class="field"><span class="label">Ventilation : humidité max (%)</span><input id="r7" type="number" min="30" max="100" step="1" required></label>
-      <label class="field"><span class="label">Purge (min par heure)</span><input id="r8" type="number" min="0" max="59" step="1" required></label>
-      <label class="field"><span class="label">Niveau min cuve (%)</span><input id="r9" type="number" min="0" max="90" step="1" required></label>
+      <label class="field"><span class="label">Alarme air : temp. max (°C)</span><input id="r6" type="number" min="10" max="45" step="0.5" required></label>
+      <label class="field"><span class="label">Alarme air : humidité max (%)</span><input id="r7" type="number" min="30" max="100" step="1" required></label>
+      <label class="field"><span class="label">Niveau min cuve (%)</span><input id="r8" type="number" min="0" max="90" step="1" required></label>
     </div>
     <button type="submit" id="regSave" disabled>Enregistrer</button>
     <div class="msg" id="regMsg"></div>
@@ -136,11 +135,12 @@ footer a{color:inherit}
 <script>
 (function () {
   var ws = null, connected = false, regDirty = false, cfgDirty = false;
-  var NOMS = ['Pompe', 'Lumière zone A', 'Lumière zone B', 'Ventilation'];
+  var NOMS = ['Pompe', 'Lumière zone A', 'Lumière zone B'];
   var MQTT_STATES = { connected: ['ok', 'Connecté'], connecting: ['warn', 'Connexion…'],
                       error: ['err', 'Erreur'], disabled: ['', 'Désactivé'] };
   var ALARMES = { FUITE: 'Fuite détectée : pompe coupée', NIVEAU_BAS: 'Cuve presque vide : pompe coupée',
                   PAS_DE_RETOUR: "Pas de retour d'eau : pompe coupée", TEMP_HAUTE: 'Air trop chaud',
+                  HUM_HAUTE: 'Air trop humide : aérer la pièce',
                   HEURE_INCONNUE: 'Heure non synchronisée : lumières éteintes' };
 
   function $(id) { return document.getElementById(id); }
@@ -195,7 +195,7 @@ footer a{color:inherit}
     if (!regDirty) {
       var r = s.reg;
       $('r0').value = hhmm(r[0]); $('r1').value = r[1] / 60; $('r2').value = hhmm(r[2]); $('r3').value = r[3] / 60;
-      for (var k = 4; k < 10; k++) $('r' + k).value = r[k];
+      for (var k = 4; k < 9; k++) $('r' + k).value = r[k];
     }
     if (!cfgDirty) {
       $('lvlHigh').value = s.lvlHigh === null ? '' : s.lvlHigh;
@@ -206,7 +206,7 @@ footer a{color:inherit}
 
   function showMsg(id, ok, text) { var el = $(id); el.className = 'msg ' + (ok ? 'ok' : 'err'); el.textContent = text; }
 
-  for (var k = 0; k < 10; k++) $('r' + k).addEventListener('input', function () { regDirty = true; });
+  for (var k = 0; k < 9; k++) $('r' + k).addEventListener('input', function () { regDirty = true; });
   $('lvlHigh').addEventListener('input', function () { cfgDirty = true; });
   $('lvlLow').addEventListener('input', function () { cfgDirty = true; });
 
@@ -215,7 +215,7 @@ footer a{color:inherit}
     if (!connected) return showMsg('regMsg', false, 'Non connecté');
     var v = [minutes($('r0').value), Math.round(parseFloat($('r1').value) * 60),
              minutes($('r2').value), Math.round(parseFloat($('r3').value) * 60)];
-    for (var k = 4; k < 10; k++) v.push(parseFloat($('r' + k).value));
+    for (var k = 4; k < 9; k++) v.push(parseFloat($('r' + k).value));
     if (v.some(isNaN)) return showMsg('regMsg', false, 'Valeur manquante');
     $('regSave').disabled = true;
     ws.send('reglages:' + v.join(':'));

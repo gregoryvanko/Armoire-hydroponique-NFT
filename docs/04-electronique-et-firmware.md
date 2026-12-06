@@ -10,10 +10,10 @@ firmware/
 ├── PlatformIO-Capteur-Armoire/    Module Capteur : HydroponX + SHT31 (air) + détecteur de fuite
 │   ├── src/main.cpp, src/Config.h
 │   └── lib/SensorAir/             SHT31 (I2C)
-└── PlatformIO-Gateway-Armoire/    Module Gateway : 4 relais + automate local
+└── PlatformIO-Gateway-Armoire/    Module Gateway : 3 relais utilisés (+1 libre) + automate local
     ├── src/main.cpp, src/Config.h, src/WebPage.h
     ├── lib/Automate/              logique pure (sans Arduino), testée sur PC
-    └── test/test_automate/        18 tests Unity (pio test -e native)
+    └── test/test_automate/        15 tests Unity (pio test -e native)
 ```
 
 ## 4.1 Ce qui change par rapport à HydroponX
@@ -52,7 +52,7 @@ Schéma : [plan 06](../plans/06-schema-electrique.svg).
 | Relais 1 : pompe | GPIO 32 | actif à l'état bas (comme HydroponX) |
 | Relais 2 : LED zone A | GPIO 33 | coupe les deux drivers A1 et A2 |
 | **Relais 3 : LED zone B** | **GPIO 25** | |
-| **Relais 4 : ventilation** | **GPIO 26** | coupe le +12 V des ventilateurs |
+| Relais 4 : libre | GPIO 26 | réserve (ex. petit ventilateur de brassage, remplissage auto) : non câblé dans le firmware |
 | CAN RX / TX | GPIO 16 / GPIO 17 | SN65HVD230 |
 
 Module 4 relais : retirer le cavalier JD-VCC, alimenter **JD-VCC en 5 V** (bobines) et **VCC en 3,3 V** (entrées), comme sur HydroponX. Les GND de l'ESP32, des capteurs et du module relais sont communs.
@@ -110,7 +110,7 @@ Préfixe : `armoire1` (constantes dans `src/Config.h`).
 | `armoire1/error` | `OK` | `CAN_TIMEOUT: aucun message du capteur` (retenu, comme HydroponX) |
 | `armoire1/status` | `online` | géré par ESPConnect (Last Will `offline`) |
 
-`<sortie>` : `pompe`, `lumiereA`, `lumiereB`, `ventilation`.
+`<sortie>` : `pompe`, `lumiereA`, `lumiereB`.
 
 ### Souscrits
 
@@ -132,7 +132,6 @@ Code : [`lib/Automate/Automate.cpp`](../firmware/PlatformIO-Gateway-Armoire/lib/
 | Lumière A | allumée de `début` à `début + durée` (défaut 06:00, 16 h) |
 | Lumière B | idem, réglage séparé (défaut 06:00, 16 h) |
 | Pompe | **marche continue** par défaut (NFT). Option cycle marche/arrêt en minutes |
-| Ventilation | en marche si une lumière est allumée, **ou** air ≥ 26 °C (arrêt < 25 °C), **ou** humidité ≥ 75 % (arrêt < 70 %), **ou** pendant les 10 premières minutes de chaque heure (purge) |
 
 ### Sécurités de la pompe (prioritaires, même en mode forcé ON)
 
@@ -145,8 +144,11 @@ Code : [`lib/Automate/Automate.cpp`](../firmware/PlatformIO-Gateway-Armoire/lib/
 Une gouttière bouchée ou un tuyau déboîté se manifeste d'abord par l'absence de retour : couper la pompe évite de vider la cuve sur le sol.
 
 ### Autres alarmes (information)
-- `TEMP_HAUTE` : air ≥ 30 °C (seuil ventilation + 4 °C).
-- `HEURE_INCONNUE` : l'heure n'a jamais été synchronisée (pas de Wi-Fi au démarrage) → **lumières éteintes**, pompe et ventilation continuent. Une fois synchronisée, l'ESP32 garde l'heure même si le Wi-Fi tombe.
+- `TEMP_HAUTE` : air ≥ 28 °C (fin < 26 °C). Réglable.
+- `HUM_HAUTE` : humidité ≥ 80 % (fin < 75 %). Réglable.
+
+Sans ventilateurs, l'armoire **ne régule plus l'air** : ces deux alarmes servent seulement à prévenir (MQTT `armoire1/alarm` + bandeau). À vous d'agir sur la pièce (aération, déshumidificateur) ou sur les LED (variateurs).
+- `HEURE_INCONNUE` : l'heure n'a jamais été synchronisée (pas de Wi-Fi au démarrage) → **lumières éteintes**, la pompe continue. Une fois synchronisée, l'ESP32 garde l'heure même si le Wi-Fi tombe.
 
 ### Mesures périmées
 Une mesure de plus de 5 minutes n'est plus utilisée (capteur muet) : la sécurité correspondante ne se déclenche plus, mais elle ne bloque pas la pompe non plus. Le Gateway signale en parallèle `CAN_TIMEOUT` sur `armoire1/error`. C'est un choix : **les racines en NFT sèchent en quelques heures sans eau**, couper la pompe sur une simple perte de communication tuerait les plantes.
@@ -156,12 +158,12 @@ Une mesure de plus de 5 minutes n'est plus utilisée (capteur muet) : la sécuri
 `http://<ip>/` (même style que HydroponX) :
 - mesures eau, air, fuite ;
 - bandeau d'alarme avec bouton **Acquitter** ;
-- 4 cartes de sortie avec boutons **AUTO / ON / OFF** ;
-- réglages de l'automate (horaires, cycle de pompe, seuils de ventilation, purge, niveau minimum), enregistrés en mémoire (NVS) ;
+- 3 cartes de sortie avec boutons **AUTO / ON / OFF** ;
+- réglages de l'automate (horaires, cycle de pompe, seuils d'alarme température et humidité, niveau minimum), enregistrés en mémoire (NVS) ;
 - calibration de la cuve (distances sonar « cuve pleine » et « cuve vide »).
 
 ## 4.7 Ce qui a été vérifié, et ce qui ne l'a pas été
 
-- ✅ L'automate (toute la logique de décision) est couvert par 18 tests unitaires, qui passent sur PC.
+- ✅ L'automate (toute la logique de décision) est couvert par 15 tests unitaires, qui passent sur PC.
 - ✅ Les deux `main.cpp` ont été vérifiés syntaxiquement contre des en-têtes simplifiés, et le JavaScript du tableau de bord a été contrôlé.
 - ⚠️ **Le firmware n'a pas été compilé pour l'ESP32 ni testé sur une carte réelle** : la chaîne de compilation Espressif n'était pas téléchargeable dans l'environnement où il a été écrit. Lancer `pio run` dans les deux dossiers avant le premier téléversement, et vérifier chaque sortie au banc avant de brancher le 230 V.

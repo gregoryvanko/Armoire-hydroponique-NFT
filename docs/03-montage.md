@@ -1,6 +1,6 @@
 # 3. Montage
 
-Ordre conseillé : caisson → étagères → circuit d'eau (test à l'eau claire) → éclairage et ventilation → électronique → mise en service ([§ 5](05-culture-mise-en-service.md)).
+Ordre conseillé : caisson → étagères → circuit d'eau (test à l'eau claire) → éclairage → électronique → mise en service ([§ 5](05-culture-mise-en-service.md)).
 
 Plans de référence : [vue de face](../plans/01-vue-de-face.svg), [coupe latérale](../plans/02-coupe-laterale.svg), [vues de dessus](../plans/03-vues-de-dessus.svg), [débit](../plans/04-plan-de-debit.svg), [détails](../plans/07-details.svg).
 
@@ -11,9 +11,7 @@ Plans de référence : [vue de face](../plans/01-vue-de-face.svg), [coupe latér
    - coin arrière gauche 25 × 25 mm : colonne d'alimentation PE Ø20 ;
    - coin arrière droit 42 × 42 mm : descente de retour Ø40 ;
    - centre arrière 40 × 15 mm : passage des câbles.
-3. Percer le **dessus** : 2 trous Ø115 pour les ventilateurs (centres à 250 et 570 mm du côté gauche intérieur, à 180 mm de l'avant).
-4. Découper la **porte basse** : 2 ouvertures 140 × 140 pour les grilles d'aération.
-5. Peindre l'intérieur (côtés, dos, dessous du dessus, étagères) en blanc mat lessivable, 2 couches. Vernir les chants des étagères et le fond.
+3. Peindre l'intérieur (côtés, dos, dessous du dessus, étagères) en blanc mat lessivable, 2 couches. Vernir les chants des étagères et le fond.
 
 ## 3.2 Caisson
 
@@ -60,13 +58,12 @@ Hauteurs du **dessus des tasseaux** (depuis le sol) :
 3. **Colonne PE Ø20** dans le coin arrière gauche : pompe → té avec vanne de **by-pass** (retour direct dans la cuve) → passage sous S1 jusqu'au coin gauche → colonne. À chaque niveau, té vers une **nourrice PE Ø16** le long du côté gauche, avec **une vanne par tube** puis un coude vers le bouchon d'entrée.
 4. **Test à l'eau claire** (sans électronique, pompe branchée directement) pendant 24 h : aucune goutte au fond, film d'eau régulier dans chaque tube, aucun débordement aux entrées. Régler les vannes (≈ 1 L/min en A, 1,5–2 L/min en B, mesuré au verre doseur à la sortie pendant 15 s).
 
-## 3.6 Éclairage et ventilation
+## 3.6 Éclairage
 
 1. Visser les **barres LED A1** sous l'étagère S2 et les **LED A2** sous S3, réparties sur toute la surface.
 2. Suspendre la **LED B** sous le dessus avec les suspentes à cliquet (position de départ : bas des LED à ≈ 2010 mm du sol).
 3. Monter les **drivers LED** dans la zone technique (sur le dos, à gauche), câbles par l'encoche centrale arrière.
-4. Visser les **2 ventilateurs** sous le dessus, en extraction (soufflant vers le haut), avec les grilles sur le dessus.
-5. Poser les **grilles d'aération** dans la porte basse.
+4. Façade ouverte : pas de portes ni de ventilateurs. Orienter l'armoire pour que la lumière ne gêne pas (voir [§ 1.5](01-conception.md)).
 
 ## 3.7 Électronique
 
@@ -77,4 +74,3 @@ Voir [§ 4](04-electronique-et-firmware.md) pour le câblage détaillé.
 3. Plonger la **DS18B20** et la **sonde EC** dans la cuve (loin de la pompe), poser le **capteur de retour** sous la sortie de la descente.
 4. Poser la **sonde de fuite** au point bas du bac de rétention.
 5. Fixer la **sonde SHT31** sur le côté gauche à ≈ 1650 mm du sol (zone B, à l'abri de l'éclairage direct).
-6. Poser les **portes** et le joint EPDM.

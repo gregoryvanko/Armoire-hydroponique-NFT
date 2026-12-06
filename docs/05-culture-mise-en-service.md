@@ -7,8 +7,8 @@
 3. **Détecteur de fuite** : mouiller la sonde → alarme `FUITE`, pompe forcée à l'arrêt. Sécher, acquitter.
 4. **Calibration de la cuve** : relever la distance sonar cuve pleine (niveau max 160 mm d'eau) et cuve vide (fond), les saisir dans « Cuve » sur le tableau de bord.
 5. **Sonde EC** : contrôle avec la solution 1413 µS/cm (même procédure que HydroponX).
-6. **230 V** : brancher pompe, drivers et ventilateurs sur les relais. Contrôler les horaires d'éclairage et la ventilation pendant une journée complète.
-7. **Contrôle thermique** : avec toutes les LED allumées depuis 2 h, la température de l'air (zone B) doit rester sous 26–27 °C. Sinon, baisser les variateurs ou augmenter la ventilation.
+6. **230 V** : brancher pompe et drivers LED sur les relais 1 à 3. Contrôler les horaires d'éclairage pendant une journée complète.
+7. **Contrôle thermique** : avec toutes les LED allumées depuis 2 h, la température de l'air (zone B) doit rester sous 26–27 °C. Sinon, baisser les variateurs, aérer la pièce ou ajouter un petit ventilateur de brassage. Surveiller aussi l'humidité de la **pièce** (hygromètre) : elle reçoit toute l'eau évaporée.
 
 ## 5.2 Solution nutritive
 
@@ -47,7 +47,7 @@ Points de culture :
 | 2 × / semaine | pH, appoint, coup d'œil aux racines (blanches = OK, brunes et visqueuses = problème) |
 | Toutes les 2–3 semaines | renouvellement de la solution, nettoyage du filtre de la pompe |
 | Entre deux cultures | vider, nettoyer tubes et cuve (eau + peroxyde d'hydrogène dilué), rincer |
-| Tous les 2–3 mois | étalonner la sonde EC et le stylo pH, dépoussiérer ventilateurs et LED |
+| Tous les 2–3 mois | étalonner la sonde EC et le stylo pH, dépoussiérer les LED |
 
 ## 5.5 Dépannage
 
@@ -57,14 +57,14 @@ Points de culture :
 | Alarme `FUITE` | débordement d'un tube, raccord qui suinte, condensation | bouchons d'entrée, passe-paroi, collecteurs |
 | Eau qui déborde à l'entrée d'un tube | débit trop fort ou racines trop denses | fermer un peu la vanne, tailler les racines |
 | Salades qui montent en graines | trop chaud | température de l'air, baisser la LED A ou la photopériode |
-| Brûlures du bord des feuilles (salades) | air immobile, manque de calcium localement | ventilation, ajouter un petit ventilateur de brassage |
+| Brûlures du bord des feuilles (salades) | air immobile (pas de ventilateur), manque de calcium localement | ajouter un petit ventilateur clipsable (relais 4 libre), baisser un peu l'EC |
 | EC qui monte vite | évaporation forte | appoint à l'eau claire |
 | Lumières éteintes en journée | alarme `HEURE_INCONNUE` | Wi-Fi au démarrage du Gateway |
 
 ## 5.6 Évolutions possibles
 
 - **Mesure de pH automatique** : une sonde pH analogique avec carte d'isolation sur le Module Capteur, un ID CAN supplémentaire (0x108). Plus cher et demande un étalonnage mensuel.
-- **Remplissage automatique** : petite pompe 12 V depuis un bidon placé à côté de l'armoire, sur un 5e relais (module 8 relais), commandée par l'automate quand le niveau passe sous un seuil.
+- **Remplissage automatique** : petite pompe 12 V depuis un bidon placé à côté de l'armoire, sur le relais 4 resté libre, commandée par l'automate quand le niveau passe sous un seuil.
 - **Sonar à zone morte courte** pour une cuve plus haute (≈ 25 L utiles).
-- **Variation des ventilateurs** (PWM par MOSFET) pour réduire le bruit.
+- **Ventilateur de brassage** sur le relais 4 si l'air immobile pose problème (brûlures de bord de feuille, oïdium).
 - **Horloge temps réel DS3231** pour que les lumières suivent leur horaire même après un redémarrage sans Wi-Fi.

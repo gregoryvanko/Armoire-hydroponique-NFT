@@ -63,16 +63,6 @@ for x in (40, W - 80):
 boite("caisson", "Peinture intérieure (dos)", T, W - T, P.Z_INT_BAS, P.Z_INT_HAUT, T, T + 1, BLANC)
 boite("caisson", "Bac de rétention", T, W - T, P.Z_INT_BAS, P.Z_INT_BAS + 12, T + 1, FACE_AVANT_COTES, "#cfd8dc")
 
-# ── Portes ────────────────────────────────────────────────────────────────────
-yb0, yb1 = P.PORTE_BAS
-boite("portes", "Porte basse", 0, W, yb0, yb1, FACE_AVANT_COTES, D, BOIS_CLAIR)
-for xg in (180, 520):
-    boite("portes", "Grille d'aération", xg, xg + 150, yb0 + 250, yb0 + 400, D - 1, D + 2, "#555555")
-yh0, yh1 = P.PORTE_HAUT
-lp = (W - 3) / 2
-boite("portes", "Porte haute gauche", 0, lp, yh0, yh1, FACE_AVANT_COTES, D, BOIS_CLAIR)
-boite("portes", "Porte haute droite", W - lp, W, yh0, yh1, FACE_AVANT_COTES, D, BOIS_CLAIR)
-
 # ── Étagères et tasseaux ──────────────────────────────────────────────────────
 for nom, zg in P.ETAGERES.items():
     y_milieu = zg - P.PENTE / 2 - T / 2
@@ -148,25 +138,21 @@ boite("technique", "Sonar JSN-SR04T", xi(560), xi(610), P.Z_S1 - T - 30, P.Z_S1 
 b = P.BOITIER
 boite("technique", "Boîtier électronique IP65", xi(0), xi(b["ep"]), b["z0"], b["z1"], zi(b["y1"]), zi(b["y0"]), "#eceff1")
 boite("technique", "Drivers LED", xi(115), xi(245), 170, 260, zi(P.ID), zi(P.ID - 60), "#78909c")
-boite("technique", "Alimentations 5 V / 12 V", xi(115), xi(245), 80, 150, zi(P.ID), zi(P.ID - 60), "#78909c")
+boite("technique", "Alimentation 5 V", xi(115), xi(245), 80, 150, zi(P.ID), zi(P.ID - 60), "#78909c")
 boite("technique", "Détecteur de fuite", xi(150), xi(190), P.Z_INT_BAS + 12, P.Z_INT_BAS + 15, zi(330), zi(300), ELEC)
 boite("technique", "Sonde SHT31 (air)", xi(3), xi(17), 1660, 1700, zi(200), zi(180), ELEC)
 
-# ── Éclairage et ventilation ──────────────────────────────────────────────────
+# ── Éclairage ─────────────────────────────────────────────────────────────────
 for (y0, y1), nom in ((P.LED_A1, "LED A1 ≈ 40 W"), (P.LED_A2, "LED A2 ≈ 40 W"), (P.LED_B, "LED B ≈ 65–80 W")):
     for k in range(3):
         z0 = P.JEU_AVANT + 30 + k * 95
         boite("lumiere", nom, xi(60), xi(P.IW - 60), y0 + 5, y1 - 5, zi(z0 + 60), zi(z0), LED, emissif=True)
-for xv in P.VENTILO_X:
-    boite("lumiere", "Ventilateur 120 mm", xi(xv - 60), xi(xv + 60), P.Z_INT_HAUT - 25, P.Z_INT_HAUT, zi(240), zi(120),
-          "#37474f")
 
 GROUPES = {
-    "portes": "Portes",
     "plafond": "Dessus de l'armoire",
     "cote_droit": "Côté droit",
     "plantes": "Plantes",
-    "lumiere": "Éclairage et ventilation",
+    "lumiere": "Éclairage",
     "eau": "Circuit d'eau",
     "technique": "Zone technique",
 }
@@ -199,7 +185,7 @@ padding:6px 10px;font-size:13px;pointer-events:none;display:none}
 <canvas id="c"></canvas>
 <div class="panel">
   <h1>Armoire hydroponique NFT</h1>
-  <div class="sub">850 × 395 × 2150 mm · maquette générée depuis les plans</div>
+  <div class="sub">850 × 380 × 2150 mm · façade ouverte · maquette générée depuis les plans</div>
   <div class="label">Vues</div>
   <div class="views" id="views"></div>
   <div class="label">Afficher</div>
@@ -270,14 +256,14 @@ function placer() {
 }
 const VUES = {
   'Perspective': {t: 0.6, p: 1.32, r: 5200, c: [DIM.w / 2, DIM.h / 2, DIM.d / 2], cacher: []},
-  'Face': {t: 0, p: Math.PI / 2, r: 5600, c: [DIM.w / 2, DIM.h / 2, DIM.d / 2], cacher: ['portes']},
-  'Côté': {t: Math.PI / 2, p: Math.PI / 2, r: 5600, c: [DIM.w / 2, DIM.h / 2, DIM.d / 2], cacher: ['portes', 'cote_droit']},
+  'Face': {t: 0, p: Math.PI / 2, r: 5600, c: [DIM.w / 2, DIM.h / 2, DIM.d / 2], cacher: []},
+  'Côté': {t: Math.PI / 2, p: Math.PI / 2, r: 5600, c: [DIM.w / 2, DIM.h / 2, DIM.d / 2], cacher: ['cote_droit']},
   'Dessus': {t: 0, p: 0.0001, r: 4200, c: [DIM.w / 2, 0, DIM.d / 2], cacher: ['plafond', 'lumiere']},
   'Arrière': {t: Math.PI + 0.5, p: 1.3, r: 5200, c: [DIM.w / 2, DIM.h / 2, DIM.d / 2], cacher: []},
-  'Zone B': {t: 0.45, p: 1.2, r: 2300, c: [DIM.w / 2, 1650, DIM.d / 2], cacher: ['portes']},
-  'Zone A': {t: -0.45, p: 1.25, r: 2500, c: [DIM.w / 2, 950, DIM.d / 2], cacher: ['portes']},
-  'Technique': {t: 0.5, p: 1.15, r: 2100, c: [DIM.w / 2, 280, DIM.d / 2], cacher: ['portes']},
-  'Ouverte': {t: 0.6, p: 1.32, r: 5200, c: [DIM.w / 2, DIM.h / 2, DIM.d / 2], cacher: ['portes', 'cote_droit']},
+  'Zone B': {t: 0.45, p: 1.2, r: 2300, c: [DIM.w / 2, 1650, DIM.d / 2], cacher: []},
+  'Zone A': {t: -0.45, p: 1.25, r: 2500, c: [DIM.w / 2, 950, DIM.d / 2], cacher: []},
+  'Technique': {t: 0.5, p: 1.15, r: 2100, c: [DIM.w / 2, 280, DIM.d / 2], cacher: []},
+  'Écorché': {t: 0.6, p: 1.32, r: 5200, c: [DIM.w / 2, DIM.h / 2, DIM.d / 2], cacher: ['cote_droit']},
 };
 const visible = {};
 Object.keys(GROUPES).forEach(function (g) { visible[g] = true; });
