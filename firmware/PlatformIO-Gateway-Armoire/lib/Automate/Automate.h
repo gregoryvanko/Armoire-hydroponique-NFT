@@ -3,8 +3,9 @@
 // Automate de l'armoire hydroponique NFT.
 //
 // Logique pure (sans Arduino) : à partir des dernières mesures et de l'heure,
-// calcule l'état voulu des quatre sorties (pompe, lumière zone A, lumière
-// zone B, ventilation) et les alarmes. Le programme principal se contente de
+// calcule l'état voulu des trois sorties (pompe, lumière zone A, lumière
+// zone B) et les alarmes. L'armoire n'a ni portes ni ventilateurs : l'air et
+// l'humidité sont seulement surveillés (alarmes), pas pilotés. Le programme principal se contente de
 // fournir les entrées et d'appliquer les états aux relais.
 //
 // Cette séparation permet de tester toute la logique sur PC
@@ -19,8 +20,7 @@ enum Sortie : uint8_t {
   POMPE       = 0,
   LUMIERE_A   = 1,  // zone A : salades et basilic (niveaux A1 et A2)
   LUMIERE_B   = 2,  // zone B : tomates naines et petits pois nains
-  VENTILATION = 3,
-  NB_SORTIES  = 4
+  NB_SORTIES  = 3
 };
 
 // Mode d'une sortie : automatique, ou forcée par l'utilisateur (MQTT / web).
@@ -34,6 +34,7 @@ enum Alarme : uint8_t {
   ALARME_PAS_DE_RETOUR  = 1 << 2,  // pompe en marche mais pas de retour → pompe coupée, à acquitter
   ALARME_TEMP_HAUTE     = 1 << 3,  // air trop chaud (information)
   ALARME_HEURE_INCONNUE = 1 << 4,  // heure non synchronisée : lumières éteintes
+  ALARME_HUM_HAUTE      = 1 << 5,  // air trop humide (information : aérer la pièce)
 };
 
 // ── Réglages (modifiables depuis le tableau de bord, enregistrés en NVS) ─────
@@ -49,11 +50,9 @@ struct Reglages {
   uint16_t pompeMarcheMin = 15;
   uint16_t pompeArretMin  = 0;
 
-  // Ventilation : seuils de mise en marche hors période d'éclairage,
-  // et purge périodique (minutes de marche au début de chaque heure).
-  float   ventTempMax  = 26.0f;  // °C
-  float   ventHumMax   = 75.0f;  // %HR
-  uint8_t ventPurgeMin = 10;     // 0 → pas de purge
+  // Seuils d'alarme de l'air (pas de ventilation : information seulement)
+  float tempMax = 28.0f;  // °C
+  float humMax  = 80.0f;  // %HR
 
   // Sécurités
   uint8_t  niveauMinPct = 15;   // % de remplissage sous lequel la pompe est coupée
@@ -106,20 +105,17 @@ public:
 
 private:
   bool pompeAuto(const Entrees& e);
-  bool ventilationAuto(const Entrees& e, bool lumiere);
   void majAlarmes(const Entrees& e);
 
   Reglages _reg;
-  Mode     _mode[NB_SORTIES] = {Mode::Auto, Mode::Auto, Mode::Auto, Mode::Auto};
-  bool     _etat[NB_SORTIES] = {false, false, false, false};
+  Mode     _mode[NB_SORTIES] = {Mode::Auto, Mode::Auto, Mode::Auto};
+  bool     _etat[NB_SORTIES] = {false, false, false};
   uint8_t  _alarmes          = ALARME_AUCUNE;
   bool     _acquitterDemande = false;
 
   bool     _cycleDemarre   = false;
   uint32_t _cycleDebutMs   = 0;  // début du cycle marche/arrêt de la pompe
   uint32_t _pompeDepuisMs  = 0;  // dernier démarrage effectif de la pompe
-  bool     _ventTemp       = false;  // hystérésis ventilation
-  bool     _ventHum        = false;
 };
 
 }  // namespace armoire

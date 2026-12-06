@@ -184,72 +184,34 @@ void test_pas_de_retour() {
   TEST_ASSERT_FALSE(a.alarmes() & ALARME_PAS_DE_RETOUR);
 }
 
-// ── Ventilation ───────────────────────────────────────────────────────────────
-void test_ventilation_avec_lumiere() {
-  Automate a;
-  Reglages r;
-  r.ventPurgeMin = 0;
-  a.setReglages(r);
-  a.calculer(entreesNormales(12 * 60 + 30));
-  TEST_ASSERT_TRUE(a.etat(VENTILATION));
-  a.calculer(entreesNormales(23 * 60 + 30));
-  TEST_ASSERT_FALSE(a.etat(VENTILATION));
-}
-
-void test_ventilation_purge_nocturne() {
-  Automate a;  // ventPurgeMin = 10
-  a.calculer(entreesNormales(23 * 60 + 5));
-  TEST_ASSERT_TRUE(a.etat(VENTILATION));
-  a.calculer(entreesNormales(23 * 60 + 15));
-  TEST_ASSERT_FALSE(a.etat(VENTILATION));
-}
-
-void test_ventilation_temperature_hysteresis() {
-  Automate a;
-  Reglages r;
-  r.ventPurgeMin = 0;
-  a.setReglages(r);
-  Entrees e = entreesNormales(23 * 60 + 30);  // nuit
-  e.airTemp = 26.5f;
-  a.calculer(e);
-  TEST_ASSERT_TRUE(a.etat(VENTILATION));
-  e.airTemp = 25.5f;  // > 26 - 1 : reste en marche
-  a.calculer(e);
-  TEST_ASSERT_TRUE(a.etat(VENTILATION));
-  e.airTemp = 24.9f;
-  a.calculer(e);
-  TEST_ASSERT_FALSE(a.etat(VENTILATION));
-}
-
-void test_ventilation_humidite() {
-  Automate a;
-  Reglages r;
-  r.ventPurgeMin = 0;
-  a.setReglages(r);
-  Entrees e = entreesNormales(23 * 60 + 30);
-  e.airHum  = 80;
-  a.calculer(e);
-  TEST_ASSERT_TRUE(a.etat(VENTILATION));
-  e.airHum = 72;  // > 75 - 5
-  a.calculer(e);
-  TEST_ASSERT_TRUE(a.etat(VENTILATION));
-  e.airHum = 69;
-  a.calculer(e);
-  TEST_ASSERT_FALSE(a.etat(VENTILATION));
-}
-
+// ── Alarmes air ───────────────────────────────────────────────────────────────
 void test_alarme_temperature_haute() {
-  Automate a;
+  Automate a;  // tempMax = 28
   Entrees e = entreesNormales(12 * 60);
-  e.airTemp = 30.5f;  // ≥ 26 + 4
+  e.airTemp = 28.5f;
   a.calculer(e);
   TEST_ASSERT_TRUE(a.alarmes() & ALARME_TEMP_HAUTE);
-  e.airTemp = 28.5f;  // ≥ 30 - 2 : reste
+  e.airTemp = 26.5f;  // ≥ 28 - 2 : reste
   a.calculer(e);
   TEST_ASSERT_TRUE(a.alarmes() & ALARME_TEMP_HAUTE);
-  e.airTemp = 27.5f;
+  e.airTemp = 25.5f;
   a.calculer(e);
   TEST_ASSERT_FALSE(a.alarmes() & ALARME_TEMP_HAUTE);
+  TEST_ASSERT_TRUE(a.etat(POMPE));  // information seulement
+}
+
+void test_alarme_humidite_haute() {
+  Automate a;  // humMax = 80
+  Entrees e = entreesNormales(12 * 60);
+  e.airHum  = 85;
+  a.calculer(e);
+  TEST_ASSERT_TRUE(a.alarmes() & ALARME_HUM_HAUTE);
+  e.airHum = 77;  // ≥ 80 - 5 : reste
+  a.calculer(e);
+  TEST_ASSERT_TRUE(a.alarmes() & ALARME_HUM_HAUTE);
+  e.airHum = 74;
+  a.calculer(e);
+  TEST_ASSERT_FALSE(a.alarmes() & ALARME_HUM_HAUTE);
 }
 
 int main(int, char**) {
@@ -267,10 +229,7 @@ int main(int, char**) {
   RUN_TEST(test_niveau_bas_avec_hysteresis);
   RUN_TEST(test_niveau_inconnu_ne_bloque_pas);
   RUN_TEST(test_pas_de_retour);
-  RUN_TEST(test_ventilation_avec_lumiere);
-  RUN_TEST(test_ventilation_purge_nocturne);
-  RUN_TEST(test_ventilation_temperature_hysteresis);
-  RUN_TEST(test_ventilation_humidite);
   RUN_TEST(test_alarme_temperature_haute);
+  RUN_TEST(test_alarme_humidite_haute);
   return UNITY_END();
 }

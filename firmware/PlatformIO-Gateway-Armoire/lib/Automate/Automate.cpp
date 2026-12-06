@@ -3,10 +3,9 @@
 namespace armoire {
 
 // Hystérésis (évite les marche/arrêt répétés autour d'un seuil)
-static constexpr float HYST_TEMP     = 1.0f;  // °C
+static constexpr float HYST_TEMP     = 2.0f;  // °C
 static constexpr float HYST_HUM      = 5.0f;  // %HR
 static constexpr float HYST_NIVEAU   = 5.0f;  // %
-static constexpr float TEMP_ALARME   = 4.0f;  // alarme à ventTempMax + 4 °C
 static constexpr uint32_t MINUTE_MS  = 60000UL;
 
 void Automate::setMode(Sortie s, Mode m) {
@@ -49,12 +48,17 @@ void Automate::majAlarmes(const Entrees& e) {
     if (assezLongtemps && mesureRecente) _alarmes |= ALARME_PAS_DE_RETOUR;
   }
 
-  // Température haute (information)
+  // Air trop chaud ou trop humide (information)
   if (e.airValide) {
-    if (e.airTemp >= _reg.ventTempMax + TEMP_ALARME) {
+    if (e.airTemp >= _reg.tempMax) {
       _alarmes |= ALARME_TEMP_HAUTE;
-    } else if (e.airTemp < _reg.ventTempMax + TEMP_ALARME - 2 * HYST_TEMP) {
+    } else if (e.airTemp < _reg.tempMax - HYST_TEMP) {
       _alarmes &= (uint8_t)~ALARME_TEMP_HAUTE;
+    }
+    if (e.airHum >= _reg.humMax) {
+      _alarmes |= ALARME_HUM_HAUTE;
+    } else if (e.airHum < _reg.humMax - HYST_HUM) {
+      _alarmes &= (uint8_t)~ALARME_HUM_HAUTE;
     }
   }
 
@@ -79,26 +83,6 @@ bool Automate::pompeAuto(const Entrees& e) {
   return phase < (uint32_t)_reg.pompeMarcheMin * MINUTE_MS;
 }
 
-bool Automate::ventilationAuto(const Entrees& e, bool lumiere) {
-  if (e.airValide) {
-    if (e.airTemp >= _reg.ventTempMax) _ventTemp = true;
-    else if (e.airTemp < _reg.ventTempMax - HYST_TEMP) _ventTemp = false;
-
-    if (e.airHum >= _reg.ventHumMax) _ventHum = true;
-    else if (e.airHum < _reg.ventHumMax - HYST_HUM) _ventHum = false;
-  }
-
-  // Purge : les ventPurgeMin premières minutes de chaque heure
-  bool purge = false;
-  if (_reg.ventPurgeMin > 0) {
-    uint16_t minuteHeure = (e.minuteJour >= 0) ? (uint16_t)(e.minuteJour % 60)
-                                               : (uint16_t)((e.ms / MINUTE_MS) % 60);
-    purge = minuteHeure < _reg.ventPurgeMin;
-  }
-
-  return lumiere || _ventTemp || _ventHum || purge;
-}
-
 void Automate::calculer(const Entrees& e) {
   majAlarmes(e);
 
@@ -108,15 +92,11 @@ void Automate::calculer(const Entrees& e) {
   autoEtat[LUMIERE_B] = dansPlage(e.minuteJour, _reg.lumiereBDebut, _reg.lumiereBDuree);
   autoEtat[POMPE]     = pompeAuto(e);
 
-  // Modes manuels (appliqués d'abord aux lumières : la ventilation en dépend)
+  // Modes manuels
   bool nouveau[NB_SORTIES];
   for (uint8_t i = 0; i < NB_SORTIES; i++) {
-    if (i == VENTILATION) continue;
     nouveau[i] = (_mode[i] == Mode::Auto) ? autoEtat[i] : (_mode[i] == Mode::ForceOn);
   }
-  autoEtat[VENTILATION] = ventilationAuto(e, nouveau[LUMIERE_A] || nouveau[LUMIERE_B]);
-  nouveau[VENTILATION]  = (_mode[VENTILATION] == Mode::Auto) ? autoEtat[VENTILATION]
-                                                             : (_mode[VENTILATION] == Mode::ForceOn);
 
   // Sécurité : la pompe est coupée en cas de fuite, niveau bas ou absence de
   // retour, même en mode forcé.

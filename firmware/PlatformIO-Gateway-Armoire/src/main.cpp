@@ -4,8 +4,8 @@
 //  - ESPConnect (bibliothèque HydroponX) gère le Wi-Fi, MQTT, l'OTA et le
 //    serveur web ;
 //  - les mesures reçues sur le bus CAN (eau, air, fuite) sont publiées sur MQTT ;
-//  - l'automate (lib/Automate) pilote localement les quatre relais : pompe,
-//    lumière zone A, lumière zone B, ventilation. L'armoire continue donc de
+//  - l'automate (lib/Automate) pilote localement trois relais : pompe,
+//    lumière zone A, lumière zone B. L'armoire continue donc de
 //    fonctionner si le broker MQTT est indisponible ;
 //  - chaque sortie peut être forcée (ON / OFF) ou remise en AUTO par MQTT ou
 //    depuis le tableau de bord (http://<ip>/) ;
@@ -36,7 +36,6 @@ RelayController relais[armoire::NB_SORTIES] = {
     RelayController(CONFIG_PIN_RELAY_POMPE, CONFIG_RELAY_ACTIVE_LOW),
     RelayController(CONFIG_PIN_RELAY_LUMIERE_A, CONFIG_RELAY_ACTIVE_LOW),
     RelayController(CONFIG_PIN_RELAY_LUMIERE_B, CONFIG_RELAY_ACTIVE_LOW),
-    RelayController(CONFIG_PIN_RELAY_VENTILATION, CONFIG_RELAY_ACTIVE_LOW),
 };
 
 // ── Dernières mesures reçues ──────────────────────────────────────────────────
@@ -82,17 +81,16 @@ static void chargerConfig() {
   r.lumiereBDuree  = p.getUShort("bDur", r.lumiereBDuree);
   r.pompeMarcheMin = p.getUShort("pOn", r.pompeMarcheMin);
   r.pompeArretMin  = p.getUShort("pOff", r.pompeArretMin);
-  r.ventTempMax    = p.getFloat("vTMax", r.ventTempMax);
-  r.ventHumMax     = p.getFloat("vHMax", r.ventHumMax);
-  r.ventPurgeMin   = p.getUChar("vPurge", r.ventPurgeMin);
+  r.tempMax        = p.getFloat("tMax", r.tempMax);
+  r.humMax         = p.getFloat("hMax", r.humMax);
   r.niveauMinPct   = p.getUChar("nMin", r.niveauMinPct);
   p.end();
   automate.setReglages(r);
   Serial.printf("[Config] Cuve haut=%.1fcm bas=%.1fcm | Lumière A %u+%umin, B %u+%umin | "
-                "Pompe %u/%umin | Vent %.1f°C %.0f%% purge %umin | Niveau min %u%%\n",
+                "Pompe %u/%umin | Alarmes air %.1f°C %.0f%% | Niveau min %u%%\n",
                 niveauHaut, niveauBas, r.lumiereADebut, r.lumiereADuree, r.lumiereBDebut,
-                r.lumiereBDuree, r.pompeMarcheMin, r.pompeArretMin, r.ventTempMax,
-                r.ventHumMax, r.ventPurgeMin, r.niveauMinPct);
+                r.lumiereBDuree, r.pompeMarcheMin, r.pompeArretMin, r.tempMax,
+                r.humMax, r.niveauMinPct);
 }
 
 static bool enregistrerCuve(float haut, float bas) {
@@ -113,8 +111,8 @@ static bool enregistrerReglages(const Reglages& r) {
   bool ok = p.putUShort("aDeb", r.lumiereADebut) && p.putUShort("aDur", r.lumiereADuree) &&
             p.putUShort("bDeb", r.lumiereBDebut) && p.putUShort("bDur", r.lumiereBDuree) &&
             p.putUShort("pOn", r.pompeMarcheMin) && p.putUShort("pOff", r.pompeArretMin) &&
-            p.putFloat("vTMax", r.ventTempMax) && p.putFloat("vHMax", r.ventHumMax) &&
-            p.putUChar("vPurge", r.ventPurgeMin) && p.putUChar("nMin", r.niveauMinPct);
+            p.putFloat("tMax", r.tempMax) && p.putFloat("hMax", r.humMax) &&
+            p.putUChar("nMin", r.niveauMinPct);
   p.end();
   if (ok) automate.setReglages(r);
   return ok;
@@ -172,6 +170,7 @@ static String texteAlarmes(uint8_t a) {
   ajouter(armoire::ALARME_NIVEAU_BAS, "NIVEAU_BAS");
   ajouter(armoire::ALARME_PAS_DE_RETOUR, "PAS_DE_RETOUR");
   ajouter(armoire::ALARME_TEMP_HAUTE, "TEMP_HAUTE");
+  ajouter(armoire::ALARME_HUM_HAUTE, "HUM_HAUTE");
   ajouter(armoire::ALARME_HEURE_INCONNUE, "HEURE_INCONNUE");
   return s;
 }
@@ -221,8 +220,8 @@ static String construireEtat() {
   j += String(r.lumiereADebut) + "," + String(r.lumiereADuree) + ",";
   j += String(r.lumiereBDebut) + "," + String(r.lumiereBDuree) + ",";
   j += String(r.pompeMarcheMin) + "," + String(r.pompeArretMin) + ",";
-  j += String(r.ventTempMax, 1) + "," + String(r.ventHumMax, 0) + ",";
-  j += String(r.ventPurgeMin) + "," + String(r.niveauMinPct) + "]}";
+  j += String(r.tempMax, 1) + "," + String(r.humMax, 0) + ",";
+  j += String(r.niveauMinPct) + "]}";
   return j;
 }
 
@@ -386,20 +385,19 @@ static void traiterCuve(uint32_t clientId, const String& args) {
   diffuserEtat();
 }
 
-// "reglages:aDeb:aDur:bDeb:bDur:pOn:pOff:tMax:hMax:purge:nMin" (minutes, °C, %)
+// "reglages:aDeb:aDur:bDeb:bDur:pOn:pOff:tMax:hMax:nMin" (minutes, °C, %)
 static void traiterReglages(uint32_t clientId, const String& args) {
-  float v[10];
-  if (lireValeurs(args, v, 10) != 10) return repondreConfig(clientId, "reg", false, "Format invalide");
+  float v[9];
+  if (lireValeurs(args, v, 9) != 9) return repondreConfig(clientId, "reg", false, "Format invalide");
   for (uint8_t i = 0; i < 4; i++)
     if (v[i] < 0 || v[i] > 1440) return repondreConfig(clientId, "reg", false, "Horaire hors limites");
   if (v[4] < 0 || v[4] > 720 || v[5] < 0 || v[5] > 720)
     return repondreConfig(clientId, "reg", false, "Cycle de pompe hors limites (0 à 720 min)");
   if (v[5] > 0 && v[4] == 0)
     return repondreConfig(clientId, "reg", false, "Durée de marche nulle : la pompe ne tournerait jamais");
-  if (v[6] < 10 || v[6] > 40) return repondreConfig(clientId, "reg", false, "Température max hors limites (10 à 40 °C)");
+  if (v[6] < 10 || v[6] > 45) return repondreConfig(clientId, "reg", false, "Température max hors limites (10 à 45 °C)");
   if (v[7] < 30 || v[7] > 100) return repondreConfig(clientId, "reg", false, "Humidité max hors limites (30 à 100 %)");
-  if (v[8] < 0 || v[8] > 59) return repondreConfig(clientId, "reg", false, "Purge hors limites (0 à 59 min)");
-  if (v[9] < 0 || v[9] > 90) return repondreConfig(clientId, "reg", false, "Niveau minimum hors limites (0 à 90 %)");
+  if (v[8] < 0 || v[8] > 90) return repondreConfig(clientId, "reg", false, "Niveau minimum hors limites (0 à 90 %)");
 
   Reglages r      = automate.reglages();
   r.lumiereADebut = (uint16_t)v[0] % 1440;
@@ -408,10 +406,9 @@ static void traiterReglages(uint32_t clientId, const String& args) {
   r.lumiereBDuree = (uint16_t)v[3];
   r.pompeMarcheMin = (uint16_t)v[4];
   r.pompeArretMin  = (uint16_t)v[5];
-  r.ventTempMax    = v[6];
-  r.ventHumMax     = v[7];
-  r.ventPurgeMin   = (uint8_t)v[8];
-  r.niveauMinPct   = (uint8_t)v[9];
+  r.tempMax        = v[6];
+  r.humMax         = v[7];
+  r.niveauMinPct   = (uint8_t)v[8];
   if (!enregistrerReglages(r)) return repondreConfig(clientId, "reg", false, "Erreur d'écriture en mémoire");
   repondreConfig(clientId, "reg", true, "Réglages enregistrés");
   diffuserEtat();

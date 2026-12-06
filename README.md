@@ -5,25 +5,25 @@ Elle est pilotée par deux ESP32 sur le modèle de [HydroponX](https://github.co
 
 | | |
 |---|---|
-| Encombrement | **850 × 395 × 2150 mm** (L × P × H) |
+| Encombrement | **850 × 380 × 2150 mm** (L × P × H), façade ouverte, sans portes ni ventilateurs |
 | Niveaux | 2 niveaux salades/basilic (tubes Ø80) + 1 niveau tomates/pois (tubes Ø100) |
 | Capacité | 18 salades, 5 basilics, 3 tomates micro-naines, ≈ 15 pieds de pois nains |
 | Cuve | ≈ 30 L (≈ 18 L utiles) |
 | Éclairage | ≈ 40 W + 40 W + 65–80 W LED, 16 h/jour |
-| Consommation | ≈ 3,5 kWh/jour (≈ 25 €/mois) |
-| Budget matériel | ≈ 900 à 1500 € |
+| Consommation | ≈ 3,4 kWh/jour (≈ 24 €/mois) |
+| Budget matériel | ≈ 800 à 1300 € |
 
-| Perspective | Portes et côté retirés | Zone B |
+| Perspective | Côté retiré | Zone B |
 |---|---|---|
-| ![Perspective](docs/3d/vues/vue-perspective.png) | ![Ouverte](docs/3d/vues/vue-ouverte.png) | ![Zone B](docs/3d/vues/vue-zone-b.png) |
+| ![Perspective](docs/3d/vues/vue-perspective.png) | ![Écorché](docs/3d/vues/vue-ecorche.png) | ![Zone B](docs/3d/vues/vue-zone-b.png) |
 
-**Maquette 3D interactive** : ouvrir [`docs/3d/index.html`](docs/3d/index.html) dans un navigateur (vues prédéfinies, rotation, zoom, masquage des portes, du côté, des plantes…). Toutes les vues exportées sont dans [`docs/3d/vues/`](docs/3d/vues/).
+**Maquette 3D interactive** : ouvrir [`docs/3d/index.html`](docs/3d/index.html) dans un navigateur (vues prédéfinies, rotation, zoom, masquage du côté, des plantes, de l'éclairage…). Toutes les vues exportées sont dans [`docs/3d/vues/`](docs/3d/vues/).
 
 ## Contenu du dépôt
 
 | Dossier / fichier | Contenu |
 |---|---|
-| [`docs/01-conception.md`](docs/01-conception.md) | Choix de conception et calculs : zones, hauteurs, débit, pompe, éclairage, ventilation, nutriments, consommation |
+| [`docs/01-conception.md`](docs/01-conception.md) | Choix de conception et calculs : zones, hauteurs, débit, pompe, éclairage, air et humidité sans ventilation, nutriments, consommation |
 | [`docs/02-liste-materiel.md`](docs/02-liste-materiel.md) | Liste de matériel avec quantités et prix indicatifs |
 | [`docs/03-montage.md`](docs/03-montage.md) | Montage pas à pas : caisson, étagères, gouttières, circuit d'eau, éclairage |
 | [`docs/04-electronique-et-firmware.md`](docs/04-electronique-et-firmware.md) | Câblage, firmware, topics MQTT, logique de l'automate, tableau de bord |
@@ -32,7 +32,7 @@ Elle est pilotée par deux ESP32 sur le modèle de [HydroponX](https://github.co
 | [`docs/3d/`](docs/3d/) | Maquette 3D (three.js) générée par [`plans/generer_3d.py`](plans/generer_3d.py), et 9 vues PNG |
 | [`firmware/HydroponX`](firmware/) | Sous-module git vers HydroponX (bibliothèques partagées) |
 | [`firmware/PlatformIO-Capteur-Armoire`](firmware/PlatformIO-Capteur-Armoire) | Module Capteur : eau (HydroponX) + air + fuite |
-| [`firmware/PlatformIO-Gateway-Armoire`](firmware/PlatformIO-Gateway-Armoire) | Module Gateway : 4 relais, automate local, MQTT, tableau de bord |
+| [`firmware/PlatformIO-Gateway-Armoire`](firmware/PlatformIO-Gateway-Armoire) | Module Gateway : 3 relais (+1 libre), automate local, MQTT, tableau de bord |
 
 ### Plans
 
@@ -68,7 +68,8 @@ Ce projet est une **conception sur papier, non encore construite**. Les points �
 - **Une seule solution nutritive** pour quatre cultures : compromis à EC 1400–1600 µS/cm, défavorable aux tomates.
 - **Hauteur très comptée** : trois niveaux dans 2,09 m intérieurs laissent 12 à 18 cm entre les plantes et les LED.
 - **Petite cuve** (≈ 18 L utiles), imposée par la zone morte du sonar JSN-SR04T repris de HydroponX : appoint tous les 3 à 5 jours.
-- **Calculs basés sur des valeurs moyennes** (besoins en lumière, débit, évapotranspiration, efficacité des LED) tirées de la littérature horticole générale, pas de mesures sur prototype. Prévoir d'ajuster débits, hauteurs de LED et ventilation à la mise en route.
+- **Calculs basés sur des valeurs moyennes** (besoins en lumière, débit, évapotranspiration, efficacité des LED) tirées de la littérature horticole générale, pas de mesures sur prototype. Prévoir d'ajuster débits, hauteurs de LED et aération de la pièce à la mise en route.
+- **Façade ouverte, sans ventilateurs** : la chaleur des LED et de la pompe (≈ 190 W) et 3 à 6 L d'eau évaporée par jour partent dans la pièce, qui doit être aérée ou déshumidifiée. L'air de l'armoire n'est plus brassé (risque de brûlures de bord de feuille et d'oïdium) et la lumière éclaire la pièce. Température et humidité sont surveillées par alarme, plus régulées.
 - **Prix indicatifs non vérifiés produit par produit.**
 - **Firmware non compilé pour ESP32 ni testé sur carte** : l'automate est couvert par des tests unitaires sur PC, le reste a seulement été vérifié syntaxiquement (voir [§ 4.7](docs/04-electronique-et-firmware.md#47-ce-qui-a-été-vérifié-et-ce-qui-ne-la-pas-été)).
 - **Le 230 V** doit être câblé ou contrôlé par une personne qualifiée.
