@@ -19,15 +19,17 @@
 <text x="80.0" y="520.0" font-size="26" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif" font-weight="bold">B · Extrémités d'un tube (coupe longitudinale)</text>
 <rect x="180.0" y="620.0" width="500.0" height="80.0" stroke="#455a64" fill="#e3e8eb" stroke-width="2" />
 <rect x="160.0" y="615.0" width="20.0" height="90.0" stroke="#455a64" fill="#b0bec5" stroke-width="2" />
-<rect x="680.0" y="615.0" width="20.0" height="90.0" stroke="#455a64" fill="#b0bec5" stroke-width="2" />
+<rect x="655.0" y="615.0" width="70.0" height="90.0" stroke="#455a64" fill="#b0bec5" stroke-width="2" />
+<polygon points="725.0,705.0 795.0,705.0 795.0,659.0 725.0,615.0" stroke="#455a64" fill="#b0bec5" stroke-width="2" />
+<rect x="795.0" y="662.0" width="70.0" height="40.0" stroke="#455a64" fill="#e3e8eb" stroke-width="1.5" />
 <line x1="180.0" y1="696.0" x2="680.0" y2="696.0" stroke="#1d6fb8" stroke-width="4" />
 <line x1="100.0" y1="635.0" x2="160.0" y2="635.0" stroke="#1d6fb8" stroke-width="5" marker-end="url(#fl)"/>
 <text x="90.0" y="580.0" font-size="17" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif">Entrée PE 16 (raccord cannelé + joint)</text>
-<rect x="700.0" y="686.0" width="70.0" height="14.0" stroke="#455a64" fill="#e3e8eb" stroke-width="1.5" />
-<text x="700.0" y="735.0" font-size="17" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif">Sortie au ras du fond : trou Ø25 dans le bouchon,</text>
-<text x="700.0" y="758.0" font-size="17" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif">raccord passe-paroi Ø25 → manchon Ø32 vers collecteur</text>
-<rect x="330.0" y="600.0" width="51.0" height="30.0" stroke="#333" fill="#fff" stroke-width="1.5" stroke-dasharray="4 3"/>
-<text x="355.0" y="590.0" font-size="16" text-anchor="middle" fill="#000" style="font-family:Helvetica,Arial,sans-serif">pot Ø51</text>
+<text x="640.0" y="735.0" font-size="17" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif">Sortie : manchon + réduction EXCENTRÉE → Ø40,</text>
+<text x="640.0" y="758.0" font-size="17" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif">partie plate EN BAS (fond au même niveau)</text>
+<text x="640.0" y="781.0" font-size="17" text-anchor="start" fill="#b3261e" style="font-family:Helvetica,Arial,sans-serif">réduction centrée = 20–30 mm d'eau stagnante</text>
+<rect x="430.0" y="600.0" width="51.0" height="30.0" stroke="#333" fill="#fff" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="455.0" y="590.0" font-size="16" text-anchor="middle" fill="#000" style="font-family:Helvetica,Arial,sans-serif">pot Ø51</text>
 <text x="430.0" y="735.0" font-size="17" text-anchor="middle" fill="#1d6fb8" style="font-family:Helvetica,Arial,sans-serif">film d'eau 2–5 mm</text>
 <text x="80.0" y="840.0" font-size="26" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif" font-weight="bold">C · Points de vigilance</text>
 <text x="80.0" y="890.0" font-size="19" text-anchor="start" fill="#000" style="font-family:Helvetica,Arial,sans-serif">1. Fixer l'armoire au mur (équerre anti-basculement en haut) : 2,15 m de haut pour 0,4 m de profondeur.</text>

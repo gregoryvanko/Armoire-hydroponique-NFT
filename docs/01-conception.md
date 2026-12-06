@@ -49,7 +49,7 @@ Si tu préfères des tomates cerises « normales », il faut renoncer à un nive
 ## 1.3 Circuit NFT
 
 ### Gouttières
-- Tubes PVC d'évacuation : **Ø80 en zone A** (Ø75 convient si c'est ce que vend ton magasin), **Ø100 en zone B** (diamètre courant en France ; en Belgique le Ø110 est plus répandu et convient aussi, les plans gardent alors 10 mm de moins en hauteur), longueur 700 mm entre bouchons.
+- Tubes PVC d'évacuation : **Ø80 en zone A** (Ø75 convient si c'est ce que vend ton magasin), **Ø100 en zone B** (diamètre courant en France ; en Belgique le Ø110 est plus répandu et convient aussi, les plans gardent alors 10 mm de moins en hauteur), longueur 600 mm. Entrée par un bouchon, sortie par un manchon et une **réduction excentrée vers du PVC Ø40** (partie plate en bas, pour que l'eau ne stagne pas).
 - **Pente 2 %** : 16 mm de dénivelé sur la longueur de l'étagère (818 mm). Le côté gauche (entrée) est plus haut. La pente est donnée par les tasseaux d'appui (le tasseau droit est 16 mm plus bas), les tubes sont posés à plat sur l'étagère.
 - Trous : Ø51 pour pots 2" (salades, basilic, pois), Ø76 pour pots 3" (tomates). Entre-axes : [plan 03](../plans/03-vues-de-dessus.svg).
 

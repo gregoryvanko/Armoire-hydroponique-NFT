@@ -21,12 +21,12 @@ L'armoire est ouverte sur l'avant : pas de portes, de charnières, de poignées 
 
 | # | Article | Qté | Spécification | Prix indicatif |
 |---|---|---|---|---|
-| 8 | Tube PVC évacuation Ø80 (ou Ø75) | 2 × 2 m | 4 tubes de 700 mm | 17–25 € |
-| 9 | Bouchons Ø80 (ou Ø75) | 8 | à emboîter | 10–17 € |
-| 10 | Tube PVC Ø100 | 1 × 2 m | 2 tubes de 700 mm | 10–15 € |
-| 11 | Bouchons Ø100 | 4 | | 8–12 € |
-| 12 | Tube PVC Ø40 + 3 tés + 1 coude 45° + 3 bouchons | 2 × 2 m | collecteurs et descente | 20–30 € |
-| 13 | Raccords passe-paroi Ø25 (joint) + manchons Ø32 courts | 6 | sorties des tubes | 15–23 € |
+| 8 | Tube PVC évacuation Ø80 (ou Ø75) | 2 × 2 m | 4 tubes de 600 mm | 17–25 € |
+| 9 | Bouchons Ø80 (ou Ø75) | 4 | à emboîter, côté entrée | 5–9 € |
+| 10 | Tube PVC Ø100 | 1 × 2 m | 2 tubes de 600 mm | 10–15 € |
+| 11 | Bouchons Ø100 | 2 | côté entrée | 4–6 € |
+| 12 | Tube PVC Ø40 + 9 tés 87°30 + 1 coude 45° + 3 bouchons | 2 × 2 m | collecteurs (2 tés par niveau) et descente (1 té par niveau) | 30–45 € |
+| 13 | Manchons Ø80 (4) et Ø100 (2) + réductions **excentrées** M/F 80 × 40 (4) et 100 × 40 (2) | 6 + 6 | sorties des tubes, partie plate en bas | 30–50 € |
 | 14 | Tuyau PE Ø20 | 3 m | colonne d'alimentation | 5 € |
 | 15 | Tuyau PE Ø16 + tés, coudes, raccords cannelés | 5 m + lot | nourrices | 15–20 € |
 | 16 | Vannes 16 mm | 7 | 6 tubes + by-pass | 12–20 € |
@@ -35,7 +35,7 @@ L'armoire est ouverte sur l'avant : pas de portes, de charnières, de poignées 
 | 19 | Pots filets 2" et 3" | 24 + 5 | | 10–15 € |
 | 20 | Cubes de laine de roche ou billes d'argile | lot | germination et maintien | 10–15 € |
 | 21 | Scies cloches Ø51 et Ø76 | 1 + 1 | pour les trous de pots | 15–25 € |
-| | **Sous-total eau** | | | **≈ 195–300 €** |
+| | **Sous-total eau** | | | **≈ 210–330 €** |
 
 ## 2.3 Éclairage
 
@@ -82,11 +82,11 @@ L'armoire est ouverte sur l'avant : pas de portes, de charnières, de poignées 
 | Poste | Fourchette |
 |---|---|
 | Menuiserie | 165–240 € |
-| Circuit d'eau | 195–300 € |
+| Circuit d'eau | 210–330 € |
 | Éclairage | 210–430 € |
 | Électronique | 125–200 € |
 | Culture | 85–120 € |
-| **Total** | **≈ 780–1290 €** |
+| **Total** | **≈ 795–1320 €** |
 
 Le poste le plus variable est l'éclairage : des barres LED d'entrée de gamme divisent la facture par deux, mais leur efficacité réelle est souvent plus basse qu'annoncé, ce qui oblige à les pousser plus fort (plus de chaleur, plus de consommation).
 

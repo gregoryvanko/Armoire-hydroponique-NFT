@@ -11,7 +11,7 @@ Elle est pilotée par deux ESP32 sur le modèle de [HydroponX](https://github.co
 | Cuve | ≈ 30 L (≈ 18 L utiles) |
 | Éclairage | ≈ 40 W + 40 W + 65–80 W LED, 16 h/jour |
 | Consommation | ≈ 3,4 kWh/jour (≈ 24 €/mois) |
-| Budget matériel | ≈ 780 à 1290 € |
+| Budget matériel | ≈ 795 à 1320 € |
 
 | Perspective | Côté retiré | Zone B |
 |---|---|---|

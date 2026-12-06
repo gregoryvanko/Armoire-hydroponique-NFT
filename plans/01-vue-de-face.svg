@@ -40,49 +40,52 @@
 <polygon points="456.0,850.0 1274.0,866.0 1274.0,881.0 456.0,865.0" stroke="#8a5a2b" fill="#f3e3c8" stroke-width="1.5" />
 <rect x="455.0" y="865.0" width="22.0" height="44.0" stroke="#8a5a2b" fill="#f3e3c8" stroke-width="1" />
 <rect x="1253.0" y="881.0" width="22.0" height="44.0" stroke="#8a5a2b" fill="#f3e3c8" stroke-width="1" />
-<polygon points="500.0,1760.9 1200.0,1774.6 1200.0,1694.6 500.0,1680.9" stroke="#455a64" fill="#e3e8eb" stroke-width="2" />
+<polygon points="500.0,1760.9 1100.0,1772.6 1100.0,1692.6 500.0,1680.9" stroke="#455a64" fill="#e3e8eb" stroke-width="2" />
 <rect x="480.0" y="1677.9" width="20.0" height="86.0" stroke="#455a64" fill="#b0bec5" stroke-width="1.2" />
-<rect x="1200.0" y="1691.6" width="20.0" height="86.0" stroke="#455a64" fill="#b0bec5" stroke-width="1.2" />
-<line x1="500.0" y1="1756.9" x2="1200.0" y2="1770.6" stroke="#1d6fb8" stroke-width="3" />
-<rect x="562.5" y="1674.6" width="50.0" height="56.0" stroke="#555" fill="#fff" stroke-width="1" stroke-dasharray="4 3"/>
-<ellipse cx="587.5" cy="1589.6" rx="55" ry="85.0" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.2" opacity="0.8"/>
-<rect x="737.5" y="1678.0" width="50.0" height="56.0" stroke="#555" fill="#fff" stroke-width="1" stroke-dasharray="4 3"/>
-<ellipse cx="762.5" cy="1593.0" rx="55" ry="85.0" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.2" opacity="0.8"/>
-<rect x="912.5" y="1681.4" width="50.0" height="56.0" stroke="#555" fill="#fff" stroke-width="1" stroke-dasharray="4 3"/>
-<ellipse cx="937.5" cy="1596.4" rx="55" ry="85.0" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.2" opacity="0.8"/>
-<rect x="1087.5" y="1684.9" width="50.0" height="56.0" stroke="#555" fill="#fff" stroke-width="1" stroke-dasharray="4 3"/>
-<ellipse cx="1112.5" cy="1599.9" rx="55" ry="85.0" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.2" opacity="0.8"/>
+<rect x="1075.0" y="1689.6" width="70.0" height="86.0" stroke="#455a64" fill="#b0bec5" stroke-width="1.2" />
+<polygon points="1145.0,1772.6 1200.0,1772.6 1200.0,1729.6 1145.0,1689.6" stroke="#455a64" fill="#b0bec5" stroke-width="1.2" />
+<line x1="500.0" y1="1756.9" x2="1100.0" y2="1768.6" stroke="#1d6fb8" stroke-width="3" />
+<rect x="550.0" y="1674.3" width="50.0" height="56.0" stroke="#555" fill="#fff" stroke-width="1" stroke-dasharray="4 3"/>
+<ellipse cx="575.0" cy="1589.3" rx="55" ry="85.0" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.2" opacity="0.8"/>
+<rect x="700.0" y="1677.3" width="50.0" height="56.0" stroke="#555" fill="#fff" stroke-width="1" stroke-dasharray="4 3"/>
+<ellipse cx="725.0" cy="1592.3" rx="55" ry="85.0" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.2" opacity="0.8"/>
+<rect x="850.0" y="1680.2" width="50.0" height="56.0" stroke="#555" fill="#fff" stroke-width="1" stroke-dasharray="4 3"/>
+<ellipse cx="875.0" cy="1595.2" rx="55" ry="85.0" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.2" opacity="0.8"/>
+<rect x="1000.0" y="1683.1" width="50.0" height="56.0" stroke="#555" fill="#fff" stroke-width="1" stroke-dasharray="4 3"/>
+<ellipse cx="1025.0" cy="1598.1" rx="55" ry="85.0" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.2" opacity="0.8"/>
 <text x="865.0" y="1486.0" font-size="20" text-anchor="middle" fill="#2e7d32" style="font-family:Helvetica,Arial,sans-serif" font-weight="bold">Niveau A1 · Salades</text>
 <circle cx="1255.0" cy="1755.6" r="20.0" stroke="#455a64" fill="#e3e8eb" stroke-width="1.5" />
-<line x1="1220.0" y1="1762.6" x2="1235.0" y2="1762.6" stroke="#455a64" stroke-width="6" />
-<polygon points="500.0,1315.9 1200.0,1329.6 1200.0,1249.6 500.0,1235.9" stroke="#455a64" fill="#e3e8eb" stroke-width="2" />
+<rect x="1200.0" y="1732.6" width="35.0" height="40.0" stroke="#455a64" fill="#e3e8eb" stroke-width="1.2" />
+<polygon points="500.0,1315.9 1100.0,1327.6 1100.0,1247.6 500.0,1235.9" stroke="#455a64" fill="#e3e8eb" stroke-width="2" />
 <rect x="480.0" y="1232.9" width="20.0" height="86.0" stroke="#455a64" fill="#b0bec5" stroke-width="1.2" />
-<rect x="1200.0" y="1246.6" width="20.0" height="86.0" stroke="#455a64" fill="#b0bec5" stroke-width="1.2" />
-<line x1="500.0" y1="1311.9" x2="1200.0" y2="1325.6" stroke="#1d6fb8" stroke-width="3" />
-<rect x="562.5" y="1229.6" width="50.0" height="56.0" stroke="#555" fill="#fff" stroke-width="1" stroke-dasharray="4 3"/>
-<ellipse cx="587.5" cy="1144.6" rx="55" ry="85.0" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.2" opacity="0.8"/>
-<rect x="737.5" y="1233.0" width="50.0" height="56.0" stroke="#555" fill="#fff" stroke-width="1" stroke-dasharray="4 3"/>
-<ellipse cx="762.5" cy="1148.0" rx="55" ry="85.0" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.2" opacity="0.8"/>
-<rect x="912.5" y="1236.4" width="50.0" height="56.0" stroke="#555" fill="#fff" stroke-width="1" stroke-dasharray="4 3"/>
-<ellipse cx="937.5" cy="1151.4" rx="55" ry="85.0" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.2" opacity="0.8"/>
-<rect x="1087.5" y="1239.9" width="50.0" height="56.0" stroke="#555" fill="#fff" stroke-width="1" stroke-dasharray="4 3"/>
-<ellipse cx="1112.5" cy="1154.9" rx="55" ry="85.0" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.2" opacity="0.8"/>
+<rect x="1075.0" y="1244.6" width="70.0" height="86.0" stroke="#455a64" fill="#b0bec5" stroke-width="1.2" />
+<polygon points="1145.0,1327.6 1200.0,1327.6 1200.0,1284.6 1145.0,1244.6" stroke="#455a64" fill="#b0bec5" stroke-width="1.2" />
+<line x1="500.0" y1="1311.9" x2="1100.0" y2="1323.6" stroke="#1d6fb8" stroke-width="3" />
+<rect x="550.0" y="1229.3" width="50.0" height="56.0" stroke="#555" fill="#fff" stroke-width="1" stroke-dasharray="4 3"/>
+<ellipse cx="575.0" cy="1144.3" rx="55" ry="85.0" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.2" opacity="0.8"/>
+<rect x="700.0" y="1232.3" width="50.0" height="56.0" stroke="#555" fill="#fff" stroke-width="1" stroke-dasharray="4 3"/>
+<ellipse cx="725.0" cy="1147.3" rx="55" ry="85.0" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.2" opacity="0.8"/>
+<rect x="850.0" y="1235.2" width="50.0" height="56.0" stroke="#555" fill="#fff" stroke-width="1" stroke-dasharray="4 3"/>
+<ellipse cx="875.0" cy="1150.2" rx="55" ry="85.0" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.2" opacity="0.8"/>
+<rect x="1000.0" y="1238.1" width="50.0" height="56.0" stroke="#555" fill="#fff" stroke-width="1" stroke-dasharray="4 3"/>
+<ellipse cx="1025.0" cy="1153.1" rx="55" ry="85.0" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.2" opacity="0.8"/>
 <text x="865.0" y="1041.0" font-size="20" text-anchor="middle" fill="#2e7d32" style="font-family:Helvetica,Arial,sans-serif" font-weight="bold">Niveau A2 · Basilic, Salades</text>
 <circle cx="1255.0" cy="1310.6" r="20.0" stroke="#455a64" fill="#e3e8eb" stroke-width="1.5" />
-<line x1="1220.0" y1="1317.6" x2="1235.0" y2="1317.6" stroke="#455a64" stroke-width="6" />
-<polygon points="500.0,850.9 1200.0,864.6 1200.0,764.6 500.0,750.9" stroke="#455a64" fill="#e3e8eb" stroke-width="2" />
+<rect x="1200.0" y="1287.6" width="35.0" height="40.0" stroke="#455a64" fill="#e3e8eb" stroke-width="1.2" />
+<polygon points="500.0,850.9 1100.0,862.6 1100.0,762.6 500.0,750.9" stroke="#455a64" fill="#e3e8eb" stroke-width="2" />
 <rect x="480.0" y="747.9" width="20.0" height="106.0" stroke="#455a64" fill="#b0bec5" stroke-width="1.2" />
-<rect x="1200.0" y="761.6" width="20.0" height="106.0" stroke="#455a64" fill="#b0bec5" stroke-width="1.2" />
-<line x1="500.0" y1="846.9" x2="1200.0" y2="860.6" stroke="#1d6fb8" stroke-width="3" />
-<rect x="579.5" y="745.2" width="75.0" height="68.0" stroke="#555" fill="#fff" stroke-width="1" stroke-dasharray="4 3"/>
-<ellipse cx="617.0" cy="615.2" rx="70" ry="130.0" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.2" opacity="0.8"/>
-<rect x="812.5" y="749.7" width="75.0" height="68.0" stroke="#555" fill="#fff" stroke-width="1" stroke-dasharray="4 3"/>
-<ellipse cx="850.0" cy="619.7" rx="70" ry="130.0" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.2" opacity="0.8"/>
-<rect x="1045.5" y="754.3" width="75.0" height="68.0" stroke="#555" fill="#fff" stroke-width="1" stroke-dasharray="4 3"/>
-<ellipse cx="1083.0" cy="624.3" rx="70" ry="130.0" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.2" opacity="0.8"/>
+<rect x="1075.0" y="759.6" width="70.0" height="106.0" stroke="#455a64" fill="#b0bec5" stroke-width="1.2" />
+<polygon points="1145.0,862.6 1200.0,862.6 1200.0,819.6 1145.0,759.6" stroke="#455a64" fill="#b0bec5" stroke-width="1.2" />
+<line x1="500.0" y1="846.9" x2="1100.0" y2="858.6" stroke="#1d6fb8" stroke-width="3" />
+<rect x="562.5" y="744.8" width="75.0" height="68.0" stroke="#555" fill="#fff" stroke-width="1" stroke-dasharray="4 3"/>
+<ellipse cx="600.0" cy="614.8" rx="70" ry="130.0" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.2" opacity="0.8"/>
+<rect x="762.5" y="748.7" width="75.0" height="68.0" stroke="#555" fill="#fff" stroke-width="1" stroke-dasharray="4 3"/>
+<ellipse cx="800.0" cy="618.7" rx="70" ry="130.0" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.2" opacity="0.8"/>
+<rect x="962.5" y="752.7" width="75.0" height="68.0" stroke="#555" fill="#fff" stroke-width="1" stroke-dasharray="4 3"/>
+<ellipse cx="1000.0" cy="622.7" rx="70" ry="130.0" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.2" opacity="0.8"/>
 <text x="865.0" y="446.0" font-size="20" text-anchor="middle" fill="#2e7d32" style="font-family:Helvetica,Arial,sans-serif" font-weight="bold">Niveau B · Pois nains, Tomates naines</text>
 <circle cx="1255.0" cy="845.6" r="20.0" stroke="#455a64" fill="#e3e8eb" stroke-width="1.5" />
-<line x1="1220.0" y1="852.6" x2="1235.0" y2="852.6" stroke="#455a64" stroke-width="6" />
+<rect x="1200.0" y="822.6" width="35.0" height="40.0" stroke="#455a64" fill="#e3e8eb" stroke-width="1.2" />
 <rect x="515.0" y="1330.0" width="700.0" height="30.0" stroke="#9a6b00" fill="#ffe680" stroke-width="1.5" />
 <text x="865.0" y="1375.0" font-size="16" text-anchor="middle" fill="#5d4300" style="font-family:Helvetica,Arial,sans-serif" font-weight="bold">LED A1 ≈ 40 W</text>
 <rect x="515.0" y="865.0" width="700.0" height="30.0" stroke="#9a6b00" fill="#ffe680" stroke-width="1.5" />

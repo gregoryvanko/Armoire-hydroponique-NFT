@@ -54,7 +54,7 @@ Points de culture :
 | Symptôme | Causes probables | Vérifier |
 |---|---|---|
 | Alarme `PAS_DE_RETOUR` | racines qui bouchent une sortie, tuyau déboîté, capteur de retour mal placé | sorties des tubes, nourrice, position du capteur |
-| Alarme `FUITE` | débordement d'un tube, raccord qui suinte, condensation | bouchons d'entrée, passe-paroi, collecteurs |
+| Alarme `FUITE` | débordement d'un tube, raccord qui suinte, condensation | bouchons d'entrée, manchons et réductions de sortie, collecteurs |
 | Eau qui déborde à l'entrée d'un tube | débit trop fort ou racines trop denses | fermer un peu la vanne, tailler les racines |
 | Salades qui montent en graines | trop chaud | température de l'air, baisser la LED A ou la photopériode |
 | Brûlures du bord des feuilles (salades) | air immobile (pas de ventilateur), manque de calcium localement | ajouter un petit ventilateur clipsable (relais 4 libre), baisser un peu l'EC |

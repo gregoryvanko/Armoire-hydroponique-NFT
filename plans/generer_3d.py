@@ -35,9 +35,11 @@ def boite(groupe, nom, x0, x1, y0, y1, z0, z1, couleur, rot=0.0, opacite=1.0, em
                        s=[abs(x1 - x0), abs(y1 - y0), abs(z1 - z0)], col=couleur, r=rot, o=opacite, e=emissif))
 
 
-def cylindre(groupe, nom, centre, rayon, longueur, axe, couleur, rot=0.0, opacite=1.0):
-    objets.append(dict(t="c", g=groupe, n=nom, c=list(centre), rad=rayon, l=longueur, ax=axe,
-                       col=couleur, r=rot, o=opacite))
+def cylindre(groupe, nom, centre, rayon, longueur, axe, couleur, rot=0.0, opacite=1.0, rayon2=None):
+    o = dict(t="c", g=groupe, n=nom, c=list(centre), rad=rayon, l=longueur, ax=axe, col=couleur, r=rot, o=opacite)
+    if rayon2 is not None:
+        o["rad2"] = rayon2          # cône excentré (fond plat), axe x, gros diamètre à gauche
+    objets.append(o)
 
 
 def ellipsoide(groupe, nom, centre, rayons, couleur):
@@ -83,13 +85,21 @@ for nom, niv in P.NIVEAUX.items():
     for (lab, pos, pot), yc in zip(niv["tubes"], ys):
         cy = y_tube_bas(zg, x_mid) + d / 2
         cylindre("eau", f"Tube {nom} Ø{d} · {lab}", (xi(x_mid), cy, zi(yc)), d / 2, P.TUBE_L, "x", PVC, rot=-ANGLE)
-        for xb in (P.TUBE_X0 - P.BOUCHON / 2, P.TUBE_X0 + P.TUBE_L + P.BOUCHON / 2):
-            cylindre("eau", "Bouchon", (xi(xb), y_tube_bas(zg, xb) + d / 2, zi(yc)), d / 2 + 3, P.BOUCHON, "x",
-                     PVC_GRIS)
-        # sortie vers le collecteur
-        xs0, xs1 = P.TUBE_X0 + P.TUBE_L + P.BOUCHON, P.RETOUR_X - 20
-        cylindre("eau", "Sortie Ø32", (xi((xs0 + xs1) / 2), y_tube_bas(zg, xs0) + 14, zi(yc)), 16, xs1 - xs0, "x",
-                 PVC_GRIS)
+        xb = P.TUBE_X0 - P.BOUCHON / 2
+        cylindre("eau", "Bouchon", (xi(xb), y_tube_bas(zg, xb) + d / 2, zi(yc)), d / 2 + 3, P.BOUCHON, "x", PVC_GRIS)
+        # sortie : manchon + réduction excentrée → Ø40 → té du collecteur
+        xe = P.TUBE_X0 + P.TUBE_L
+        xm = xe + P.MANCHON_L / 2 - 12
+        cylindre("eau", f"Manchon Ø{d}", (xi(xm), y_tube_bas(zg, xe) + d / 2, zi(yc)), d / 2 + 3, P.MANCHON_L + 25,
+                 "x", PVC_GRIS)
+        xr0 = xe + P.MANCHON_L
+        xr = xr0 + P.REDUC_L / 2
+        cylindre("eau", f"Réduction excentrée {d}/40", (xi(xr), y_tube_bas(zg, xe) + d / 2, zi(yc)), d / 2 + 3,
+                 P.REDUC_L, "x", PVC_GRIS, rayon2=P.D_SORTIE / 2 + 3)
+        xs0, xs1 = xr0 + P.REDUC_L, P.RETOUR_X - 20
+        cylindre("eau", "Sortie PVC Ø40", (xi((xs0 + xs1) / 2), y_tube_bas(zg, xe) + P.D_SORTIE / 2, zi(yc)),
+                 P.D_SORTIE / 2, xs1 - xs0, "x", PVC_GRIS)
+        cylindre("eau", "Té Ø40", (xi(P.RETOUR_X), y_tube_bas(zg, P.RETOUR_X) + 20, zi(yc)), 23, 70, "z", PVC_GRIS)
         # entrée depuis la nourrice
         cylindre("eau", "Entrée PE 16", (xi((P.COLONNE_X + P.TUBE_X0 - P.BOUCHON) / 2), y_tube_bas(zg, 0) + d - 15,
                                          zi(yc)), 8, P.TUBE_X0 - P.BOUCHON - P.COLONNE_X, "x", "#2c3e50")
@@ -230,6 +240,17 @@ OBJETS.forEach(function (o) {
     emissive: o.e ? new THREE.Color(o.col) : new THREE.Color('#000'), emissiveIntensity: o.e ? 0.8 : 0});
   let geo;
   if (o.t === 'b') geo = new THREE.BoxGeometry(o.s[0], o.s[1], o.s[2]);
+  else if (o.t === 'c' && o.rad2 !== undefined) {
+    // cône excentré : génératrice inférieure horizontale (réduction excentrée posée à plat)
+    geo = new THREE.CylinderGeometry(o.rad, o.rad2, o.l, 32);
+    const p = geo.attributes.position;
+    for (let i = 0; i < p.count; i++) {
+      const t = (o.l / 2 - p.getY(i)) / o.l;            // 0 côté gros diamètre, 1 côté petit
+      const rt = o.rad + (o.rad2 - o.rad) * t;
+      p.setX(i, p.getX(i) + (rt - o.rad));
+    }
+    geo.computeVertexNormals();
+  }
   else if (o.t === 'c') geo = new THREE.CylinderGeometry(o.rad, o.rad, o.l, 32);
   else geo = new THREE.SphereGeometry(1, 24, 16);
   const m = new THREE.Mesh(geo, mat);

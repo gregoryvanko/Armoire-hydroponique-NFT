@@ -32,9 +32,12 @@ ETAGERES = {                  # nom : z du dessus, côté gauche (entrée de l'e
 Z_S1, Z_S2, Z_S3 = ETAGERES.values()
 
 # ── Gouttières (tubes PVC) ────────────────────────────────────────────────────
-TUBE_L = 700
+TUBE_L = 600                  # raccourci de 700 à 600 pour loger manchon + réduction en sortie
 TUBE_X0 = 45                  # début du tube (intérieur, depuis le côté gauche)
-BOUCHON = 20
+BOUCHON = 20                  # bouchon d'entrée (côté gauche)
+MANCHON_L = 45                # manchon Ø80/Ø100 dépassant du tube, côté sortie
+REDUC_L = 55                  # réduction excentrée Ø80→40 / Ø100→40 (partie visible)
+D_SORTIE = 40
 DA, DB = 80, 100              # diamètres zone A / zone B
 Y_TUBES_A = [110, 285]        # axes des tubes A (depuis le bord avant des côtés)
 Y_TUBES_B = [110, 285]
@@ -44,9 +47,9 @@ def trous(n, pas=None, debut=None):
     debut = debut if debut is not None else pas / 2
     return [round(debut + i * pas, 1) for i in range(n)]
 
-TROUS_SALADE = trous(4)                     # 87.5, 262.5, 437.5, 612.5
-TROUS_BASILIC = trous(5, 140, 70)
-TROUS_TOMATE = [117, 350, 583]
+TROUS_SALADE = trous(4)                     # 75, 225, 375, 525
+TROUS_BASILIC = trous(5, 115, 70)          # 70 … 530
+TROUS_TOMATE = [100, 300, 500]
 TROUS_POIS = trous(6)
 NIVEAUX = {
     "A1": dict(z=Z_S1, d=DA, tubes=[("Salades", TROUS_SALADE, 50), ("Salades", TROUS_SALADE, 50)]),
@@ -223,7 +226,10 @@ def vue_face():
         za, zb = z_etagere(zg, x0), z_etagere(zg, x1)
         s.poly([(Xi(x0), Z(za)), (Xi(x1), Z(zb)), (Xi(x1), Z(zb + d)), (Xi(x0), Z(za + d))], C_PVC, C_PVC_F, 2)
         s.rect(Xi(x0 - BOUCHON), Z(za + d + 3), BOUCHON, d + 6, C_PVC, "#b0bec5", 1.2)
-        s.rect(Xi(x1), Z(zb + d + 3), BOUCHON, d + 6, C_PVC, "#b0bec5", 1.2)
+        xm, xr = x1 + MANCHON_L, x1 + MANCHON_L + REDUC_L
+        s.rect(Xi(x1 - 25), Z(zb + d + 3), 25 + MANCHON_L, d + 6, C_PVC, "#b0bec5", 1.2)
+        s.poly([(Xi(xm), Z(zb)), (Xi(xr), Z(zb)), (Xi(xr), Z(zb + D_SORTIE + 3)), (Xi(xm), Z(zb + d + 3))],
+               C_PVC, "#b0bec5", 1.2)
         s.line(Xi(x0), Z(za + 4), Xi(x1), Z(zb + 4), C_EAU, 3)  # film nutritif
         nomp, pos, pot = niv["tubes"][0]
         for p in pos:
@@ -237,7 +243,7 @@ def vue_face():
                f"Niveau {nom} · {', '.join(sorted(set(t[0] for t in niv['tubes'])))}", 20, "middle", C_PLANTE, True)
         # Collecteur Ø40 (vu en bout) et sortie
         s.circle(Xi(RETOUR_X), Z(z_etagere(zg, RETOUR_X) + 20), 20, C_PVC, C_PVC_F, 1.5)
-        s.line(Xi(x1 + BOUCHON), Z(zb + 12), Xi(RETOUR_X - 20), Z(zb + 12), C_PVC, 6)
+        s.rect(Xi(xr), Z(zb + D_SORTIE), RETOUR_X - 20 - xr, D_SORTIE, C_PVC, C_PVC_F, 1.2)
 
     # LED
     for (z0, z1), nom in ((LED_A1, "LED A1 ≈ 40 W"), (LED_A2, "LED A2 ≈ 40 W"), (LED_B, "LED B ≈ 65–80 W")):
@@ -385,14 +391,19 @@ def vues_dessus():
         for (lab, pos, pot), yc in zip(niv["tubes"], ys):
             s.rect(Xi(TUBE_X0), Yi(yc - d / 2), TUBE_L, d, C_PVC, C_PVC_F, 1.8)
             s.rect(Xi(TUBE_X0 - BOUCHON), Yi(yc - d / 2 - 3), BOUCHON, d + 6, C_PVC, "#b0bec5", 1)
-            s.rect(Xi(TUBE_X0 + TUBE_L), Yi(yc - d / 2 - 3), BOUCHON, d + 6, C_PVC, "#b0bec5", 1)
+            xe = TUBE_X0 + TUBE_L
+            s.rect(Xi(xe - 25), Yi(yc - d / 2 - 3), 25 + MANCHON_L, d + 6, C_PVC, "#b0bec5", 1)
+            s.poly([(Xi(xe + MANCHON_L), Yi(yc - d / 2 - 3)), (Xi(xe + MANCHON_L + REDUC_L), Yi(yc - D_SORTIE / 2 - 3)),
+                    (Xi(xe + MANCHON_L + REDUC_L), Yi(yc + D_SORTIE / 2 + 3)), (Xi(xe + MANCHON_L), Yi(yc + d / 2 + 3))],
+                   C_PVC, "#b0bec5", 1)
             for p in pos:
                 s.circle(Xi(TUBE_X0 + p), Yi(yc), (pot + 1) / 2, "#333", "#fff", 1.2)
             s.text(Xi(TUBE_X0 + TUBE_L / 2), Yi(yc) + d / 2 + 2 - 4, "", 1)
             s.text(Xi(TUBE_X0 + TUBE_L + 30), Yi(yc) - 8, "", 1)
             s.text(Xi(-12), Yi(yc) + 6, f"{lab} ({len(pos)})", 15, "end", C_PLANTE, True)
             # sortie vers collecteur
-            s.line(Xi(TUBE_X0 + TUBE_L + BOUCHON), Yi(yc), Xi(RETOUR_X - 20), Yi(yc), C_PVC, 5)
+            s.rect(Xi(xe + MANCHON_L + REDUC_L), Yi(yc - D_SORTIE / 2), RETOUR_X - 20 - (xe + MANCHON_L + REDUC_L),
+                   D_SORTIE, C_PVC, C_PVC_F, 1)
             # alimentation depuis la nourrice
             s.line(Xi(COLONNE_X), Yi(yc), Xi(TUBE_X0 - BOUCHON), Yi(yc), C_EAU, 3)
             s.circle(Xi(COLONNE_X + 3), Yi(yc), 5, C_EAU, "#fff", 1.5)
@@ -414,9 +425,9 @@ def vues_dessus():
         s.circle(Xi(COLONNE_X), Yi(COLONNE_Y), 10, C_EAU, C_EAU_F, 2)
         s.rect(Xi(RETOUR_X - 20), Yi(COLLECTEUR_Y[0]), 40, COLLECTEUR_Y[1] - COLLECTEUR_Y[0], C_PVC, C_PVC_F, 1.8)
         s.circle(Xi(RETOUR_X), Yi(RETOUR_Y), 20, C_PVC, "#90a4ae", 2)
-        s.text(Xi(IW) + 12, Yi(COLLECTEUR_Y[0] + 20), "Collecteur Ø40", 14, color=C_PVC)
+        s.text(Xi(IW) + 12, Yi(COLLECTEUR_Y[0] + 20), "Collecteur Ø40 (tés)", 14, color=C_PVC)
         s.text(Xi(IW) + 12, Yi(RETOUR_Y + 5), "Descente Ø40", 14, color=C_PVC)
-        s.text(Xi(IW) + 12, Yi(150), "Sortie Ø25 → Ø32", 14, color=C_PVC)
+        s.text(Xi(IW) + 12, Yi(150), "Réduction → Ø40", 14, color=C_PVC)
         s.text(Xi(COLONNE_X + 30), Yi(ID - 2), "Nourrice PE Ø16 + vannes", 14, color=C_EAU)
         s.text(Xi(410), Yi(ID - 2), "passage câbles", 12, "middle", C_BOIS)
         s.text(Xi(IW / 2), Yi(JEU_AVANT) - 6, "AVANT (jeu 40 mm pour l'air)", 14, "middle", "#00897b")
@@ -428,7 +439,7 @@ def vues_dessus():
                 s.cote_v(Yi(prev), Yi(yc), Xi(IW) + 220, None, f"{yc - prev}", 14, droite=True)
                 prev = yc
     s.cartouche("Vue de dessus : l'avant (façade ouverte) est en haut de chaque vue. Trous de pots Ø51 (pots 2\") et Ø76 (pots 3\").",
-                [f"Tubes : {TUBE_L} mm entre bouchons, posés à plat sur l'étagère inclinée. Trous cotés depuis l'extrémité côté entrée.",
+                [f"Tubes : {TUBE_L} mm, posés à plat sur l'étagère inclinée. Trous cotés depuis l'extrémité côté entrée.",
                  "2 tubes par niveau, 175 mm entre axes. Pois : 2 à 3 graines par pot."])
     s.save("03-vues-de-dessus.svg", impression=5)
 
@@ -604,15 +615,17 @@ def details():
     s.text(ox, oy - 40, "B · Extrémités d'un tube (coupe longitudinale)", 26, bold=True)
     s.rect(ox + 100, oy + 60, 500, 80, C_PVC, C_PVC_F, 2)
     s.rect(ox + 80, oy + 55, 20, 90, C_PVC, "#b0bec5", 2)
-    s.rect(ox + 600, oy + 55, 20, 90, C_PVC, "#b0bec5", 2)
+    s.rect(ox + 575, oy + 55, 70, 90, C_PVC, "#b0bec5", 2)
+    s.poly([(ox + 645, oy + 145), (ox + 715, oy + 145), (ox + 715, oy + 99), (ox + 645, oy + 55)], C_PVC, "#b0bec5", 2)
+    s.rect(ox + 715, oy + 102, 70, 40, C_PVC, C_PVC_F, 1.5)
     s.line(ox + 100, oy + 136, ox + 600, oy + 136, C_EAU, 4)
     s.line(ox + 20, oy + 75, ox + 80, oy + 75, C_EAU, 5, 'marker-end="url(#fl)"')
     s.text(ox + 10, oy + 20, "Entrée PE 16 (raccord cannelé + joint)", 17)
-    s.rect(ox + 620, oy + 126, 70, 14, C_PVC, C_PVC_F, 1.5)
-    s.text(ox + 620, oy + 175, "Sortie au ras du fond : trou Ø25 dans le bouchon,", 17)
-    s.text(ox + 620, oy + 198, "raccord passe-paroi Ø25 → manchon Ø32 vers collecteur", 17)
-    s.rect(ox + 250, oy + 40, 51, 30, "#333", "#fff", 1.5, 'stroke-dasharray="4 3"')
-    s.text(ox + 275, oy + 30, "pot Ø51", 16, "middle")
+    s.text(ox + 560, oy + 175, "Sortie : manchon + réduction EXCENTRÉE → Ø40,", 17)
+    s.text(ox + 560, oy + 198, "partie plate EN BAS (fond au même niveau)", 17)
+    s.text(ox + 560, oy + 221, "réduction centrée = 20–30 mm d'eau stagnante", 17, color=C_ELEC)
+    s.rect(ox + 350, oy + 40, 51, 30, "#333", "#fff", 1.5, 'stroke-dasharray="4 3"')
+    s.text(ox + 375, oy + 30, "pot Ø51", 16, "middle")
     s.text(ox + 350, oy + 175, "film d'eau 2–5 mm", 17, "middle", C_EAU)
 
     # C. Pièges et sécurité
