@@ -101,19 +101,19 @@ for nom, niv in P.NIVEAUX.items():
         # entrée depuis la nourrice
         cylindre("eau", "Entrée PE 16", (xi((P.COLONNE_X + P.TUBE_X0 - P.BOUCHON) / 2), y_tube_bas(zg, 0) + d - 15,
                                          zi(yc)), 8, P.TUBE_X0 - P.BOUCHON - P.COLONNE_X, "x", "#2c3e50")
-        for p in pos:
+        for i, p in enumerate(pos):
             xc = P.TUBE_X0 + p
             ytop = y_tube_bas(zg, xc) + d
             cylindre("plantes", "Pot", (xi(xc), ytop - 10, zi(yc)), pot / 2, 45, "y", "#333333")
             if lab.startswith("Tomates"):
-                ellipsoide("plantes", "Tomate micro-naine", (xi(xc), ytop + 140, zi(yc)), (95, 130, 85), "#4e8f3a")
-                for k in range(5):
+                ellipsoide("plantes", "Tomate naine", (xi(xc), ytop + 300, zi(yc)), (100, 290, 85), "#4e8f3a")
+                for k in range(8):
                     a = k * 1.3
-                    ellipsoide("plantes", "Tomate", (xi(xc) + 92 * math.cos(a), ytop + 90 + 22 * k,
-                                                    zi(yc) + 80 * math.sin(a)), (14, 14, 14), ROUGE)
+                    ellipsoide("plantes", "Tomate", (xi(xc) + 85 * math.cos(a), ytop + 150 + 45 * k,
+                                                    zi(yc) + 75 * math.sin(a)), (16, 16, 16), ROUGE)
             elif nom == "B":
-                ellipsoide("plantes", "Pois nain", (xi(xc), ytop + 110, zi(yc)), (45, 105, 45), "#7cc46a")
-            elif lab == "Basilic":
+                ellipsoide("plantes", "Pois", (xi(xc), ytop + 280, zi(yc)), (45, 270, 45), "#7cc46a")
+            elif lab == "Basilic" or (lab == "Salades + basilic" and i in (1, 2)):
                 ellipsoide("plantes", "Basilic", (xi(xc), ytop + 95, zi(yc)), (55, 90, 45), "#3f9b3f")
             else:
                 ellipsoide("plantes", "Salade", (xi(xc), ytop + 70, zi(yc)), (68, 70, 52), "#9fd36b")
@@ -127,12 +127,12 @@ for nom, niv in P.NIVEAUX.items():
 
 # Colonne d'alimentation et descente de retour
 c = P.CUVE
-y_col0, y_col1 = c["z1"] - 20, P.Z_S3 + 80
+y_col0, y_col1 = c["z1"] - 20, P.Z_S2 + 80
 cylindre("eau", "Colonne PE Ø20", (xi(P.COLONNE_X), (y_col0 + y_col1) / 2, zi(P.COLONNE_Y)), 10, y_col1 - y_col0, "y",
          "#2c3e50")
 cylindre("eau", "Liaison pompe → colonne", (xi((P.COLONNE_X + 320) / 2), y_col0, zi(P.COLONNE_Y)), 10, 320 - P.COLONNE_X,
          "x", "#2c3e50")
-y_ret0, y_ret1 = P.Z_S1 - T - 40, P.Z_S3 + 30
+y_ret0, y_ret1 = P.Z_S1 - T - 40, P.Z_S2 + 30
 cylindre("eau", "Descente retour Ø40", (xi(P.RETOUR_X), (y_ret0 + y_ret1) / 2, zi(P.RETOUR_Y)), 20, y_ret1 - y_ret0, "y",
          PVC_GRIS)
 
@@ -151,7 +151,7 @@ boite("technique", "Détecteur de fuite", xi(150), xi(190), P.Z_INT_BAS + 12, P.
 boite("technique", "Sonde SHT31 (air)", xi(3), xi(17), 1660, 1700, zi(200), zi(180), ELEC)
 
 # ── Éclairage ─────────────────────────────────────────────────────────────────
-for (y0, y1), nom in ((P.LED_A1, "LED A1 ≈ 40 W"), (P.LED_A2, "LED A2 ≈ 40 W"), (P.LED_B, "LED B ≈ 65–80 W")):
+for (y0, y1), nom in ((P.LED_A, "LED A ≈ 40 W"), (P.LED_B, "LED B ≈ 65–80 W")):
     for k in range(3):
         z0 = P.JEU_AVANT + 30 + k * 95
         boite("lumiere", nom, xi(60), xi(P.IW - 60), y0 + 5, y1 - 5, zi(z0 + 60), zi(z0), LED, emissif=True)
@@ -279,8 +279,8 @@ const VUES = {
   'Côté': {t: Math.PI / 2, p: Math.PI / 2, r: 5600, c: [DIM.w / 2, DIM.h / 2, DIM.d / 2], cacher: ['cote_droit']},
   'Dessus': {t: 0, p: 0.0001, r: 4200, c: [DIM.w / 2, 0, DIM.d / 2], cacher: ['plafond', 'lumiere']},
   'Arrière': {t: Math.PI + 0.5, p: 1.3, r: 5200, c: [DIM.w / 2, DIM.h / 2, DIM.d / 2], cacher: []},
-  'Zone B': {t: 0.45, p: 1.2, r: 2300, c: [DIM.w / 2, 1650, DIM.d / 2], cacher: []},
-  'Zone A': {t: -0.45, p: 1.25, r: 2500, c: [DIM.w / 2, 950, DIM.d / 2], cacher: []},
+  'Zone B': {t: 0.45, p: 1.2, r: 2700, c: [DIM.w / 2, 1450, DIM.d / 2], cacher: []},
+  'Zone A': {t: -0.45, p: 1.25, r: 1900, c: [DIM.w / 2, 720, DIM.d / 2], cacher: []},
   'Technique': {t: 0.5, p: 1.15, r: 2100, c: [DIM.w / 2, 280, DIM.d / 2], cacher: []},
   'Écorché': {t: 0.6, p: 1.32, r: 5200, c: [DIM.w / 2, DIM.h / 2, DIM.d / 2], cacher: ['cote_droit']},
 };

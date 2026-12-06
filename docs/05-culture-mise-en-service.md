@@ -29,10 +29,10 @@
 |---|---|---|---|
 | Salades compactes | cubes de laine de roche, 10–14 j | quand les racines dépassent de 4–5 cm sous le cube (le film d'eau est ≈ 4–5 cm sous le fond du pot) | 4–6 semaines après repiquage |
 | Basilic | cubes, 2–3 graines, 14–21 j | 3–4 feuilles vraies | en continu, pincer au-dessus d'une paire de feuilles |
-| Tomates micro-naines | cubes, 7–10 j | 4–6 feuilles, racines de 4–5 cm sous le cube, pots 2" | 1re récolte ≈ 10–12 semaines après semis |
-| Pois nains | directement en pot, 2–3 graines | — | ≈ 55 jours après semis (Tom Thumb selon [pepiniere.ca](https://www.pepiniere.ca/en/products/mc-pois-nain-tom-thumb-bio)) |
+| Tomates naines buissonnantes | cubes, 7–10 j | 4–6 feuilles, racines de 4–5 cm sous le cube, pots 2" | 1re récolte ≈ 10–12 semaines après semis |
+| Pois nains (Merveille de Kelvedon…) | directement en pot, 2–3 graines | — | ≈ 2 à 3 mois après semis selon la variété |
 
-**Échelonner les salades** : repiquer 2 ou 3 salades par semaine plutôt que 12 d'un coup. On récolte alors 2 à 3 salades par semaine en régime établi.
+**Échelonner les salades** : repiquer 1 salade par semaine plutôt que 4 d'un coup. On récolte alors environ 1 salade par semaine en régime établi.
 
 Points de culture :
 - **Tomates** : polliniser à la main (secouer les grappes fleuries ou utiliser une brosse à dents électrique) : il n'y a ni vent ni insectes. Tuteurer avec une ficelle attachée sous la LED B, remonter la LED au fur et à mesure.

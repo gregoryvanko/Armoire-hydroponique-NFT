@@ -25,11 +25,10 @@ ETAGERE_P = 325               # profondeur (40 mm libres à l'avant pour l'air)
 JEU_AVANT = ID - ETAGERE_P    # 40
 PENTE = 16                    # dénivelé gauche → droite sur la longueur (≈ 2 %)
 ETAGERES = {                  # nom : z du dessus, côté gauche (entrée de l'eau)
-    "S1 (zone technique / niveau A1)": 510,
-    "S2 (niveau A2)": 955,
-    "S3 (niveau B)": 1420,
+    "S1 (zone technique / niveau A)": 510,
+    "S2 (niveau B)": 955,
 }
-Z_S1, Z_S2, Z_S3 = ETAGERES.values()
+Z_S1, Z_S2 = ETAGERES.values()
 
 # ── Gouttières (tubes PVC) ────────────────────────────────────────────────────
 TUBE_L = 650                  # 650 : laisse la place au manchon + bague de réduction en sortie
@@ -54,17 +53,16 @@ TROUS_BASILIC = trous(5, 125, 75)          # 75 … 575
 TROUS_TOMATE = [110, 325, 540]
 TROUS_POIS = trous(6, 105, 60)             # 60 … 585
 NIVEAUX = {
-    "A1": dict(z=Z_S1, d=DA, tubes=[("Salades", TROUS_SALADE, 50), ("Salades", TROUS_SALADE, 50)]),
-    "A2": dict(z=Z_S2, d=DA, tubes=[("Salades", TROUS_SALADE, 50), ("Basilic", TROUS_BASILIC, 50)]),
-    "B": dict(z=Z_S3, d=DB, tubes=[("Tomates naines", TROUS_TOMATE, 50), ("Pois nains", TROUS_POIS, 50)]),
+    "A": dict(z=Z_S1, d=DA, tubes=[("Salades", TROUS_SALADE, 50), ("Basilic", TROUS_BASILIC, 50)]),
+    "B": dict(z=Z_S2, d=DB, tubes=[("Tomates naines", TROUS_TOMATE, 50), ("Pois nains", TROUS_POIS, 50)]),
 }
 
 # ── Éclairage, technique ───────────────────────────────────────────────────────
 LED_EP = 30
-LED_A1 = (Z_S2 - T - LED_EP, Z_S2 - T)       # sous l'étagère S2
-LED_A2 = (Z_S3 - T - LED_EP, Z_S3 - T)       # sous l'étagère S3
-LED_B = (2010, 2045)                         # suspendue, réglable 1900 → 2100
-LED_B_REGLAGE = (1900, 2100)
+LED_A = (Z_S2 - T - LED_EP, Z_S2 - T)        # sous l'étagère S2
+LED_B = (1850, 1885)                         # suspendue, réglable 1300 → 2100
+LED_B_REGLAGE = (1300, 2100)
+HP_A, HP_B = 170, 600                        # hauteur des plantes à maturité (dessin)
 CUVE = dict(x0=265, x1=815, y0=15, y1=355, z0=Z_INT_BAS, z1=Z_INT_BAS + 300)
 EAU_MAX, EAU_MIN = 160, 50                   # hauteurs d'eau dans la cuve
 BOITIER = dict(y0=60, y1=310, z0=150, z1=350, ep=100)
@@ -239,10 +237,10 @@ def vue_face():
             xc = x0 + p
             zt = z_etagere(zg, xc) + d
             s.rect(Xi(xc - pot / 2), Z(zt + 8), pot, 8 + d * 0.6, "#555", "#fff", 1, 'stroke-dasharray="4 3"')
-            hp = 170 if nom != "B" else 260
-            s.add(f'<ellipse cx="{Xi(xc):.1f}" cy="{Z(zt + 8 + hp / 2):.1f}" rx="{(55 if nom != "B" else 70)}" '
+            hp = HP_A if nom != "B" else HP_B
+            s.add(f'<ellipse cx="{Xi(xc):.1f}" cy="{Z(zt + 8 + hp / 2):.1f}" rx="{(55 if nom != "B" else 85)}" '
                   f'ry="{hp / 2:.1f}" fill="#c8e6c9" stroke="{C_PLANTE}" stroke-width="1.2" opacity="0.8"/>')
-        s.text(Xi(IW / 2), Z(z_etagere(zg, IW / 2) + d) - 12 - (300 if nom == "B" else 190),
+        s.text(Xi(IW / 2), Z(z_etagere(zg, IW / 2) + d) - 12 - (HP_B + 40 if nom == "B" else 190),
                f"Niveau {nom} · {', '.join(sorted(set(t[0] for t in niv['tubes'])))}", 20, "middle", C_PLANTE, True)
         # Collecteur Ø40 (vu en bout) et sortie
         s.circle(Xi(RETOUR_X), Z(zb + SORTIE_Z), 20, C_PVC, C_PVC_F, 1.5)
@@ -250,7 +248,7 @@ def vue_face():
         s.rect(Xi(xr), Z(zb + SORTIE_Z + D_SORTIE / 2), RETOUR_X - 20 - xr, D_SORTIE, C_PVC, C_PVC_F, 1.2)
 
     # LED
-    for (z0, z1), nom in ((LED_A1, "LED A1 ≈ 40 W"), (LED_A2, "LED A2 ≈ 40 W"), (LED_B, "LED B ≈ 65–80 W")):
+    for (z0, z1), nom in ((LED_A, "LED A ≈ 40 W"), (LED_B, "LED B ≈ 65–80 W")):
         s.rect(Xi(60), Z(z1), IW - 120, z1 - z0, C_LED, C_LED_F, 1.5)
         s.text(Xi(IW / 2), Z(z0) - 8 + (z1 - z0) / 2 + 8, nom, 16, "middle", "#5d4300", True)
     s.line(Xi(150), Z(Z_INT_HAUT), Xi(150), Z(LED_B[1]), "#555", 1, 'stroke-dasharray="3 3"')
@@ -258,11 +256,11 @@ def vue_face():
     s.text(Xi(IW - 140), Z(LED_B[1]) - 30, "suspentes réglables", 14, color="#555")
 
     # Colonne d'alimentation et descente de retour
-    s.line(Xi(COLONNE_X), Z(CUVE["z1"] - 20), Xi(COLONNE_X), Z(Z_S3 + 60), C_EAU, 5)
+    s.line(Xi(COLONNE_X), Z(CUVE["z1"] - 20), Xi(COLONNE_X), Z(Z_S2 + 60), C_EAU, 5)
     s.line(Xi(COLONNE_X), Z(CUVE["z1"] - 20), Xi(320), Z(CUVE["z1"] - 20), C_EAU, 5)
     s.line(Xi(320), Z(CUVE["z1"] - 20), Xi(320), Z(c["z0"] + 95), C_EAU, 5)
-    s.text(Xi(COLONNE_X) + 14, Z(Z_S3 + 40), "Colonne PE Ø20", 15, color=C_EAU)
-    s.line(Xi(RETOUR_X), Z(Z_S3 + 20), Xi(RETOUR_X), Z(Z_S1 - T - 40), C_PVC, 9, 'opacity="0.6"')
+    s.text(Xi(COLONNE_X) + 14, Z(Z_S2 + 40), "Colonne PE Ø20", 15, color=C_EAU)
+    s.line(Xi(RETOUR_X), Z(Z_S2 + 20), Xi(RETOUR_X), Z(Z_S1 - T - 40), C_PVC, 9, 'opacity="0.6"')
     s.line(Xi(RETOUR_X), Z(Z_S1 - T - 40), Xi(760), Z(CUVE["z1"] - 10), C_PVC, 9, 'opacity="0.6"')
     s.text(Xi(RETOUR_X) - 14, Z(Z_S2 + 200), "Retour PVC Ø40", 15, "end", C_PVC, rot=0)
 
@@ -276,8 +274,8 @@ def vue_face():
     s.cote_v(Z(0), Z(H), X(0) - 230, X(0), "2150 (extérieur)")
     # Cotes de niveau (depuis le sol), à gauche
     niveaux = [("Patins", PIEDS), ("Fond", Z_INT_BAS), ("S1 dessus (gauche)", Z_S1),
-               ("LED A1", LED_A1[0]), ("S2 dessus (gauche)", Z_S2), ("LED A2", LED_A2[0]),
-               ("S3 dessus (gauche)", Z_S3), ("LED B (réglable)", LED_B[0]), ("Plafond intérieur", Z_INT_HAUT)]
+               ("LED A", LED_A[0]), ("S2 dessus (gauche)", Z_S2),
+               ("LED B (réglable)", LED_B[0]), ("Plafond intérieur", Z_INT_HAUT)]
     for lab, z in niveaux:
         s.line(X(0) - 150, Z(z), X(0), Z(z), C_COTE, 0.6, 'stroke-dasharray="4 4"')
         s.text(X(0) - 155, Z(z) + 6, f"{lab} : {z}", 17, "end", C_COTE)
@@ -285,15 +283,15 @@ def vue_face():
     s.text(Xi(270), Z(Z_S1 - T) + 70, f"Pente {PENTE} mm sur {ETAGERE_L} mm ≈ 2 % (entrée à gauche, sortie à droite)",
            14, "middle", C_COTE)
     # Zones à droite
-    zones = [("Zone technique", Z_INT_BAS, Z_S1 - T), ("Zone A : niveau A1", Z_S1, Z_S2 - T),
-             ("Zone A : niveau A2", Z_S2, Z_S3 - T), ("Zone B", Z_S3, Z_INT_HAUT)]
+    zones = [("Zone technique", Z_INT_BAS, Z_S1 - T), ("Niveau A : salades, basilic", Z_S1, Z_S2 - T),
+             ("Niveau B : tomates, pois", Z_S2, Z_INT_HAUT)]
     for lab, z0, z1 in zones:
         s.cote_v(Z(z0), Z(z1), X(W) + 60, X(W), f"{z1 - z0}", 17, droite=True)
         s.text(X(W) + 95, Z((z0 + z1) / 2) + 6, lab, 19, bold=True)
 
     s.cartouche("Façade ouverte (sans portes). Hauteurs mesurées depuis le sol, côté gauche (côté entrée d'eau).",
                 ["Hachures : contreplaqué 15 mm. Bleu : eau. Jaune : éclairage. Rouge : électronique.",
-                 "Plantes dessinées à maturité indicative (salades ≈ 17 cm, tomates/pois nains ≈ 26 cm)."])
+                 "Plantes dessinées à maturité indicative (salades ≈ 17 cm, tomates et pois ≈ 60 cm)."])
     s.save("01-vue-de-face.svg")
 
 
@@ -332,12 +330,12 @@ def coupe_laterale():
         for (lab, pos, pot), yc in zip(niv["tubes"], ys):
             s.circle(Yi(yc), Z(niv["z"] + d / 2), d / 2, C_PVC, C_PVC_F, 2)
             s.rect(Yi(yc - pot / 2), Z(niv["z"] + d + 8), pot, 8 + d * 0.6, "#555", "#fff", 1, 'stroke-dasharray="4 3"')
-            hp = 170 if nom != "B" else 260
+            hp = HP_A if nom != "B" else HP_B
             s.add(f'<ellipse cx="{Yi(yc):.1f}" cy="{Z(niv["z"] + d + 8 + hp / 2):.1f}" rx="{48 if nom != "B" else 75}" '
                   f'ry="{hp / 2:.1f}" fill="#c8e6c9" stroke="{C_PLANTE}" stroke-width="1.2" opacity="0.8"/>')
         for yc in ys:
             s.text(Yi(yc), Z(niv["z"] + d / 2) + 6, f"Ø{d}", 15, "middle", C_PVC)
-    for (z0, z1) in (LED_A1, LED_A2, LED_B):
+    for (z0, z1) in (LED_A, LED_B):
         s.rect(Yi(JEU_AVANT + 15), Z(z1), ETAGERE_P - 30, z1 - z0, C_LED, C_LED_F, 1.5)
 
     # Air : convection naturelle par la façade ouverte
@@ -347,8 +345,8 @@ def coupe_laterale():
     s.text(Y(T) - 75, Z(1650 + 110), "air chaud", 15, "end", "#00897b")
     s.text(Y(T) - 75, Z(1650 - 80), "air frais", 15, "end", "#00897b")
     # Colonne et retour (derrière)
-    s.line(Yi(COLONNE_Y), Z(CUVE["z1"]), Yi(COLONNE_Y), Z(Z_S3 + 60), C_EAU, 4, 'opacity="0.5"')
-    s.line(Yi(RETOUR_Y), Z(Z_S3 + 20), Yi(RETOUR_Y), Z(Z_S1 - T - 40), C_PVC, 8, 'opacity="0.35"')
+    s.line(Yi(COLONNE_Y), Z(CUVE["z1"]), Yi(COLONNE_Y), Z(Z_S2 + 60), C_EAU, 4, 'opacity="0.5"')
+    s.line(Yi(RETOUR_Y), Z(Z_S2 + 20), Yi(RETOUR_Y), Z(Z_S1 - T - 40), C_PVC, 8, 'opacity="0.35"')
     s.text(Yi(ID) + 30, Z(Z_S2 + 300), "colonne PE Ø20 et retour Ø40", 15, color=C_PVC)
     s.text(Yi(ID) + 30, Z(Z_S2 + 278), "dans le coin arrière (gauche / droite)", 15, color=C_PVC)
 
@@ -358,8 +356,6 @@ def coupe_laterale():
     s.cote_h(Yi(0), Yi(JEU_AVANT), Z(Z_S1 - T) + 70, Z(Z_S1 - T), f"{JEU_AVANT}", 16, dessous=True)
     s.cote_h(Yi(JEU_AVANT), Yi(ID), Z(Z_S1 - T) + 70, Z(Z_S1 - T), f"Étagère {ETAGERE_P}", 16, dessous=True)
     for nom, niv in NIVEAUX.items():
-        if nom == "A2":
-            continue  # identique à A1
         ys = Y_TUBES_A if nom != "B" else Y_TUBES_B
         zc = niv["z"] - T - 25
         prev = 0
@@ -368,17 +364,17 @@ def coupe_laterale():
             prev = yc
     s.cote_v(Z(0), Z(H), Y(T) - 260, Y(T), "2150")
 
-    s.cartouche("Coupe verticale près du côté droit. Axes des tubes cotés depuis le bord avant des côtés (A2 = A1).",
+    s.cartouche("Coupe verticale près du côté droit. Axes des tubes cotés depuis le bord avant des côtés.",
                 ["Pas de portes ni de ventilateurs : l'air de la pièce entre par la façade et la chaleur des LED",
                  "s'évacue par convection naturelle (flèches vertes). Profondeur totale 380 mm (côtés 365 + dos 15)."])
     s.save("02-coupe-laterale.svg")
 
 
 # ═════════════════════════════════════════════════════════════════════════════
-# 3. Vues de dessus des trois niveaux (trous, colonne, collecteur)
+# 3. Vues de dessus des deux niveaux (trous, colonne, collecteur)
 # ═════════════════════════════════════════════════════════════════════════════
 def vues_dessus():
-    s = Svg(1150, 3 * 470 + 300, "1:5", "Vues de dessus des niveaux")
+    s = Svg(1150, len(NIVEAUX) * 470 + 300, "1:5", "Vues de dessus des niveaux")
     for k, (nom, niv) in enumerate(NIVEAUX.items()):
         OX, OY = 170, 80 + k * 470
         Xi = lambda x: OX + x
@@ -432,7 +428,7 @@ def vues_dessus():
         s.text(Xi(COLONNE_X + 30), Yi(ID - 2), "Nourrice PE Ø16 + vannes", 14, color=C_EAU)
         s.text(Xi(410), Yi(ID - 2), "passage câbles", 12, "middle", C_BOIS)
         s.text(Xi(IW / 2), Yi(JEU_AVANT) - 6, "AVANT (jeu 40 mm pour l'air)", 14, "middle", "#00897b")
-        if nom == "A1":
+        if nom == "A":
             s.cote_h(Xi(0), Xi(TUBE_X0), Yi(ID + 22), None, f"{TUBE_X0}", 14, dessous=True)
         if k == 0:
             prev = 0
@@ -452,7 +448,7 @@ PIECES = [  # nom, longueur, largeur, quantité
     ("Côté", H - PIEDS, ID, 2),
     ("Dos", H - PIEDS, W, 1),
     ("Dessus / fond", IW, ID, 2),
-    ("Étagère S1–S3", ETAGERE_L, ETAGERE_P, 3),
+    ("Étagère S1–S2", ETAGERE_L, ETAGERE_P, 2),
 ]
 
 def debit():
@@ -465,8 +461,7 @@ def debit():
         ("Panneau 2", [("Côté", 0, 0, LH, ID),
                        ("Dessus", 0, ID + K, ID, IW), ("Fond", ID + K, ID + K, ID, IW),
                        ("Étagère S1", 2 * (ID + K), ID + K, ETAGERE_P, ETAGERE_L),
-                       ("Étagère S2", 2 * (ID + K) + ETAGERE_P + K, ID + K, ETAGERE_P, ETAGERE_L),
-                       ("Étagère S3", 2 * (ID + K) + 2 * (ETAGERE_P + K), ID + K, ETAGERE_P, ETAGERE_L)]),
+                       ("Étagère S2", 2 * (ID + K) + ETAGERE_P + K, ID + K, ETAGERE_P, ETAGERE_L)]),
     ]
     pos = [(80, 80), (PL + 220, 80)]
     for (titre, pieces), (ox, oy) in zip(plans, pos):
@@ -485,7 +480,7 @@ def debit():
     s.text(ox, oy + 80 + len(PIECES) * 60 + 20, "Panneau 2 : dessus, fond et étagères coupés en travers (sans importance pour du contreplaqué). Trait de scie : 3 mm.", 32, color="#333")
     s.text(ox, oy + 80 + len(PIECES) * 60 + 70, "Si le magasin vend du 2500 × 1250, la disposition reste valable.", 32, color="#333")
     s.cartouche("Débit sur 2 panneaux 2440 × 1220 (format le plus courant). Faire couper en magasin si possible.",
-                ["Sans portes, tout tient dans 2 panneaux. Tasseaux d'appui (22 × 44) : 6 × 325 mm, achetés à part."], k=2.2)
+                ["Sans portes, tout tient dans 2 panneaux. Tasseaux d'appui (22 × 44) : 4 × 325 mm, achetés à part."], k=2.2)
     s.save("04-plan-de-debit.svg", impression=20)
 
 
@@ -513,7 +508,7 @@ def hydraulique():
     s.line(760, 870, 760, 910, C_EAU, 4, 'marker-end="url(#fl)"')
     s.line(160, 870, 160, 140, C_EAU, 8)
     s.text(140, 520, "Colonne PE Ø20", 19, "middle", C_EAU, rot=-90)
-    ys = {"B": 160, "A2": 400, "A1": 640}
+    ys = {"B": 250, "A": 560}
     for nom, niv in NIVEAUX.items():
         y = ys[nom]
         n = len(niv["tubes"])
@@ -537,7 +532,7 @@ def hydraulique():
     s.rect(880, 880, 50, 22, C_ELEC, "#fff", 1.5)
     s.text(905, 870, "Capteur retour", 15, "middle", C_ELEC)
     s.text(280, 120, "vannes 16 mm : équilibrer ≈ 1 L/min (A) et 1,5–2 L/min (B)", 17, "start", C_EAU)
-    s.cartouche("Débit total visé ≈ 7,5 L/min (≈ 450 L/h) pour une hauteur manométrique ≈ 1,8 m.",
+    s.cartouche("Débit total visé ≈ 5,5 L/min (≈ 330 L/h) pour une hauteur manométrique ≈ 1,4 m.",
                 ["Pompe : 1500 à 2500 L/h, Hmax ≥ 3 m. L'excédent retourne à la cuve par le by-pass et l'oxygène.",
                  "Toute l'eau qui sort des tubes redescend par gravité : aucune vanne sur le retour."])
     s.save("05-schema-hydraulique.svg", impression=5)
@@ -568,7 +563,7 @@ def electrique():
     s.text(665, 725, "Bus CAN 500 kbit/s (paire torsadée, 120 Ω aux 2 extrémités)", 16, color="#6a1b9a")
     bloc(960, 760, 330, 300, "Module 4 relais 5 V", ["Optocoupleurs, actifs à l'état bas", "VCC 3,3 V (ESP32), JD-VCC 5 V",
                                                        "Contacts 10 A / 250 V", "", "R1 → pompe 230 V",
-                                                       "R2 → drivers LED A1 + A2", "R3 → driver LED B", "R4 → libre (réserve)"],
+                                                       "R2 → driver LED A", "R3 → driver LED B", "R4 → libre (réserve)"],
          "#000", "#fff")
     s.line(830, 900, 960, 900, C_ELEC, 3, 'marker-end="url(#fl)"')
     for i, (nom, y) in enumerate([("Pompe 230 V ≈ 30 W", 120), ("Driver LED A (2 × 40 W)", 260),

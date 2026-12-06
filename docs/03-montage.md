@@ -7,7 +7,7 @@ Plans de référence : [vue de face](../plans/01-vue-de-face.svg), [coupe latér
 ## 3.1 Débit et préparation du bois
 
 1. Faire débiter les panneaux selon le [plan 04](../plans/04-plan-de-debit.svg) (la plupart des magasins coupent à la demande, plus précis qu'une scie circulaire à main).
-2. Sur les **étagères S1, S2, S3**, découper les encoches arrière ([plan 03](../plans/03-vues-de-dessus.svg)) :
+2. Sur les **étagères S1 et S2**, découper les encoches arrière ([plan 03](../plans/03-vues-de-dessus.svg)) :
    - coin arrière gauche 25 × 25 mm : colonne d'alimentation PE Ø20 ;
    - coin arrière droit 42 × 42 mm : descente de retour Ø40 ;
    - centre arrière 40 × 15 mm : passage des câbles.
@@ -29,7 +29,6 @@ Hauteurs du **dessus des tasseaux** (depuis le sol) :
 |---|---|---|
 | S1 | 495 | 479 |
 | S2 | 940 | 924 |
-| S3 | 1405 | 1389 |
 
 1. Tracer les hauteurs au laser ou au niveau à bulle sur les côtés intérieurs.
 2. Visser les tasseaux 22 × 44 × 325 mm, arrière contre le dos (3 vis 4 × 40 + colle chacun).
@@ -38,7 +37,7 @@ Hauteurs du **dessus des tasseaux** (depuis le sol) :
 
 ## 3.4 Gouttières NFT
 
-1. Couper 6 tubes Ø100 à **650 mm** (3 par barre de 2 m). Ébavurer.
+1. Couper 4 tubes Ø100 à **650 mm** (3 par barre de 2 m). Ébavurer.
 2. Tracer l'axe supérieur de chaque tube, puis les centres des trous ([plan 03](../plans/03-vues-de-dessus.svg)), cotes prises depuis l'extrémité côté entrée :
    - salades : 80 / 240 / 400 / 560 ;
    - basilic : 75 / 200 / 325 / 450 / 575 ;
@@ -48,7 +47,7 @@ Hauteurs du **dessus des tasseaux** (depuis le sol) :
 4. **Bouchons d'entrée** (gauche) : percer pour le raccord cannelé 16 mm (en partie haute du bouchon), avec joint.
 5. **Sorties** (droite) : coller la **bague de réduction 40×100 à trou décentré** dans un **manchon Ø100**, **trou en bas** (tracer un repère sur la bague et le manchon avant collage), puis emboîter le manchon sur le bout du tube **sans colle** (ruban PTFE si ça suinte) pour pouvoir démonter et nettoyer les racines. Il reste une petite lame d'eau de 5–10 mm sur les derniers centimètres du tube (voir [§ 1.3](01-conception.md#13-circuit-nft)). Présenter manchon + tronçon Ø40 + té avant de couper les tubes : l'ensemble doit tenir entre le bout du tube et le côté droit (≈ 125 mm).
 6. Peindre l'extérieur des tubes en blanc (s'ils sont gris) : moins de chaleur, moins d'algues.
-7. Poser les tubes à plat sur les étagères, axes aux cotes du [plan 02](../plans/02-coupe-laterale.svg) (110 / 285 mm sur les trois niveaux, depuis l'avant des côtés). Les maintenir par 2 petites cales vissées par tube.
+7. Poser les tubes à plat sur les étagères, axes aux cotes du [plan 02](../plans/02-coupe-laterale.svg) (110 / 285 mm sur les deux niveaux, depuis l'avant des côtés). Les maintenir par 2 petites cales vissées par tube.
 
 ## 3.5 Alimentation et retour
 
@@ -59,8 +58,8 @@ Hauteurs du **dessus des tasseaux** (depuis le sol) :
 
 ## 3.6 Éclairage
 
-1. Visser les **barres LED A1** sous l'étagère S2 et les **LED A2** sous S3, réparties sur toute la surface.
-2. Suspendre la **LED B** sous le dessus avec les suspentes à cliquet (position de départ : bas des LED à ≈ 2010 mm du sol).
+1. Visser les **barres LED A** sous l'étagère S2, réparties sur toute la surface.
+2. Suspendre la **LED B** sous le dessus avec les suspentes à cliquet (position de départ : bas des LED à ≈ 30 cm au-dessus des jeunes plants, puis remonter au fil de la croissance jusqu'à 2100 mm). Tendre des ficelles verticales sous la LED B pour palisser tomates et pois.
 3. Monter les **drivers LED** dans la zone technique (sur le dos, à gauche), câbles par l'encoche centrale arrière.
 4. Façade ouverte : pas de portes ni de ventilateurs. Orienter l'armoire pour que la lumière ne gêne pas (voir [§ 1.5](01-conception.md)).
 
